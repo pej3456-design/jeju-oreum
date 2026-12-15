@@ -1,6 +1,6 @@
 # 구글폼 설문지 자동 입력 (Edge 확장 프로그램)
 
-현재 버전 **1.1.0** (변경 기록: [CHANGELOG.md](CHANGELOG.md))
+현재 버전 **1.1.1** (변경 기록: [CHANGELOG.md](CHANGELOG.md))
 
 **엑셀 양식**(또는 `설문지.md`)을 올리면, **지금 열려 있는 구글폼 편집 화면**에 제목·설명·문항을 자동으로 입력해 줍니다.
 Chromium 기반 브라우저(Microsoft Edge, Chrome)에서 동작하는 Manifest V3 확장 프로그램입니다.

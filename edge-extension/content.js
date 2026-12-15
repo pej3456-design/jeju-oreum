@@ -59,6 +59,28 @@
     [...document.querySelectorAll(SEL.card)].filter((c) => c.querySelector(SEL.typeBox) && !c.querySelector(SEL.card));
   const cardTitle = (card) => card.querySelector(SEL.editable);
 
+  // 질문 유형을 바꾸면 구글폼이 그 질문 칸을 통째로 다시 그릴 때가 있습니다.
+  // 그러면 손에 쥐고 있던 칸은 화면에서 떨어져 나가므로, 같은 질문 번호(data-item-id)로 새 칸을 다시 찾습니다.
+  function liveCard(card) {
+    if (card.isConnected) return card;
+    const id = card.getAttribute('data-item-id');
+    return cards().find((c) => c.getAttribute('data-item-id') === id) || card;
+  }
+
+  // 폼 제목·설명 칸에 글을 넣습니다. 새 폼은 처음 저장할 때 위쪽(제목·설명)을 다시 그려서
+  // 방금 넣은 글이 지워질 수 있으므로, 실제로 들어갔는지 확인하며 최대 4번까지 다시 넣습니다.
+  const squash = (s) => String(s).replace(/\s+/g, '');
+  async function setHeaderText(index, text) {
+    const box = () => [...document.querySelectorAll(SEL.editable)].filter((b) => !b.closest(SEL.card))[index];
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (!box()) return false;
+      if (squash(box().textContent) === squash(text)) return true;
+      await setText(box(), text);
+      await sleep(1000);
+    }
+    return !!box() && squash(box().textContent) === squash(text);
+  }
+
   // ── 화면 위에 진행 상황 표시 ─────────────────────────
   let badge = null;
   function showBadge(text, done, keep) {
@@ -142,31 +164,49 @@
     if (currentType(card) !== label) throw new Error('질문 유형 "' + label + '"을(를) 고르지 못했습니다.');
   }
 
-  async function fillOptions(card, options) {
+  // "옵션 추가" 칸을 찾습니다. 구글폼이 질문 칸을 다시 그리는 동안에는 잠깐 사라지므로 기다렸다가 찾고,
+  // 그래도 없으면 질문 유형이 바뀌어 버린 경우라서 유형을 다시 고른 뒤 한 번 더 찾습니다.
+  async function findAddOption(card, type, no) {
+    let add = await waitFor(() => liveCard(card).querySelector(SEL.addOptionInput), 3000);
+    if (add) return add;
+    await chooseType(liveCard(card), type);
+    add = await waitFor(() => liveCard(card).querySelector(SEL.addOptionInput), 3000);
+    if (add) return add;
+    throw new Error('"옵션 추가" 입력칸을 찾지 못했습니다. (보기 ' + no + '번, 지금 질문 유형: ' +
+      (currentType(liveCard(card)) || '알 수 없음') + ')');
+  }
+
+  async function fillOptions(card, options, type) {
     // 새 질문 칸은 만들어진 직후 한동안 입력칸이 다시 그려지므로, 값이 실제로 들어갈 때까지 확인하며 재시도합니다.
     await sleep(300);
     // 새 질문에 기본으로 들어 있는 "옵션 1" 칸은 값을 바꿔도 구글폼이 되돌리는 경우가 있어서,
     // 모든 보기를 "옵션 추가" 칸으로 새로 만든 다음 기본 칸을 지웁니다.
-    const defaultRow = card.querySelector(SEL.optionInput);
+    const optionCount = () => liveCard(card).querySelectorAll(SEL.optionInput).length;
     for (let i = 0; i < options.length; i++) {
       // 컴퓨터가 느리거나 구글폼이 저장 중일 때를 대비해 보기마다 최대 3번까지 다시 시도합니다.
       let grew = null;
       for (let attempt = 0; attempt < 3 && !grew; attempt++) {
-        const add = card.querySelector(SEL.addOptionInput);
-        if (!add) throw new Error('"옵션 추가" 입력칸을 찾지 못했습니다. (보기 ' + (i + 1) + '번)');
-        const n = card.querySelectorAll(SEL.optionInput).length;
+        const add = await findAddOption(card, type, i + 1);
+        const n = optionCount();
         await setText(add, options[i]);
-        grew = await waitFor(() => card.querySelectorAll(SEL.optionInput).length > n, 4000);
+        grew = await waitFor(() => optionCount() > n, 4000);
         if (!grew) await sleep(600);
       }
       if (!grew) throw new Error('보기 ' + (i + 1) + '번 "' + options[i] + '"을(를) 추가하지 못했습니다.');
       await sleep(150);
     }
-    if (defaultRow && defaultRow.isConnected && defaultRow.value !== options[0]) {
-      const del = defaultRow.closest('[role="listitem"]')?.querySelector('[aria-label="옵션 삭제"]');
-      if (del) { del.click(); await sleep(300); }
+    // 기본 칸("옵션 1" 등)처럼 넣으려던 보기가 아닌 칸을 지금 화면의 질문 칸에서 찾아 지웁니다.
+    // (유형을 바꾸면 질문 칸이 다시 그려져서, 처음에 찾아 둔 기본 칸은 이미 화면에 없을 수 있습니다.)
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const extra = [...liveCard(card).querySelectorAll(SEL.optionInput)].filter((inp) => !options.includes(inp.value));
+      if (!extra.length) break;
+      for (const inp of extra) {
+        const del = inp.closest('[role="listitem"]')?.querySelector('[aria-label="옵션 삭제"]');
+        if (del) { del.click(); await sleep(400); }
+      }
+      await sleep(300);
     }
-    const values = [...card.querySelectorAll(SEL.optionInput)].map((i) => i.value);
+    const values = [...liveCard(card).querySelectorAll(SEL.optionInput)].map((i) => i.value);
     if (values.join('\u0001') !== options.join('\u0001')) {
       throw new Error('보기가 예상과 다르게 입력되었습니다: ' + values.join(' / '));
     }
@@ -195,15 +235,19 @@
       await setText(cardTitle(card), q.title);
       await sleep(150);
     });
-    await step('질문 유형 선택', () => chooseType(card, q.type));
-    if (q.type !== 'paragraph') await step('보기 입력', () => fillOptions(card, q.options));
-    await step('필수 설정', () => setRequired(card, !!q.required));
+    await step('질문 유형 선택', async () => {
+      await chooseType(card, q.type);
+      // 유형을 바꾼 직후에는 구글폼이 보기 칸을 다시 그리므로 잠깐 기다립니다.
+      await sleep(500);
+    });
+    if (q.type !== 'paragraph') await step('보기 입력', () => fillOptions(card, q.options, q.type));
+    await step('필수 설정', () => setRequired(liveCard(card), !!q.required));
   }
 
   // ── 전체 실행 ──────────────────────────────────
   async function fillForm(data, opts) {
     cancelled = false;
-    const result = { added: 0, total: data.questions.length, error: null };
+    const result = { added: 0, total: data.questions.length, error: null, headerMissed: [] };
     try {
       if (!/\/forms\/d\//.test(location.pathname) || !document.querySelector(SEL.addQuestion)) {
         throw new Error('구글폼 편집 화면에서 실행해 주세요. (주소에 /forms/d/…/edit 가 있어야 합니다.)');
@@ -211,9 +255,8 @@
       showBadge('입력 준비 중…');
 
       if (opts.overwriteHeader) {
-        const boxes = [...document.querySelectorAll(SEL.editable)];
-        if (data.title && boxes[0]) { await setText(boxes[0], data.title); await sleep(150); }
-        if (data.description && boxes[1]) { await setText(boxes[1], data.description); await sleep(150); }
+        if (data.title) await setHeaderText(0, data.title);
+        if (data.description) await setHeaderText(1, data.description);
       }
 
       // 새 폼에 기본으로 들어 있는 빈 질문 한 개는 첫 문항으로 재사용
@@ -238,6 +281,12 @@
         }
         result.added++;
       }
+
+      // 문항을 넣는 동안 구글폼이 저장하면서 제목·설명을 지웠을 수 있어, 끝에 한 번 더 확인하고 다시 넣습니다.
+      if (opts.overwriteHeader && !result.error) {
+        if (data.title && !(await setHeaderText(0, data.title))) result.headerMissed.push('제목');
+        if (data.description && !(await setHeaderText(1, data.description))) result.headerMissed.push('설명');
+      }
     } catch (e) {
       result.error = e.message || String(e);
       console.error('[구글폼 자동 입력] 중단됨:', e);
@@ -245,9 +294,10 @@
     showBadge(
       result.error
         ? '중단됨: ' + result.error + ' (입력 완료 ' + result.added + '/' + result.total + ')'
-        : '완료! ' + result.added + '문항을 입력했습니다. 내용을 확인하세요.',
+        : '완료! ' + result.added + '문항을 입력했습니다. 내용을 확인하세요.' +
+          (result.headerMissed.length ? ' (설문 ' + result.headerMissed.join('·') + '은(는) 들어가지 않았어요. 직접 넣어 주세요.)' : ''),
       true,
-      !!result.error
+      !!result.error || result.headerMissed.length > 0
     );
     return result;
   }
