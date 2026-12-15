@@ -61,7 +61,7 @@
 
   // ── 화면 위에 진행 상황 표시 ─────────────────────────
   let badge = null;
-  function showBadge(text, done) {
+  function showBadge(text, done, keep) {
     if (!badge) {
       badge = document.createElement('div');
       badge.style.cssText =
@@ -79,11 +79,18 @@
       document.body.appendChild(badge);
     }
     badge.querySelector('#__jejuMsg').textContent = text;
-    badge.querySelector('#__jejuCancel').style.display = done ? 'none' : '';
+    const btn = badge.querySelector('#__jejuCancel');
     if (done) {
       const finished = badge;
       badge = null;
-      setTimeout(() => finished.remove(), 8000);
+      if (keep) {
+        // 오류 표시는 직접 닫을 때까지 남겨 둡니다.
+        btn.textContent = '닫기';
+        btn.onclick = () => finished.remove();
+      } else {
+        btn.style.display = 'none';
+        setTimeout(() => finished.remove(), 8000);
+      }
     }
   }
 
@@ -120,7 +127,7 @@
     // 새 질문의 유형이 앞 질문과 같게 만들어질 때가 있어서, 객관식도 항상 확인하고 직접 고릅니다.
     // 메뉴가 늦게 반응할 때가 있어 최대 4번까지 다시 시도합니다.
     const label = TYPE_LABEL[type];
-    for (let attempt = 0; attempt < 4; attempt++) {
+    for (let attempt = 0; attempt < 6; attempt++) {
       if (currentType(card) === label) return;
       realClick(card.querySelector(SEL.typeBox));
       await sleep(250);
@@ -142,13 +149,18 @@
     // 모든 보기를 "옵션 추가" 칸으로 새로 만든 다음 기본 칸을 지웁니다.
     const defaultRow = card.querySelector(SEL.optionInput);
     for (let i = 0; i < options.length; i++) {
-      const add = card.querySelector(SEL.addOptionInput);
-      if (!add) throw new Error('"옵션 추가" 입력칸을 찾지 못했습니다. (보기 ' + (i + 1) + ')');
-      const n = card.querySelectorAll(SEL.optionInput).length;
-      await setText(add, options[i]);
-      const grew = await waitFor(() => card.querySelectorAll(SEL.optionInput).length > n, 2500);
-      if (!grew) throw new Error('보기 "' + options[i] + '"을(를) 추가하지 못했습니다.');
-      await sleep(120);
+      // 컴퓨터가 느리거나 구글폼이 저장 중일 때를 대비해 보기마다 최대 3번까지 다시 시도합니다.
+      let grew = null;
+      for (let attempt = 0; attempt < 3 && !grew; attempt++) {
+        const add = card.querySelector(SEL.addOptionInput);
+        if (!add) throw new Error('"옵션 추가" 입력칸을 찾지 못했습니다. (보기 ' + (i + 1) + '번)');
+        const n = card.querySelectorAll(SEL.optionInput).length;
+        await setText(add, options[i]);
+        grew = await waitFor(() => card.querySelectorAll(SEL.optionInput).length > n, 4000);
+        if (!grew) await sleep(600);
+      }
+      if (!grew) throw new Error('보기 ' + (i + 1) + '번 "' + options[i] + '"을(를) 추가하지 못했습니다.');
+      await sleep(150);
     }
     if (defaultRow && defaultRow.isConnected && defaultRow.value !== options[0]) {
       const del = defaultRow.closest('[role="listitem"]')?.querySelector('[aria-label="옵션 삭제"]');
@@ -167,13 +179,25 @@
     if (on !== required) { box.click(); await sleep(120); }
   }
 
+  // 어느 문항의 어느 단계에서 멈췄는지 알 수 있도록 오류 메시지에 문항 번호와 단계를 붙입니다.
+  async function step(name, fn) {
+    try {
+      return await fn();
+    } catch (e) {
+      e.step = name;
+      throw e;
+    }
+  }
+
   async function fillQuestion(q, reuseCard) {
-    const card = reuseCard || (await addQuestionCard());
-    await setText(cardTitle(card), q.title);
-    await sleep(150);
-    await chooseType(card, q.type);
-    if (q.type !== 'paragraph') await fillOptions(card, q.options);
-    await setRequired(card, !!q.required);
+    const card = reuseCard || (await step('새 질문 칸 만들기', addQuestionCard));
+    await step('질문 제목 입력', async () => {
+      await setText(cardTitle(card), q.title);
+      await sleep(150);
+    });
+    await step('질문 유형 선택', () => chooseType(card, q.type));
+    if (q.type !== 'paragraph') await step('보기 입력', () => fillOptions(card, q.options));
+    await step('필수 설정', () => setRequired(card, !!q.required));
   }
 
   // ── 전체 실행 ──────────────────────────────────
@@ -205,17 +229,25 @@
       for (let i = 0; i < data.questions.length; i++) {
         if (cancelled) { result.error = '사용자가 중단했습니다.'; break; }
         showBadge('입력 중… ' + (i + 1) + ' / ' + data.questions.length);
-        await fillQuestion(data.questions[i], i === 0 ? reuse : null);
+        try {
+          await fillQuestion(data.questions[i], i === 0 ? reuse : null);
+        } catch (e) {
+          const q = data.questions[i];
+          e.message = '문항 ' + (i + 1) + '번(' + q.title.slice(0, 20) + '…) ' + (e.step ? '[' + e.step + '] ' : '') + e.message;
+          throw e;
+        }
         result.added++;
       }
     } catch (e) {
       result.error = e.message || String(e);
+      console.error('[구글폼 자동 입력] 중단됨:', e);
     }
     showBadge(
       result.error
-        ? '중단됨: ' + result.error + ' (' + result.added + '/' + result.total + ')'
+        ? '중단됨: ' + result.error + ' (입력 완료 ' + result.added + '/' + result.total + ')'
         : '완료! ' + result.added + '문항을 입력했습니다. 내용을 확인하세요.',
-      true
+      true,
+      !!result.error
     );
     return result;
   }
