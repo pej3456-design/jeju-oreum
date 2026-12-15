@@ -1,10 +1,40 @@
 const $ = (id) => document.getElementById(id);
 let parsed = null;
 
+$('version').textContent = '버전 ' + chrome.runtime.getManifest().version;
+
 function setStatus(text, kind) {
   const s = $('status');
   s.textContent = text || '';
   s.className = kind || '';
+}
+
+// ① 엑셀 양식 내려받기
+$('template').addEventListener('click', () => {
+  try {
+    const bytes = SurveyXlsx.buildTemplateXlsx();
+    const blob = new Blob([bytes], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '설문지_양식.xlsx';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    setStatus('설문지_양식.xlsx 를 내려받았습니다. 내용을 채워 저장한 뒤 ②에서 올려 주세요.', 'ok');
+  } catch (err) {
+    setStatus('양식을 만들지 못했습니다: ' + err.message, 'err');
+  }
+});
+
+// ② 파일 읽기 (.xlsx 또는 .md)
+async function readSurvey(file) {
+  if (/\.xlsx$/i.test(file.name)) return SurveyXlsx.parseSurveyXlsx(await file.arrayBuffer());
+  if (/\.xls$/i.test(file.name)) throw new Error('.xls 는 읽을 수 없습니다. 엑셀에서 "다른 이름으로 저장 → .xlsx" 로 저장해 주세요.');
+  return parseSurveyMarkdown(await file.text());
 }
 
 $('file').addEventListener('change', async (e) => {
@@ -12,13 +42,14 @@ $('file').addEventListener('change', async (e) => {
   parsed = null;
   $('run').disabled = true;
   $('preview').style.display = 'none';
+  $('warn').style.display = 'none';
   setStatus('');
   if (!file) return;
 
   try {
-    const data = parseSurveyMarkdown(await file.text());
+    const data = await readSurvey(file);
     if (!data.questions.length) {
-      setStatus('질문을 찾지 못했습니다. **Q1. 질문** 형태로 적힌 파일인지 확인하세요.', 'err');
+      setStatus('입력할 질문을 찾지 못했습니다. 엑셀 양식의 "질문" 칸을 채웠는지 확인하세요.', 'err');
       return;
     }
     parsed = data;
@@ -32,12 +63,18 @@ $('file').addEventListener('change', async (e) => {
       '<b>문항</b> ' + data.questions.length + '개 (객관식 ' + count('choice') +
       ', 체크박스 ' + count('checkbox') + ', 주관식 ' + count('paragraph') + ')';
     $('preview').style.display = 'block';
+
+    if (data.warnings && data.warnings.length) {
+      $('warn').innerHTML = '<b>확인해 주세요</b><br>' + data.warnings.map(esc).join('<br>');
+      $('warn').style.display = 'block';
+    }
     $('run').disabled = false;
   } catch (err) {
     setStatus('파일을 읽지 못했습니다: ' + err.message, 'err');
   }
 });
 
+// ③ 현재 폼에 입력
 $('run').addEventListener('click', async () => {
   if (!parsed) return;
   $('run').disabled = true;
