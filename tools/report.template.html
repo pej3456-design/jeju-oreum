@@ -240,9 +240,11 @@ function themes(q) {
 
 // ───────── 주관식 분석 문장과 맨 위 요약 ─────────
 function Q10_ANALYSIS(g, names, total) {
-  const first = g[0], last = g[g.length - 1];
-  return '가장 많이 나온 주제는 <b>' + first.name + '(' + first.list.length + '건, ' + pct(first.list.length, total) + '%)</b>이지만, ' +
-    '1위와 마지막(' + last.list.length + '건)의 차이가 작아 후기 신뢰·날씨·혼잡·언어 장벽 등 <b>여러 불편이 고르게 흩어져 있습니다</b>. ' +
+  const main = g.filter((x) => x.name.indexOf('그 밖의') !== 0);
+  const first = main[0], last = main[main.length - 1];
+  const tied = main.filter((x) => x.list.length === first.list.length).length;
+  return '주제별로 보면 <b>' + first.name + (tied > 1 ? ' 등 ' + tied + '개 주제가 각 ' : '(') + first.list.length + '건(' + pct(first.list.length, total) + '%)' + (tied > 1 ? '</b>으로 공동 1위이고' : ')</b>으로 가장 많고') +
+    ', 가장 적은 주제도 ' + last.list.length + '건이라 후기 신뢰·날씨·혼잡·언어 장벽·교통 등 <b>여러 불편이 고르게 흩어져 있습니다</b>. ' +
     '공통점은 정보가 부정확하거나 실시간이 아니거나 여러 앱에 나뉘어 있다는 것이고, 응답자들이 바라는 도움은 ' +
     '<b>믿을 수 있는 실시간 정보와 막혔을 때의 대안 제시</b>입니다.';
 }
