@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제주 삼춘픽</title>
+<style>
+  :root{
+    --green:#5e8c26; --green-d:#3f6118; --green-l:#eaf3d4;
+    --stone:#352f38; --stone-m:#6b656f; --stone-l:#edebef;
+    --cream:#fdf3d8; --bg:#faf8f1; --white:#fff;
+    --tang:#f48a1e; --tang-l:#fdebd0; --line:#e1e8c9;
+  }
+  *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--stone);background:#e9eadf;display:flex;align-items:center;justify-content:center;gap:28px;padding:12px}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+  /* 데모 패널 (큰 화면에서만) */
+  .demo{width:210px;background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:14px;font-size:13px;box-shadow:0 8px 22px rgba(94,140,38,.12)}
+  .demo h3{font-size:13px;color:var(--green-d);margin-bottom:8px}
+  .demo .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .demo button{border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;background:var(--white)}
+  .demo button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .demo p{font-size:11.5px;color:var(--stone-m);line-height:1.45}
+
+  /* 휴대폰 */
+  .phone{position:relative;width:390px;height:min(844px,calc(100vh - 24px));background:var(--bg);border:10px solid var(--stone);border-radius:42px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(53,47,56,.28)}
+  .body{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 18px}
+  .foot{flex:none}
+  @media(max-width:760px){
+    body{padding:0;gap:0;background:var(--bg)}
+    .demo{display:none}
+    .phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}
+  }
+
+  /* 공통 */
+  .hdr{display:flex;align-items:center;gap:8px;padding:14px 0 10px;position:sticky;top:0;background:var(--bg);z-index:5}
+  .hdr h1{font-size:20px;flex:1;letter-spacing:-.4px;color:var(--green-d)}
+  .ic{width:38px;height:38px;border-radius:50%;background:var(--white);border:1.5px solid var(--line);font-size:17px;display:grid;place-items:center}
+  .ic.lang{width:auto;padding:0 12px;font-size:12.5px;font-weight:800;border-radius:999px}
+  .btn{display:block;width:100%;font-weight:800;font-size:16px;border-radius:999px;padding:14px 18px;box-shadow:0 4px 10px rgba(53,47,56,.16);text-align:center}
+  .btn:active{transform:translateY(2px);box-shadow:none}
+  .b-main{background:var(--green);color:#fff}
+  .b-sub{background:var(--white);color:var(--green-d);box-shadow:inset 0 0 0 1.5px var(--green)}
+  .b-pt{background:var(--tang);color:#2b1700}
+  .b-off{background:var(--stone-l);color:#9a94a0;box-shadow:none}
+  .b-sm{display:inline-block;width:auto;font-size:13.5px;padding:8px 16px}
+  .card{background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:0 5px 14px rgba(53,47,56,.07);margin-bottom:11px}
+  .card.tap{cursor:pointer;text-align:left;width:100%;display:block}
+  .card.tap:active{background:var(--green-l)}
+  .ph{border-style:dashed;background:var(--bg);box-shadow:none;color:var(--stone-m);font-size:13px}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 12px}
+  .chip{font-size:13px;font-weight:800;border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;background:var(--white)}
+  .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--green-l);color:var(--green-d);margin-right:5px}
+  .tag.o{background:var(--tang-l);color:#a85200}
+  .sub{font-size:12.5px;color:var(--stone-m)}
+  h2.sec{font-size:15px;margin:16px 0 8px;color:var(--green-d)}
+
+  /* 말풍선 */
+  .talk{display:flex;gap:10px;align-items:flex-start;margin:6px 0 14px}
+  .ava{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);overflow:hidden;display:grid;place-items:center}
+  .ava img{width:100%;height:100%;object-fit:contain}
+  .bub{position:relative;background:var(--green-l);border:1.5px solid var(--green);border-radius:16px;padding:10px 13px;font-size:14.5px;font-weight:700;color:var(--green-d);flex:1;line-height:1.45}
+  .bub:before{content:"";position:absolute;left:-9px;top:16px;border:7px solid transparent;border-right-color:var(--green);border-left:0}
+  .bub.t{background:var(--tang-l);border-color:var(--tang);color:#7a3a05}
+  .bub.t:before{border-right-color:var(--tang)}
+  .bub .btn{margin-top:9px}
+
+  /* 처음 설정 */
+  .hero{text-align:center;padding:26px 0 6px}
+  .hero .big{width:120px;height:120px;margin:0 auto 8px;background:var(--cream);border-radius:50%;padding:8px 10px 0}
+  .hero .big img{width:100%;height:100%;object-fit:contain}
+  .hero h1{font-size:24px;color:var(--green-d);letter-spacing:-.5px}
+  .q{font-size:15px;font-weight:800;margin:16px 0 8px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{flex:1 1 auto;border:1.5px solid var(--line);background:var(--white);border-radius:14px;padding:11px 12px;font-weight:800;font-size:14px;text-align:center}
+  .opt.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .note{font-size:12.5px;color:var(--stone-m);margin-top:7px}
+
+  /* 오름 카드 */
+  .oc h3{font-size:17px;margin-bottom:3px}
+  .oc .meta{font-size:12.5px;color:var(--stone-m);margin:2px 0 7px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+  .fact{background:var(--stone-l);border-radius:12px;padding:8px 10px;font-size:12.5px}
+  .fact b{display:block;font-size:11px;color:var(--stone-m);margin-bottom:2px}
+  .story{font-size:14.5px;line-height:1.65}
+  .quote{border-left:4px solid var(--green);padding:2px 0 2px 12px}
+
+  /* 비교 */
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+  .cmp .col{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:10px}
+  .cmp .col.new{background:var(--green-l);border-color:var(--green)}
+  .cmp h4{font-size:12.5px;margin-bottom:7px;color:var(--stone-m)}
+  .cmp .col.new h4{color:var(--green-d)}
+  .cmp .it{font-size:13px;font-weight:700;padding:6px 0;border-top:1px dashed var(--line)}
+  .cmp .it:first-of-type{border-top:0}
+  .cmp .it small{display:block;font-weight:400;color:var(--stone-m);font-size:11.5px}
+  .cmp .it .sw{margin-top:4px;font-size:11.5px;font-weight:800;color:var(--green-d);text-decoration:underline}
+
+  /* 내 일정 */
+  .pi{display:flex;align-items:center;gap:9px}
+  .pi .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+  .pi .tx{flex:1;text-align:left}
+  .pi .tx b{display:block;font-size:15px}
+  .pi .acts button{width:30px;height:30px;border-radius:9px;background:var(--stone-l);font-size:13px;font-weight:800;margin-left:3px}
+
+  /* 하단 */
+  .tabbar{display:flex;background:var(--white);border-top:1.5px solid var(--line);padding:6px 8px 10px}
+  .tabbar button{flex:1;padding:9px 0;border-radius:14px;font-weight:800;font-size:14px;color:var(--stone-m)}
+  .tabbar button.on{background:var(--green);color:#fff}
+  .action{padding:10px 16px 14px;background:var(--bg);border-top:1.5px solid var(--line)}
+
+  .toast{position:absolute;left:14px;right:14px;bottom:86px;background:var(--stone);color:#fff;border-radius:16px;padding:11px 14px;font-size:14px;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .toast button{color:#ffd27a;font-weight:800;font-size:13px;white-space:nowrap}
+  .modal{position:absolute;inset:0;background:rgba(53,47,56,.92);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;color:#fff}
+  .modal .k{font-size:15px;opacity:.85;margin-bottom:12px}
+  .modal .nm{font-size:44px;font-weight:800;line-height:1.2;margin-bottom:14px}
+  .modal .ad{font-size:22px;font-weight:700;margin-bottom:26px;line-height:1.4}
+  .modal .btn{max-width:260px}
+  .foot-note{font-size:11.5px;color:var(--stone-m);text-align:center;margin:14px 0 0}
+</style>
+</head>
+<body>
+
+<aside class="demo" id="demo">
+  <h3>🗿 발표용 도구</h3>
+  <h3 style="margin-top:2px;color:var(--stone-m);font-size:12px">오늘 날씨</h3>
+  <div class="row"><button data-act="weather" data-v="rain" id="dw-rain">🌧 비</button><button data-act="weather" data-v="sun" id="dw-sun">☀️ 맑음</button></div>
+  <h3 style="color:var(--stone-m);font-size:12px">화면 바로 가기</h3>
+  <div class="row">
+    <button data-act="jump" data-v="setup">1 설정</button>
+    <button data-act="jump" data-v="today">2 오늘</button>
+    <button data-act="jump" data-v="detail">3 상세</button>
+    <button data-act="jump" data-v="plan">4 일정</button>
+    <button data-act="jump" data-v="planb">5 플랜 B</button>
+  </div>
+  <div class="row"><button data-act="reset">처음부터 다시</button></div>
+  <p>화면 안을 직접 눌러서 이동해 보세요. 추천 오름은 oreums.json의 6곳입니다.</p>
+</aside>
+
+<div class="phone" id="phone">
+  <div class="body" id="body"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const EMBED = {
+  "title": "설문대할망이 들려주는 제주 오름 6곳 이야기",
+  "description": "아이고, 어서 오너라. 이 할망이 누구냐고? 한라산도 쌓고 오름도 빚은 설문대할망이란다. 오름은 제주 말로 작은 화산체, 그러니까 기생화산을 말하는 거야. 제주에는 오름이 360개도 넘게 있단다. 그중에서 할망이 아끼는 여섯 곳만 들려줄 테니, 잘 듣고 다니거라.",
+  "notes": [
+    "걷는 시간은 네 걸음 속도와 길에 따라 달라질 수 있단다.",
+    "성산일출봉은 입장료가 있고, 오름마다 탐방로를 막아 두는 시간이 있으니 오기 전에 꼭 알아보거라."
+  ],
+  "oreums": [
+    {
+      "id": 1,
+      "name": "성산일출봉",
+      "location": "제주 서귀포시 성산읍 성산리란다.",
+      "elevation_m": 180,
+      "relative_height_m": null,
+      "walking_time": "정상까지 20~30분쯤 걸리고, 갔다 오려면 한 시간은 잡아야 한단다.",
+      "best_season": "봄과 가을이 좋단다. 해돋이야 사철 다 곱지.",
+      "story": "바다에서 솟아오른 이 화산이 해돋이 때면 성곽처럼 보인다고 '성산(城山)'이라 불렀단다. 지금은 유네스코 세계자연유산이 되었지.",
+      "guide": null
+    },
+    {
+      "id": 2,
+      "name": "새별오름",
+      "location": "제주 제주시 애월읍 봉성리란다.",
+      "elevation_m": 519.3,
+      "relative_height_m": 119,
+      "walking_time": "정상까지 20~30분쯤 걸리고, 갔다 오려면 한 시간은 잡아야 한단다.",
+      "best_season": "가을 억새가 좋고, 이른 봄 정월대보름엔 들불축제도 열린단다.",
+      "story": "저녁 하늘에 외롭게 뜬 샛별 같다고 '새별'이라 불렀단다. 고려 때 최영 장군이 목호의 난을 진압한 싸움터라고도 전해지지.",
+      "guide": null
+    },
+    {
+      "id": 3,
+      "name": "다랑쉬오름",
+      "location": "제주 제주시 구좌읍 세화리란다.",
+      "elevation_m": 382,
+      "relative_height_m": 227,
+      "walking_time": "정상까지 20~30분쯤 걸리고, 갔다 오려면 한 시간은 잡아야 한단다.",
+      "best_season": "가을에 억새와 일출을 보러 오거라.",
+      "story": "깊고 둥근 분화구가 달처럼 보여서 '다랑쉬(달랑쉬)'라 했단다. 이름이 같은 가까운 다랑쉬굴은 제주 4·3의 아픈 역사를 품고 있으니, 마음으로 기억해 주거라.",
+      "guide": null
+    },
+    {
+      "id": 4,
+      "name": "용눈이오름",
+      "location": "제주 제주시 구좌읍 종달리란다.",
+      "elevation_m": 248,
+      "relative_height_m": 88,
+      "walking_time": "정상까지 15~20분쯤 걸리고, 갔다 오려면 40분쯤 잡거라.",
+      "best_season": "봄과 가을에 억새와 부드러운 능선이 곱단다.",
+      "story": "분화구 모양이 용이 누워 있는 것 같다고 '용눈이'라 불렀단다. 사진작가 김영갑이 아끼고 사랑한 오름이라고 전해지지.",
+      "guide": "능선과 억새가 상하지 않게 정해진 길로만 다니거라. 바람이 센 날이 많으니 겉옷도 챙기고, 오기 전에 길이 막혔는지 꼭 알아보거라."
+    },
+    {
+      "id": 5,
+      "name": "따라비오름",
+      "location": "제주 서귀포시 표선면 가시리란다.",
+      "elevation_m": 342,
+      "relative_height_m": 107,
+      "walking_time": "정상까지 20~30분쯤 걸리고, 능선을 한 바퀴 돌려면 한 시간쯤 걸린단다.",
+      "best_season": "가을 억새가 제일 좋단다.",
+      "story": "분화구 세 개가 곡선 능선으로 이어진 모습이 고와서 '오름의 여왕'이라 부른단다. 이름의 뜻은 여러 말이 있어서 딱 하나로 말하기가 어렵구나.",
+      "guide": null
+    },
+    {
+      "id": 6,
+      "name": "아부오름",
+      "location": "제주 제주시 구좌읍 송당리란다.",
+      "elevation_m": 301,
+      "relative_height_m": 51,
+      "walking_time": "정상까지 5~10분이면 되고, 분화구 둘레를 한 바퀴 돌려면 20~30분쯤 걸린단다.",
+      "best_season": "봄과 가을에 억새와 해넘이가 곱단다.",
+      "story": "'아부'가 아버지를 뜻한다고 해서, 가까운 모지오름(어머니)과 함께 한 가족을 이루는 오름이라고 전해지지.",
+      "guide": null
+    }
+  ]
+};
+let DATA = EMBED;
+
+/* ───── 문구 (한국어 / English) ───── */
+const T = {
+ ko:{
+  appname:'제주 삼춘픽', hello:'혼저옵서예! 삼춘이우다', hello_b:'혼저옵서예! 삼춘이우다. 세 가지만 알려 주면 길을 골라 드리쿠다.',
+  q_lang:'어떤 말로 안내해 드릴까요?', q_who:'누구와 함께 왔나요?', q_move:'무엇을 타고 다니나요?',
+  who:['혼자','연인·부부','아이 동반','어르신 동반','친구·동료'], move:['렌터카·자가용','버스·택시','도보'],
+  move_note:'차로 다니면 주차 자리를, 버스·택시로 다니면 가는 법을 먼저 보여 드려요.',
+  go:'삼춘, 출발!', skip:'일단 건너뛸게요', skipped:'괜찮수다. 한국어와 차량으로 맞춰 둘게요. 나중에 ⚙에서 바꿔요.',
+  saved:'설정을 바꿔 놨수다.',
+  today:'좋은 아침이우다', tab_today:'☀️ 오늘', tab_plan:'🗓 내 일정',
+  rain_b:'오늘 비 와도 괜찮수다. 짧게 다녀올 오름 세 곳 골라 놨수다.', sun_b:'오늘은 날씨가 좋수다. 오름 가기 딱 좋은 날이우다.',
+  see_b:'플랜 B 보기', list_t:'오늘 가 볼 만한 오름', chip_all:'전체', chip_short:'짧게 걷기', chip_sun:'일출', chip_grass:'억새',
+  empty_list:'조건에 맞는 곳이 없수다. 다른 칩을 눌러 보세요.', walk:'정상까지', min:'분', elev:'높이',
+  child_note:'아이와 함께라서 짧게 걷는 곳 위주로 골랐어요.',
+  detail_t:'여기 가도 되겠수다?', loc:'위치', time:'걷는 시간', season:'좋은 때', height:'높이',
+  story:'할망이 들려주는 이야기', guide_t:'길 안내', notice_t:'가기 전에 꼭',
+  note_fee:'성산일출봉은 입장료가 있어요.', note_close:'오름마다 탐방로를 막아 두는 시간이 있으니 오기 전에 꼭 알아보세요.',
+  bub_fee:'성산일출봉은 입장료가 있수다. 오기 전에 확인해 두세요.', bub_close:'탐방로를 막아 두는 시간이 있수다. 오기 전에 확인해 두세요.',
+  ph_park:'🅿️ 주차 자리 · 준비 중 (아직 연결된 정보가 없어요)', ph_how:'🚌 가는 법 · 준비 중 (아직 연결된 정보가 없어요)', ph_rev:'📸 방문 인증 후기 · 준비 중',
+  taxi:'택시 기사님께 보여 주기', taxi_k:'기사님, 이 곳으로 가 주세요', close:'닫기',
+  add:'오늘 코스에 담기', added_in:'이미 담았수다 ✓', swap_to:'이 곳으로 바꾸기', added:'담았수다!', see_plan:'내 일정에서 보기', swapped:'바꿨수다!',
+  plan_t:'오늘 코스', plan_sun:'오늘은 맑아요. 코스 그대로 가면 되겠수다.', plan_rain:'오늘 비 예보가 있수다. 플랜 B 한 번 볼까요?',
+  empty_plan:'아직 코스가 비었수다. 오늘 화면에서 갈 곳을 담아 보세요.', find:'갈 곳 고르러 가기', up:'위로', down:'아래로', rm:'빼기',
+  undo_b:'아까 코스로 돌아가기', undone:'아까 코스로 돌려 놨수다.', undo_t:'플랜 B로 바꿨어요. 마음에 안 들면 몇 분 안에 되돌릴 수 있어요.',
+  planb_t:'삼춘이 짜 놓은 플랜 B', planb_b:'비 와도 괜찮수다. 짧게 다녀올 세 곳 골라 놨수다.',
+  cur:'지금 코스', newc:'플랜 B 코스', none_cur:'아직 코스가 없수다', swap_this:'이 곳만 바꾸기',
+  use_b:'이 코스로 갈게요', keep:'그냥 둘게요', applied:'됐수다! 오늘 코스를 바꿔 놨수다.', back_b:'← 플랜 B로 돌아가기',
+  data_note:'오름 정보는 oreums.json에서 가져왔어요.'
+ },
+ en:{
+  appname:'Samchun Pick', hello:"Welcome! I'm Samchun", hello_b:"Welcome! I'm Samchun. Tell me three things and I'll pick your way.",
+  q_lang:'Which language do you prefer?', q_who:'Who are you traveling with?', q_move:'How are you getting around?',
+  who:['Solo','Couple','With kids','With seniors','Friends'], move:['Car','Bus / Taxi','On foot'],
+  move_note:"By car, I'll show parking first. By bus or taxi, I'll show how to get there.",
+  go:"Let's go!", skip:'Skip for now', skipped:"No problem. I'll set Korean and car for now. You can change it in ⚙ anytime.",
+  saved:'Settings updated.',
+  today:'Good morning', tab_today:'☀️ Today', tab_plan:'🗓 My plan',
+  rain_b:"Rain today? No worries. I picked three oreums for a short walk.", sun_b:"The weather is nice today. Perfect day for an oreum.",
+  see_b:'See Plan B', list_t:'Oreums to visit today', chip_all:'All', chip_short:'Short walk', chip_sun:'Sunrise', chip_grass:'Silvergrass',
+  empty_list:'Nothing matches. Try another chip.', walk:'To the top', min:'min', elev:'Height',
+  child_note:"You're with kids, so I picked short walks.",
+  detail_t:'Should we go here?', loc:'Location', time:'Walking time', season:'Best time', height:'Height',
+  story:"Grandmother's story", guide_t:'Trail tips', notice_t:'Before you go',
+  note_fee:'Seongsan Ilchulbong has an entrance fee.', note_close:'Trails close at certain hours, so check before you go.',
+  bub_fee:'Seongsan Ilchulbong has an entrance fee. Please check before you go.', bub_close:'Trails close at certain hours. Please check before you go.',
+  ph_park:'🅿️ Parking · coming soon (no data connected yet)', ph_how:'🚌 How to get there · coming soon (no data connected yet)', ph_rev:'📸 Verified visit reviews · coming soon',
+  taxi:'Show to taxi driver', taxi_k:'Please take me here', close:'Close',
+  add:'Add to today', added_in:'Already added ✓', swap_to:'Swap to this', added:'Added!', see_plan:'See my plan', swapped:'Swapped!',
+  plan_t:"Today's course", plan_sun:'Sunny today. Your course looks good.', plan_rain:'Rain is expected today. Want to see Plan B?',
+  empty_plan:'Your course is empty. Add places from the Today screen.', find:'Find places', up:'Up', down:'Down', rm:'Remove',
+  undo_b:'Go back to the old course', undone:'Brought back your old course.', undo_t:'Switched to Plan B. You can undo it for a few minutes.',
+  planb_t:"Samchun's Plan B", planb_b:"Rain's fine. I picked three short-walk spots for you.",
+  cur:'Current course', newc:'Plan B course', none_cur:'No course yet', swap_this:'Swap this one',
+  use_b:'Use this course', keep:'Keep my course', applied:"Done! I changed today's course.", back_b:'← Back to Plan B',
+  data_note:'Oreum info comes from oreums.json (Korean only for now).'
+ }
+};
+
+/* ───── 상태 ───── */
+const fresh = () => ({lang:'ko', who:'', move:'car', rain:true, screen:'setup', stack:[], plan:[], backup:null, backupAt:0,
+  planB:null, detailId:null, swapIdx:null, filter:'all', toast:null, modal:null, setupFrom:false});
+let S = fresh();
+const t = k => (T[S.lang][k] !== undefined ? T[S.lang][k] : T.ko[k]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = s => document.querySelector(s);
+const IMG = '<img src="assets/dolsamchun.webp" alt="돌삼춘">';
+
+/* ───── 오름 데이터 도우미 ───── */
+const O = () => DATA.oreums;
+const byId = id => O().find(o => o.id === id);
+const clean = s => String(s || '').replace(/(란다|단다)\.?$/, '').trim();
+function mins(o){ const m = String(o.walking_time).match(/(\d+)\s*~\s*(\d+)\s*분/) || String(o.walking_time).match(/(\d+)\s*분/); return m ? [Number(m[1]), Number(m[2] || m[1])] : [999, 999]; }
+function walkTxt(o){ const [a,b] = mins(o); if (a === 999) return ''; return (a === b ? a : a + '~' + b) + t('min'); }
+const isShort = o => mins(o)[0] <= 15;
+const isSun = o => /일출|해돋이/.test(o.best_season + o.story + o.name);
+const isGrass = o => /억새/.test(o.best_season);
+const tagsOf = o => { const r = []; if (isShort(o)) r.push(['짧게', t('chip_short')]); if (isSun(o)) r.push(['일출', t('chip_sun')]); if (isGrass(o)) r.push(['억새', t('chip_grass')]); return r; };
+const planBCandidates = () => O().slice().sort((a,b) => mins(a)[0] - mins(b)[0] || a.id - b.id);
+const ensurePlanB = () => { if (!S.planB) S.planB = planBCandidates().slice(0,3).map(o => o.id); };
+
+/* ───── 화면 ───── */
+const SCREENS = {
+ setup(){
+  const T_ = T[S.lang];
+  const body = `
+   <div class="hero"><div class="big">${IMG}</div><h1>${t('hello')}</h1></div>
+   <div class="talk"><div class="ava">${IMG}</div><div class="bub">${t('hello_b')}</div></div>
+   <div class="q">${t('q_lang')}</div>
+   <div class="opts">
+     <button class="opt ${S.lang==='ko'?'on':''}" data-act="lang" data-v="ko">한국어</button>
+     <button class="opt ${S.lang==='en'?'on':''}" data-act="lang" data-v="en">English</button>
+   </div>
+   <div class="q">${t('q_who')}</div>
+   <div class="opts">${T_.who.map((w,i)=>`<button class="opt ${S.who===String(i)?'on':''}" data-act="who" data-v="${i}">${w}</button>`).join('')}</div>
+   <div class="q">${t('q_move')}</div>
+   <div class="opts">${T_.move.map((w,i)=>`<button class="opt ${S.move===['car','bus','walk'][i]?'on':''}" data-act="move" data-v="${['car','bus','walk'][i]}">${w}</button>`).join('')}</div>
+   <p class="note">${t('move_note')}</p>`;
+  const foot = `<div class="action"><button class="btn b-main" data-act="start">${t('go')}</button>
+     <button class="btn b-sub" style="margin-top:9px;box-shadow:none;font-size:14px;padding:10px" data-act="skip">${t('skip')}</button></div>`;
+  return {body, foot};
+ },
+
+ today(){
+  const list = O().filter(o => S.filter==='all' || (S.filter==='short'&&isShort(o)) || (S.filter==='sun'&&isSun(o)) || (S.filter==='grass'&&isGrass(o)));
+  const child = S.who === '2';
+  const body = `
+   ${hdr(t('today'), true)}
+   <div class="talk"><div class="ava">${IMG}</div><div class="bub ${S.rain?'t':''}">
+     ${S.rain ? t('rain_b') : t('sun_b')}
+     ${S.rain ? `<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button>` : ''}
+   </div></div>
+   ${child ? `<p class="sub" style="margin:-4px 0 10px">👧 ${t('child_note')}</p>` : ''}
+   <h2 class="sec" style="margin-top:4px">${t('list_t')}</h2>
+   <div class="chips">${[['all','chip_all'],['short','chip_short'],['sun','chip_sun'],['grass','chip_grass']].map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" data-act="filter" data-v="${k}">${t(l)}</button>`).join('')}</div>
+   ${list.length ? list.map(oCard).join('') : `<p class="sub">${t('empty_list')}</p>`}
+   <p class="foot-note">${t('data_note')}</p>`;
+  return {body, foot: tabbar('today')};
+ },
+
+ detail(){
+  const o = byId(S.detailId); if (!o) return SCREENS.today();
+  const inPlan = S.plan.includes(o.id);
+  const swap = S.swapIdx !== null;
+  const bub = o.id === 1 ? t('bub_fee') : t('bub_close');
+  const body = `
+   ${hdr(o.name, false, true)}
+   <p class="sub" style="margin:-4px 0 8px">${t('detail_t')}</p>
+   <div style="margin-bottom:10px">${tagsOf(o).map(x=>`<span class="tag">${x[1]}</span>`).join('')}</div>
+   <div class="facts">
+     <div class="fact"><b>📍 ${t('loc')}</b>${esc(clean(o.location))}</div>
+     <div class="fact"><b>⛰ ${t('height')}</b>${o.elevation_m}m${o.relative_height_m?` <span class="sub">(+${o.relative_height_m}m)</span>`:''}</div>
+     <div class="fact" style="grid-column:span 2"><b>🥾 ${t('time')}</b>${esc(clean(o.walking_time))}</div>
+     <div class="fact" style="grid-column:span 2"><b>🍂 ${t('season')}</b>${esc(clean(o.best_season))}</div>
+   </div>
+   <div class="talk"><div class="ava">${IMG}</div><div class="bub t">${bub}</div></div>
+   <h2 class="sec">🗿 ${t('story')}</h2>
+   <div class="card"><div class="story quote">${esc(o.story)}</div></div>
+   ${o.guide ? `<h2 class="sec">${t('guide_t')}</h2><div class="card"><div class="story">${esc(o.guide)}</div></div>` : ''}
+   <h2 class="sec">${t('notice_t')}</h2>
+   <div class="card" style="font-size:13.5px;line-height:1.6">
+     ${o.id===1 ? '· '+t('note_fee')+'<br>' : ''}· ${t('note_close')}</div>
+   ${S.move==='car' ? `<div class="card ph">${t('ph_park')}</div>` : `<div class="card ph">${t('ph_how')}</div><button class="btn b-sub" style="margin-bottom:11px" data-act="taxi">${t('taxi')}</button>`}
+   <div class="card ph">${t('ph_rev')}</div>`;
+  const label = swap ? t('swap_to') : (inPlan ? t('added_in') : t('add'));
+  const foot = `<div class="action"><button class="btn ${inPlan&&!swap?'b-off':'b-main'}" data-act="addplan" ${inPlan&&!swap?'disabled':''}>${label}</button></div>`;
+  return {body, foot};
+ },
+
+ plan(){
+  const undo = S.backup && (Date.now() - S.backupAt < 5*60*1000);
+  const body = `
+   ${hdr(t('plan_t'), true)}
+   ${undo ? `<div class="card" style="background:var(--tang-l);border-color:var(--tang)"><p style="font-size:13.5px;margin-bottom:9px">${t('undo_t')}</p><button class="btn b-pt b-sm" data-act="undo">${t('undo_b')}</button></div>` : ''}
+   ${S.plan.length ? `
+     <div class="talk"><div class="ava">${IMG}</div><div class="bub ${S.rain?'t':''}">${S.rain ? t('plan_rain') : t('plan_sun')}
+       ${S.rain ? `<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button>` : ''}</div></div>
+     ${S.plan.map((id,i)=>{const o=byId(id);return `<div class="card"><div class="pi"><div class="no">${i+1}</div>
+       <button class="tx" data-act="open" data-v="${id}"><b>${o.name}</b><span class="sub">${t('walk')} ${walkTxt(o)}</span></button>
+       <div class="acts"><button data-act="mv" data-v="${i}:-1" aria-label="${t('up')}">▲</button><button data-act="mv" data-v="${i}:1" aria-label="${t('down')}">▼</button><button data-act="rm" data-v="${i}" aria-label="${t('rm')}">✕</button></div></div></div>`}).join('')}`
+   : `<div class="talk"><div class="ava">${IMG}</div><div class="bub">${t('empty_plan')}<button class="btn b-main b-sm" data-act="tab" data-v="today">${t('find')}</button></div></div>`}`;
+  return {body, foot: tabbar('plan')};
+ },
+
+ planb(){
+  ensurePlanB();
+  const body = `
+   ${hdr(t('planb_t'), false, true)}
+   <div class="talk"><div class="ava">${IMG}</div><div class="bub t">${t('planb_b')}</div></div>
+   ${S.who==='2' ? `<p class="sub" style="margin:-6px 0 10px">👧 ${t('child_note')}</p>` : ''}
+   <div class="cmp">
+     <div class="col"><h4>${t('cur')}</h4>${S.plan.length ? S.plan.map(id=>{const o=byId(id);return `<div class="it">${o.name}<small>${t('walk')} ${walkTxt(o)}</small></div>`}).join('') : `<div class="it" style="color:var(--stone-m);font-weight:400">${t('none_cur')}</div>`}</div>
+     <div class="col new"><h4>${t('newc')}</h4>${S.planB.map((id,i)=>{const o=byId(id);return `<div class="it"><button data-act="open" data-v="${id}:${i}" style="text-align:left;font-weight:800;font-size:13px">${o.name}</button><small>${t('walk')} ${walkTxt(o)}</small><button class="sw" data-act="open" data-v="${id}:${i}">${t('swap_this')}</button></div>`}).join('')}</div>
+   </div>`;
+  const foot = `<div class="action"><button class="btn b-pt" data-act="apply">${t('use_b')}</button>
+    <button class="btn b-sub" style="margin-top:9px;box-shadow:none;font-size:14px;padding:10px" data-act="keep">${t('keep')}</button></div>`;
+  return {body, foot};
+ }
+};
+
+function hdr(title, main, back){
+  return `<div class="hdr">
+    ${back ? `<button class="ic" data-act="back" aria-label="back">←</button>` : ''}
+    <h1>${esc(title)}</h1>
+    ${main ? `<button class="ic lang" data-act="togglelang">🌐 ${S.lang==='ko'?'EN':'한국어'}</button><button class="ic" data-act="settings" aria-label="settings">⚙</button>` : ''}
+  </div>`;
+}
+function tabbar(cur){
+  return `<div class="tabbar"><button class="${cur==='today'?'on':''}" data-act="tab" data-v="today">${t('tab_today')}</button><button class="${cur==='plan'?'on':''}" data-act="tab" data-v="plan">${t('tab_plan')}</button></div>`;
+}
+function oCard(o){
+  return `<button class="card tap oc" data-act="open" data-v="${o.id}">
+    <h3>${o.name}</h3>
+    <div class="meta">📍 ${esc(clean(o.location))} · ⛰ ${o.elevation_m}m · 🥾 ${walkTxt(o)}</div>
+    <div>${tagsOf(o).map(x=>`<span class="tag">${x[1]}</span>`).join('')}${o.id===1?'<span class="tag o">'+(S.lang==='ko'?'입장료 있음':'Entrance fee')+'</span>':''}</div>
+  </button>`;
+}
+
+/* ───── 그리기 ───── */
+function render(keepScroll){
+  const sc = SCREENS[S.screen]();
+  const body = $('#body'), y = body.scrollTop;
+  body.innerHTML = sc.body + (S.toast ? '' : '');
+  $('#foot').innerHTML = sc.foot || '';
+  body.scrollTop = keepScroll ? y : 0;
+  document.querySelectorAll('.phone > .toast,.phone > .modal').forEach(n => n.remove());
+  if (S.toast) {
+    const d = document.createElement('div'); d.className = 'toast';
+    d.innerHTML = `<span>${S.toast.msg}</span>${S.toast.link ? `<button data-act="${S.toast.act}">${S.toast.link}</button>` : ''}`;
+    $('#phone').appendChild(d);
+  }
+  if (S.modal) {
+    const o = byId(S.modal); const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div class="k">${t('taxi_k')}</div><div class="nm">${o.name}</div><div class="ad">${esc(clean(o.location))}</div><button class="btn b-pt" data-act="closemodal">${t('close')}</button>`;
+    $('#phone').appendChild(m);
+  }
+  document.querySelectorAll('[data-act="weather"]').forEach(b => b.classList.toggle('on', (b.dataset.v==='rain') === S.rain));
+}
+let toastTimer;
+function toast(msg, link, act){ S.toast = {msg, link, act}; render(true); clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ S.toast = null; render(true); }, 3200); }
+
+function go(screen){ S.stack.push(S.screen); S.screen = screen; render(); }
+function back(){ S.swapIdx = null; S.screen = S.stack.pop() || 'today'; render(); }
+function tab(screen){ S.stack = []; S.swapIdx = null; S.screen = screen; render(); }
+
+/* ───── 이벤트 ───── */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, v = b.dataset.v;
+  switch(a){
+    case 'lang': S.lang = v; render(true); break;
+    case 'who': S.who = (S.who === v ? '' : v); render(true); break;
+    case 'move': S.move = v; render(true); break;
+    case 'start': if (S.setupFrom) { S.setupFrom = false; toast(t('saved')); back(); } else { S.stack = []; S.screen = 'today'; render(); } break;
+    case 'skip': if (!S.setupFrom) { S.lang = 'ko'; S.move = 'car'; S.who = ''; toast(t('skipped')); } S.setupFrom = false; if (S.stack.length) back(); else { S.screen = 'today'; render(); } break;
+    case 'settings': S.setupFrom = true; go('setup'); break;
+    case 'togglelang': S.lang = S.lang === 'ko' ? 'en' : 'ko'; render(true); break;
+    case 'filter': S.filter = v; render(true); break;
+    case 'to': go(v); break;
+    case 'tab': tab(v); break;
+    case 'back': back(); break;
+    case 'open': { const [id, idx] = String(v).split(':'); S.detailId = Number(id); S.swapIdx = idx !== undefined ? Number(idx) : null; go('detail'); break; }
+    case 'addplan': {
+      const id = S.detailId;
+      if (S.swapIdx !== null) { S.planB = S.planB.slice(); S.planB[S.swapIdx] = id; S.swapIdx = null; back(); toast(t('swapped')); break; }
+      if (!S.plan.includes(id)) S.plan.push(id);
+      back(); toast(t('added'), t('see_plan'), 'toplan'); break;
+    }
+    case 'toplan': S.toast = null; tab('plan'); break;
+    case 'mv': { const [i, d] = v.split(':').map(Number); const j = i + d; if (j >= 0 && j < S.plan.length) { [S.plan[i], S.plan[j]] = [S.plan[j], S.plan[i]]; } render(true); break; }
+    case 'rm': S.plan.splice(Number(v), 1); render(true); break;
+    case 'apply': ensurePlanB(); S.backup = S.plan.slice(); S.backupAt = Date.now(); S.plan = S.planB.slice(); S.planB = null; S.stack = []; S.screen = 'plan'; render(); toast(t('applied')); break;
+    case 'keep': back(); break;
+    case 'undo': S.plan = S.backup || []; S.backup = null; render(true); toast(t('undone')); break;
+    case 'taxi': S.modal = S.detailId; render(true); break;
+    case 'closemodal': S.modal = null; render(true); break;
+    case 'weather': S.rain = (v === 'rain'); render(true); break;
+    case 'jump': if (v === 'detail') S.detailId = S.detailId || 4; S.stack = []; S.swapIdx = null; S.screen = v; render(); break;
+    case 'reset': clearTimeout(toastTimer); S = fresh(); render(); break;
+  }
+});
+
+/* 데이터: 같은 폴더의 oreums.json을 먼저 시도하고, 열리지 않으면 포함된 복사본을 씁니다 */
+fetch('oreums.json').then(r => r.json()).then(d => { DATA = d; render(true); }).catch(() => {});
+render();
+</script>
+</body>
+</html>
