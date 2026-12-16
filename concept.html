@@ -16,7 +16,7 @@
   body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--cream);color:var(--stone);padding:18px 22px 26px;line-height:1.45}
   .wrap{max-width:1180px;margin:0 auto}
   header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-  .logo{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#0b9a73,#2cc3a0);display:grid;place-items:center;font-size:30px}
+  .logo{width:58px;height:58px;border-radius:18px;background:#fff;border:1.5px solid #cfe9df;overflow:hidden;padding:3px;display:grid;place-items:center;font-size:30px}
   h1{font-size:26px;color:var(--green-d);letter-spacing:-.5px}
   header p{font-size:14px;color:#5d625e}
   .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
@@ -70,7 +70,7 @@
 
   /* 말풍선 */
   .talk{display:flex;gap:10px;align-items:flex-start;margin-bottom:11px}
-  .ava{flex:none;width:46px;height:46px;border-radius:50%;background:#d9e3e1;display:grid;place-items:center;font-size:26px}
+  .ava{flex:none;width:54px;height:54px;border-radius:50%;background:#fff;border:1.5px solid #cfe9df;display:grid;place-items:center;overflow:hidden}
   .bub{position:relative;background:var(--green-l);border:1.5px solid var(--green);border-radius:16px;padding:9px 13px;font-size:14px;font-weight:600;color:var(--green-d)}
   .bub:before{content:"";position:absolute;left:-9px;top:14px;border:7px solid transparent;border-right-color:var(--green);border-left:0}
   .bub small{display:block;font-weight:400;font-size:11.5px;color:#5d625e;margin-bottom:2px}
@@ -82,6 +82,8 @@
   .splash .big{font-size:22px;font-weight:800;letter-spacing:-.5px}
   .splash p{font-size:13px;margin-top:6px;opacity:.95}
   .splash em{font-style:normal;color:#fff3a8;font-weight:700}
+  .logo img,.ava img{width:100%;height:100%;object-fit:contain;display:block}
+  .splash .hero{width:104px;height:auto;display:block;margin:0 auto 6px;background:#fff;border-radius:50%;padding:6px 10px 0}
   footer{margin-top:12px;font-size:12px;color:#7b7f7b;text-align:center}
   @media(max-width:900px){.grid{grid-template-columns:1fr}.span2,.span3{grid-column:auto}.cards{grid-template-columns:1fr}}
 </style>
@@ -89,7 +91,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">🗿</div>
+    <div class="logo"><img src="assets/dolsamchun.webp" alt="돌삼춘"></div>
     <div>
       <h1>제주 삼춘픽 콘셉트 보드</h1>
       <p>계획이 틀어져도, 삼춘이 다음 길을 골라 둬요 · 든든한 현지 친구 · 자연 그린 · 돌하르방 감성</p>
@@ -128,10 +130,10 @@
 
     <!-- 말풍선 -->
     <section class="box">
-      <h2>🗿 삼춘 말풍선 (중요한 순간에만)</h2>
-      <div class="talk"><div class="ava">🗿</div><div class="bub t"><small>비 예보가 뜬 아침</small>오늘 비 와도 괜찮수다. 실내 코스로 짜 놨수다.</div></div>
-      <div class="talk"><div class="ava">🗿</div><div class="bub"><small>가려던 곳이 닫혀 있을 때</small>오늘은 쉬는 날이우다. 가까운 곳 골라 놨수다.</div></div>
-      <div class="talk"><div class="ava">🗿</div><div class="bub"><small>주차장이 만차일 때</small>주차장이 꽉 찼수다. 근처 빈 곳 알려 드리쿠다.</div></div>
+      <h2>🗿 돌삼춘 말풍선 (중요한 순간에만)</h2>
+      <div class="talk"><div class="ava"><img src="assets/dolsamchun.webp" alt="돌삼춘"></div><div class="bub t"><small>비 예보가 뜬 아침</small>오늘 비 와도 괜찮수다. 실내 코스로 짜 놨수다.</div></div>
+      <div class="talk"><div class="ava"><img src="assets/dolsamchun.webp" alt="돌삼춘"></div><div class="bub"><small>가려던 곳이 닫혀 있을 때</small>오늘은 쉬는 날이우다. 가까운 곳 골라 놨수다.</div></div>
+      <div class="talk"><div class="ava"><img src="assets/dolsamchun.webp" alt="돌삼춘"></div><div class="bub"><small>주차장이 만차일 때</small>주차장이 꽉 찼수다. 근처 빈 곳 알려 드리쿠다.</div></div>
     </section>
 
     <!-- 카드 -->
@@ -164,7 +166,7 @@
     <section class="box">
       <h2>👋 첫 화면 안내 문구</h2>
       <div class="splash">
-        <div class="big">🗿 제주 삼춘픽</div>
+        <img class="hero" src="assets/dolsamchun.webp" alt="돌삼춘"><div class="big">제주 삼춘픽</div>
         <p>혼저옵서예~ <em>계획이 틀어져도,</em><br>삼춘이 다음 길을 골라 둬요</p>
         <div style="margin-top:12px"><button class="btn b-pt">시작하기</button></div>
       </div>
@@ -176,7 +178,7 @@
       <p style="font-size:13.5px">① 당황한 순간엔 먼저 안심: “괜찮수다” → ② 바로 다음 길 제시: “실내 코스 짜 놨수다” → ③ 버튼은 짧게: “플랜 B 보기” · 제주어는 문장 끝이나 인사에 한두 마디만, 영어 화면은 평범한 문장으로 같은 뜻을 전해요.</p>
     </section>
   </div>
-  <footer>docs/콘셉트.md 기준 초안 · 장소 이름과 숫자는 모두 예시예요 · 돌하르방 그림은 이모지로 대신했어요</footer>
+  <footer>docs/콘셉트.md 기준 초안 · 장소 이름과 숫자는 모두 예시예요 · 캐릭터는 돌삼춘(assets/dolsamchun.webp)이에요</footer>
 </div>
 <script>
   document.getElementById('chips').addEventListener('click',e=>{
