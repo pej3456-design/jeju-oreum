@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 삼춘픽 콘셉트 보드</title>
+<style>
+  :root{
+    --green:#2f6b4f; --green-d:#1f4a37; --green-l:#dcebdf;
+    --stone:#3d413e; --stone-l:#e6e4de;
+    --cream:#f6f1e4; --white:#fffdf7;
+    --tang:#f08a24; --tang-l:#fde6c8;
+    --warn:#c0452f;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--cream);color:var(--stone);padding:18px 22px 26px;line-height:1.45}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .logo{width:54px;height:54px;border-radius:16px;background:var(--green);display:grid;place-items:center;font-size:30px}
+  h1{font-size:26px;color:var(--green-d);letter-spacing:-.5px}
+  header p{font-size:14px;color:#5d625e}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .box{background:var(--white);border:2px solid var(--stone);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--stone)}
+  .box h2{font-size:13px;letter-spacing:.5px;color:var(--green);margin-bottom:10px;text-transform:none}
+  .span2{grid-column:span 2}
+  .span3{grid-column:span 3}
+
+  /* 색 */
+  .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .sw div{border-radius:12px;padding:30px 8px 8px;font-size:12px;font-weight:700;border:2px solid var(--stone);min-height:92px}
+  .sw small{display:block;font-weight:400;font-size:11px;opacity:.85}
+  .s1{background:var(--green);color:#fff}
+  .s2{background:var(--stone);color:#fff}
+  .s3{background:var(--cream);color:var(--stone)}
+  .s4{background:var(--tang);color:#2b1800}
+  .why{font-size:12.5px;margin-top:9px;color:#5d625e}
+
+  /* 버튼 */
+  .btns{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--stone);border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 3px 0 var(--stone);transition:transform .08s}
+  .btn:active{transform:translateY(3px);box-shadow:none}
+  .b-main{background:var(--green);color:#fff}
+  .b-sub{background:var(--white);color:var(--green-d)}
+  .b-pt{background:var(--tang);color:#2b1800}
+  .b-off{background:var(--stone-l);color:#8a8d89;border-color:#b6b8b3;box-shadow:none;cursor:default}
+  .chips{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+  .chip{font-size:12.5px;font-weight:700;border:2px solid var(--stone);border-radius:999px;padding:3px 11px;background:var(--white);cursor:pointer;user-select:none}
+  .chip.on{background:var(--green);color:#fff}
+  .tabbar{display:flex;margin-top:12px;border:2px solid var(--stone);border-radius:14px;overflow:hidden}
+  .tabbar div{flex:1;text-align:center;padding:8px;font-size:13px;font-weight:700;background:var(--white)}
+  .tabbar .on{background:var(--green);color:#fff}
+
+  /* 카드 */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .place{background:var(--white);border:2px solid var(--stone);border-radius:16px;padding:12px 14px;box-shadow:3px 3px 0 var(--stone)}
+  .place .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .place b{font-size:15px}
+  .place .en{font-size:11.5px;color:#7b7f7b}
+  .st{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;border:2px solid var(--stone);white-space:nowrap}
+  .st.open{background:var(--green-l);color:var(--green-d)}
+  .st.brk{background:var(--tang-l);color:#7a4300}
+  .st.full{background:#f7d9d2;color:#7a2112}
+  .meta{font-size:12.5px;margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+  .meta span{background:var(--stone-l);border-radius:8px;padding:2px 8px}
+  .plan{border:2px dashed var(--green);background:var(--green-l);border-radius:16px;padding:12px 14px}
+  .plan h3{font-size:14px;color:var(--green-d);margin-bottom:8px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}
+  .cmp div{background:var(--white);border:2px solid var(--stone);border-radius:12px;padding:8px 10px}
+  .cmp .old{opacity:.65;text-decoration:line-through}
+
+  /* 말풍선 */
+  .talk{display:flex;gap:10px;align-items:flex-start;margin-bottom:11px}
+  .ava{flex:none;width:46px;height:46px;border-radius:50%;background:var(--stone);display:grid;place-items:center;font-size:26px;border:2px solid var(--stone)}
+  .bub{position:relative;background:var(--green-l);border:2px solid var(--green-d);border-radius:14px;padding:9px 13px;font-size:14px;font-weight:600;color:var(--green-d)}
+  .bub:before{content:"";position:absolute;left:-9px;top:14px;border:7px solid transparent;border-right-color:var(--green-d);border-left:0}
+  .bub small{display:block;font-weight:400;font-size:11.5px;color:#5d625e;margin-bottom:2px}
+  .bub.t{background:var(--tang-l);border-color:#9b5a10;color:#5d3200}
+  .bub.t:before{border-right-color:#9b5a10}
+  .en-box{border-top:2px dashed #c8c6bd;margin-top:6px;padding-top:9px;font-size:13px}
+  .en-box b{color:var(--green-d)}
+  .splash{background:var(--green);color:#fff;border-radius:16px;padding:18px;text-align:center;border:2px solid var(--stone)}
+  .splash .big{font-size:22px;font-weight:800;letter-spacing:-.5px}
+  .splash p{font-size:13px;margin-top:6px;opacity:.95}
+  .splash em{font-style:normal;color:#ffd9a3;font-weight:700}
+  footer{margin-top:12px;font-size:12px;color:#7b7f7b;text-align:center}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}.span2,.span3{grid-column:auto}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🗿</div>
+    <div>
+      <h1>제주 삼춘픽 콘셉트 보드</h1>
+      <p>계획이 틀어져도, 삼춘이 다음 길을 골라 둬요 · 든든한 현지 친구 · 자연 그린 · 돌하르방 감성</p>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- 색 -->
+    <section class="box">
+      <h2>🎨 어울리는 색 4개</h2>
+      <div class="sw">
+        <div class="s1">오름 그린<small>#2f6b4f<br>메인 · 버튼</small></div>
+        <div class="s2">현무암 회색<small>#3d413e<br>글자 · 테두리</small></div>
+        <div class="s3">돌담 크림<small>#f6f1e4<br>바탕</small></div>
+        <div class="s4">귤 포인트<small>#f08a24<br>플랜 B · 알림</small></div>
+      </div>
+      <p class="why">초록은 오름과 숲, 회색은 돌하르방과 현무암, 크림은 돌담 느낌이에요. 귤색은 “지금 바꿔요!” 같은 중요한 순간에만 써서 눈에 띄게 해요.</p>
+    </section>
+
+    <!-- 버튼 -->
+    <section class="box">
+      <h2>🔘 버튼 예시</h2>
+      <div class="btns">
+        <button class="btn b-main">플랜 B 보기</button>
+        <button class="btn b-sub">일정에 담기</button>
+        <button class="btn b-pt">이 코스로 반영</button>
+        <button class="btn b-off">되돌리기</button>
+      </div>
+      <div class="chips" id="chips">
+        <span class="chip on">지금</span><span class="chip">오후 2시</span><span class="chip">저녁</span>
+        <span class="chip on">실내</span><span class="chip">식당</span><span class="chip">카페</span>
+      </div>
+      <div class="tabbar"><div class="on">☀️ 오늘</div><div>🗓 내 일정</div></div>
+      <p class="why">크게 둥글게, 한 손으로 누르기 쉬워요. 초록은 기본, 귤색은 일정을 바꾸는 중요한 버튼 하나에만 써요. (눌러 보세요!)</p>
+    </section>
+
+    <!-- 말풍선 -->
+    <section class="box">
+      <h2>🗿 삼춘 말풍선 (중요한 순간에만)</h2>
+      <div class="talk"><div class="ava">🗿</div><div class="bub t"><small>비 예보가 뜬 아침</small>오늘 비 와도 괜찮수다. 실내 코스로 짜 두었어유.</div></div>
+      <div class="talk"><div class="ava">🗿</div><div class="bub"><small>가려던 곳이 닫혀 있을 때</small>오늘은 쉬는 날이우다. 가까운 곳 골라 놨수다.</div></div>
+      <div class="talk"><div class="ava">🗿</div><div class="bub"><small>주차장이 만차일 때</small>주차장이 꽉 찼어유. 근처 빈 곳 알려 드릴게요.</div></div>
+    </section>
+
+    <!-- 카드 -->
+    <section class="box span2">
+      <h2>🍽 카드 예시 · 지금 문 연 곳 + 플랜 B</h2>
+      <div class="cards">
+        <div class="place">
+          <div class="top"><div><b>흑돼지 오름식당</b><div class="en">Black Pork Oreum</div></div><span class="st open">영업 중</span></div>
+          <div class="meta"><span>🚗 1.2km</span><span>🅿️ 주차 여유</span><span>📸 인증 후기 38</span></div>
+        </div>
+        <div class="place">
+          <div class="top"><div><b>바다숲 카페</b><div class="en">Badasup Cafe</div></div><span class="st brk">브레이크타임</span></div>
+          <div class="meta"><span>🚗 3.4km</span><span>🕒 15:00 다시 열어요</span><span>🍽 영어 메뉴</span></div>
+        </div>
+        <div class="place">
+          <div class="top"><div><b>한라 해물칼국수</b><div class="en">Halla Seafood Noodles</div></div><span class="st full">주차 만차</span></div>
+          <div class="meta"><span>🚗 5.0km</span><span>🅿️ 근처 빈 곳 안내</span><span>💳 해외 카드 가능</span></div>
+        </div>
+        <div class="plan">
+          <h3>☔ 플랜 B 코스 · 실내 위주 3곳</h3>
+          <div class="cmp">
+            <div class="old">오름 걷기<br>해안 산책</div>
+            <div>🏛 아쿠아 전시<br>☕ 실내 카페<br>🍜 점심 식당</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 첫 화면 -->
+    <section class="box">
+      <h2>👋 첫 화면 안내 문구</h2>
+      <div class="splash">
+        <div class="big">🗿 제주 삼춘픽</div>
+        <p>혼저옵서예~ <em>계획이 틀어져도,</em><br>삼춘이 다음 길을 골라 둬요</p>
+        <div style="margin-top:12px"><button class="btn b-pt">시작하기</button></div>
+      </div>
+      <div class="en-box"><b>English</b> · “Samchun” means a friendly local elder in Jeju. Plans change, and Samchun already picked your next stop.</div>
+    </section>
+
+    <section class="box span3">
+      <h2>📝 안내 문구 말투 규칙</h2>
+      <p style="font-size:13.5px">① 당황한 순간엔 먼저 안심: “괜찮수다” → ② 바로 다음 길 제시: “실내 코스 짜 두었어유” → ③ 버튼은 짧게: “플랜 B 보기” · 제주어는 문장 끝이나 인사에 한두 마디만, 영어 화면은 평범한 문장으로 같은 뜻을 전해요.</p>
+    </section>
+  </div>
+  <footer>docs/콘셉트.md 기준 초안 · 장소 이름과 숫자는 모두 예시예요 · 돌하르방 그림은 이모지로 대신했어요</footer>
+</div>
+<script>
+  document.getElementById('chips').addEventListener('click',e=>{
+    if(e.target.classList.contains('chip')) e.target.classList.toggle('on');
+  });
+</script>
+</body>
+</html>
