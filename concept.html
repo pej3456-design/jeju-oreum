@@ -6,85 +6,85 @@
 <title>제주 삼춘픽 콘셉트 보드</title>
 <style>
   :root{
-    --green:#0b9a73; --green-d:#066b50; --green-l:#d8f5ea;
-    --stone:#24343d; --stone-l:#e8f0ee;
-    --cream:#f1fbf7; --white:#ffffff;
-    --tang:#ff8a4c; --tang-l:#ffe8d9;
+    --green:#5e8c26; --green-d:#3f6118; --green-l:#eaf3d4;
+    --stone:#352f38; --stone-l:#edebef;
+    --cream:#f8f7f2; --white:#ffffff;
+    --tang:#f48a1e; --tang-l:#fdebd0;
     --warn:#c0452f;
   }
   *{box-sizing:border-box;margin:0}
   body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--cream);color:var(--stone);padding:18px 22px 26px;line-height:1.45}
   .wrap{max-width:1180px;margin:0 auto}
   header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-  .logo{width:58px;height:58px;border-radius:18px;background:#fff;border:1.5px solid #cfe9df;overflow:hidden;padding:3px;display:grid;place-items:center;font-size:30px}
+  .logo{width:58px;height:58px;border-radius:18px;background:#fff;border:1.5px solid #e1e8c9;overflow:hidden;padding:3px;display:grid;place-items:center;font-size:30px}
   h1{font-size:26px;color:var(--green-d);letter-spacing:-.5px}
-  header p{font-size:14px;color:#5d625e}
+  header p{font-size:14px;color:#6b656f}
   .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-  .box{background:var(--white);border:1.5px solid #cfe9df;border-radius:20px;padding:14px 16px;box-shadow:0 8px 22px rgba(11,154,115,.10)}
+  .box{background:var(--white);border:1.5px solid #e1e8c9;border-radius:20px;padding:14px 16px;box-shadow:0 8px 22px rgba(94,140,38,.12)}
   .box h2{font-size:13px;letter-spacing:.5px;color:var(--green);margin-bottom:10px;text-transform:none}
   .span2{grid-column:span 2}
   .span3{grid-column:span 3}
 
   /* 색 */
   .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .sw div{border-radius:14px;padding:30px 8px 8px;font-size:12px;font-weight:700;border:1.5px solid rgba(36,52,61,.12);min-height:92px}
+  .sw div{border-radius:14px;padding:30px 8px 8px;font-size:12px;font-weight:700;border:1.5px solid rgba(53,47,56,.12);min-height:92px}
   .sw small{display:block;font-weight:400;font-size:11px;opacity:.85}
   .s1{background:var(--green);color:#fff}
-  .s2{background:var(--stone);color:#fff}
-  .s3{background:var(--cream);color:var(--stone)}
-  .s4{background:var(--tang);color:#fff}
-  .why{font-size:12.5px;margin-top:9px;color:#5d625e}
+  .s2{background:#6b656f;color:#fff}
+  .s3{background:#fdf3d8;color:var(--stone)}
+  .s4{background:var(--tang);color:#2b1700}
+  .why{font-size:12.5px;margin-top:9px;color:#6b656f}
 
   /* 버튼 */
   .btns{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-  .btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;box-shadow:0 4px 10px rgba(36,52,61,.16);transition:transform .08s}
+  .btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;box-shadow:0 4px 10px rgba(53,47,56,.16);transition:transform .08s}
   .btn:active{transform:translateY(2px);box-shadow:none}
   .b-main{background:var(--green);color:#fff}
-  .b-sub{background:var(--white);color:var(--green-d);box-shadow:inset 0 0 0 1.5px var(--green),0 4px 10px rgba(36,52,61,.08)}
-  .b-pt{background:var(--tang);color:#fff}
-  .b-off{background:var(--stone-l);color:#8a9a96;box-shadow:none;cursor:default}
+  .b-sub{background:var(--white);color:var(--green-d);box-shadow:inset 0 0 0 1.5px var(--green),0 4px 10px rgba(53,47,56,.08)}
+  .b-pt{background:var(--tang);color:#2b1700}
+  .b-off{background:var(--stone-l);color:#9a94a0;box-shadow:none;cursor:default}
   .chips{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
-  .chip{font-size:12.5px;font-weight:700;border:1.5px solid #bfe3d6;border-radius:999px;padding:3px 11px;background:var(--white);cursor:pointer;user-select:none}
+  .chip{font-size:12.5px;font-weight:700;border:1.5px solid #d3dfae;border-radius:999px;padding:3px 11px;background:var(--white);cursor:pointer;user-select:none}
   .chip.on{background:var(--green);color:#fff}
-  .tabbar{display:flex;margin-top:12px;border:1.5px solid #bfe3d6;border-radius:14px;overflow:hidden}
+  .tabbar{display:flex;margin-top:12px;border:1.5px solid #d3dfae;border-radius:14px;overflow:hidden}
   .tabbar div{flex:1;text-align:center;padding:8px;font-size:13px;font-weight:700;background:var(--white)}
   .tabbar .on{background:var(--green);color:#fff}
 
   /* 카드 */
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .place{background:var(--white);border:1.5px solid #cfe9df;border-radius:16px;padding:12px 14px;box-shadow:0 5px 14px rgba(36,52,61,.08)}
+  .place{background:var(--white);border:1.5px solid #e1e8c9;border-radius:16px;padding:12px 14px;box-shadow:0 5px 14px rgba(53,47,56,.08)}
   .place .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
   .place b{font-size:15px}
-  .place .en{font-size:11.5px;color:#7b7f7b}
+  .place .en{font-size:11.5px;color:#8a8490}
   .st{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
   .st.open{background:var(--green-l);color:var(--green-d)}
   .st.brk{background:var(--tang-l);color:#b34a0d}
-  .st.full{background:#ffe0e0;color:#b3261e}
+  .st.full{background:#fbe0e0;color:#a8261e}
   .meta{font-size:12.5px;margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
   .meta span{background:var(--stone-l);border-radius:8px;padding:2px 8px}
   .plan{border:1.5px dashed var(--green);background:var(--green-l);border-radius:16px;padding:12px 14px}
   .plan h3{font-size:14px;color:var(--green-d);margin-bottom:8px}
   .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}
-  .cmp div{background:var(--white);border:1.5px solid #cfe9df;border-radius:12px;padding:8px 10px}
+  .cmp div{background:var(--white);border:1.5px solid #e1e8c9;border-radius:12px;padding:8px 10px}
   .cmp .old{opacity:.65;text-decoration:line-through}
 
   /* 말풍선 */
   .talk{display:flex;gap:10px;align-items:flex-start;margin-bottom:11px}
-  .ava{flex:none;width:54px;height:54px;border-radius:50%;background:#fff;border:1.5px solid #cfe9df;display:grid;place-items:center;overflow:hidden}
+  .ava{flex:none;width:54px;height:54px;border-radius:50%;background:#fdf3d8;border:1.5px solid #e1e8c9;display:grid;place-items:center;overflow:hidden}
   .bub{position:relative;background:var(--green-l);border:1.5px solid var(--green);border-radius:16px;padding:9px 13px;font-size:14px;font-weight:600;color:var(--green-d)}
   .bub:before{content:"";position:absolute;left:-9px;top:14px;border:7px solid transparent;border-right-color:var(--green);border-left:0}
-  .bub small{display:block;font-weight:400;font-size:11.5px;color:#5d625e;margin-bottom:2px}
+  .bub small{display:block;font-weight:400;font-size:11.5px;color:#6b656f;margin-bottom:2px}
   .bub.t{background:var(--tang-l);border-color:var(--tang);color:#8a3a08}
   .bub.t:before{border-right-color:var(--tang)}
   .en-box{border-top:2px dashed #c8c6bd;margin-top:6px;padding-top:9px;font-size:13px}
   .en-box b{color:var(--green-d)}
-  .splash{background:linear-gradient(135deg,#0b9a73,#2cc3a0);color:#fff;border-radius:18px;padding:18px;text-align:center}
+  .splash{background:linear-gradient(135deg,#4f7a1f,#79a232);color:#fff;border-radius:18px;padding:18px;text-align:center}
   .splash .big{font-size:22px;font-weight:800;letter-spacing:-.5px}
   .splash p{font-size:13px;margin-top:6px;opacity:.95}
   .splash em{font-style:normal;color:#fff3a8;font-weight:700}
   .logo img,.ava img{width:100%;height:100%;object-fit:contain;display:block}
-  .splash .hero{width:104px;height:auto;display:block;margin:0 auto 6px;background:#fff;border-radius:50%;padding:6px 10px 0}
-  footer{margin-top:12px;font-size:12px;color:#7b7f7b;text-align:center}
+  .splash .hero{width:104px;height:auto;display:block;margin:0 auto 6px;background:#fdf3d8;border-radius:50%;padding:6px 10px 0}
+  footer{margin-top:12px;font-size:12px;color:#8a8490;text-align:center}
   @media(max-width:900px){.grid{grid-template-columns:1fr}.span2,.span3{grid-column:auto}.cards{grid-template-columns:1fr}}
 </style>
 </head>
@@ -103,12 +103,12 @@
     <section class="box">
       <h2>🎨 어울리는 색 4개</h2>
       <div class="sw">
-        <div class="s1">새순 그린<small>#0b9a73<br>메인 · 버튼</small></div>
-        <div class="s2">바다 먹색<small>#24343d<br>글자 · 테두리</small></div>
-        <div class="s3">물안개 민트<small>#f1fbf7<br>바탕</small></div>
-        <div class="s4">귤 포인트<small>#ff8a4c<br>플랜 B · 알림</small></div>
+        <div class="s1">스카프 그린<small>#5e8c26<br>메인 · 버튼</small></div>
+        <div class="s2">돌 회보라<small>#6b656f<br>몸 · 보조 글자</small></div>
+        <div class="s3">지도책 크림<small>#fdf3d8<br>바탕 · 카드</small></div>
+        <div class="s4">가방 오렌지<small>#f48a1e<br>플랜 B · 알림</small></div>
       </div>
-      <p class="why">초록은 오름의 새순, 먹색은 돌하르방과 현무암, 민트빛 바탕은 물안개 낀 아침 느낌이에요. 귤색은 “지금 바꿔요!” 같은 중요한 순간에만 써서 눈에 띄게 해요.</p>
+      <p class="why">돌삼춘에게서 가져온 색이에요. 초록은 스카프, 회보라는 돌 몸, 크림은 지도책, 오렌지는 귤 가방이에요. 오렌지는 “지금 바꿔요!” 같은 중요한 순간에만 써서 눈에 띄게 해요.</p>
     </section>
 
     <!-- 버튼 -->
