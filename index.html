@@ -85,6 +85,13 @@
   .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
   .fact{background:var(--stone-l);border-radius:12px;padding:8px 10px;font-size:12.5px}
   .fact b{display:block;font-size:11px;color:var(--stone-m);margin-bottom:2px}
+  .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.45}
+  .ck:first-child{border-top:0;padding-top:0}.ck:last-child{padding-bottom:0}
+  .ck .ci{flex:none;font-size:18px;width:24px;text-align:center}
+  .ck b{display:block;font-size:12px;color:var(--stone-m);margin-bottom:1px}
+  .ck > div{flex:1}
+  .ck .ok{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green-l);color:var(--green-d);font-weight:800;font-size:13px;display:grid;place-items:center}
+  .ck .ok.no{background:var(--tang-l);color:#a85200}
   .story{font-size:14.5px;line-height:1.65}
   .quote{border-left:4px solid var(--green);padding:2px 0 2px 12px}
 
@@ -241,7 +248,7 @@ const T = {
   detail_t:'여기 가도 되겠수다?', loc:'위치', time:'걷는 시간', season:'좋은 때', height:'높이',
   story:'할망이 들려주는 이야기', guide_t:'길 안내', notice_t:'가기 전에 꼭',
   note_fee:'성산일출봉은 입장료가 있어요.', note_close:'오름마다 탐방로를 막아 두는 시간이 있으니 오기 전에 꼭 알아보세요.',
-  bub_fee:'성산일출봉은 입장료가 있수다. 오기 전에 확인해 두세요.', bub_close:'탐방로를 막아 두는 시간이 있수다. 오기 전에 확인해 두세요.',
+  bub_fee:'성산일출봉은 입장료가 있수다. 아래 체크도 같이 보세요.', bub_close:'가기 전에 아래 체크부터 보세요. 삼춘이 정리해 놨수다.',
   ph_park:'🅿️ 주차 자리 · 준비 중 (아직 연결된 정보가 없어요)', ph_how:'🚌 가는 법 · 준비 중 (아직 연결된 정보가 없어요)', ph_rev:'📸 방문 인증 후기 · 준비 중',
   taxi:'택시 기사님께 보여 주기', taxi_k:'기사님, 이 곳으로 가 주세요', close:'닫기',
   add:'오늘 코스에 담기', added_in:'이미 담았수다 ✓', swap_to:'이 곳으로 바꾸기', added:'담았수다!', see_plan:'내 일정에서 보기', swapped:'바꿨수다!',
@@ -251,7 +258,16 @@ const T = {
   planb_t:'삼춘이 짜 놓은 플랜 B', planb_b:'비 와도 괜찮수다. 짧게 다녀올 세 곳 골라 놨수다.',
   cur:'지금 코스', newc:'플랜 B 코스', none_cur:'아직 코스가 없수다', swap_this:'이 곳만 바꾸기',
   use_b:'이 코스로 갈게요', keep:'그냥 둘게요', applied:'됐수다! 오늘 코스를 바꿔 놨수다.', back_b:'← 플랜 B로 돌아가기',
-  data_note:'오름 정보는 oreums.json에서 가져왔어요.'
+  data_note:'오름 정보는 oreums.json에서 가져왔어요.',
+  sort_rain:'🌧 비 오는 날은 걷는 시간이 짧은 곳부터 보여 드려요.', status_note:'영업·주차 정보는 아직 준비 중이에요. 가기 전에 탐방 안내를 꼭 확인하세요.',
+  swap_t:'어디로 바꿀까요?', swap_go:'여기로 바꾸기', swap_info:'자세히 보기', swap_sub:'지금 플랜 B에 없는 곳이에요.',
+  why_t:'왜 이 세 곳이우다?', why_1:'걷는 시간이 짧은 순서로 골랐어요. 오래 비를 맞지 않고 다녀올 수 있어요.',
+  why_2:'오름은 모두 야외라서 젖은 길은 미끄러울 수 있수다. 비가 많이 오면 오늘은 쉬어 가도 괜찮아요.', why_3:'실내 장소 정보는 아직 준비 중이에요.',
+  orig_c:'원래 코스 (맑은 날 추천)', walk_tot:'걷는 시간 합계 정상까지',
+  ck_t:'한눈에 체크', ck_walk:'걷는 시간', ck_short:'짧은 편이에요', ck_mid:'넉넉히 한 시간쯤 잡으세요',
+  ck_kid:'아이와', ck_kid_s:'걷는 시간이 짧아서 부담이 적어요', ck_kid_m:'걷는 시간이 조금 길어요. 쉬어 가며 다녀오세요',
+  ck_rain:'비 오는 날', ck_rain_s:'짧게 다녀오기 좋아요', ck_rain_m:'걷는 시간이 긴 편이라 비 오는 날엔 다른 곳이 나아요',
+  ck_fee:'입장료', ck_fee_v:'있어요', ck_close:'탐방로', ck_close_v:'막아 두는 시간이 있을 수 있어요. 가기 전에 확인하세요'
  },
  en:{
   appname:'Samchun Pick', hello:"Welcome! I'm Samchun", hello_b:"Welcome! I'm Samchun. Tell me three things and I'll pick your way.",
@@ -268,7 +284,7 @@ const T = {
   detail_t:'Should we go here?', loc:'Location', time:'Walking time', season:'Best time', height:'Height',
   story:"Grandmother's story", guide_t:'Trail tips', notice_t:'Before you go',
   note_fee:'Seongsan Ilchulbong has an entrance fee.', note_close:'Trails close at certain hours, so check before you go.',
-  bub_fee:'Seongsan Ilchulbong has an entrance fee. Please check before you go.', bub_close:'Trails close at certain hours. Please check before you go.',
+  bub_fee:'Seongsan Ilchulbong has an entrance fee. Please check before you go.', bub_close:'Check the list below before you go. Samchun sorted it out.',
   ph_park:'🅿️ Parking · coming soon (no data connected yet)', ph_how:'🚌 How to get there · coming soon (no data connected yet)', ph_rev:'📸 Verified visit reviews · coming soon',
   taxi:'Show to taxi driver', taxi_k:'Please take me here', close:'Close',
   add:'Add to today', added_in:'Already added ✓', swap_to:'Swap to this', added:'Added!', see_plan:'See my plan', swapped:'Swapped!',
@@ -278,7 +294,16 @@ const T = {
   planb_t:"Samchun's Plan B", planb_b:"Rain's fine. I picked three short-walk spots for you.",
   cur:'Current course', newc:'Plan B course', none_cur:'No course yet', swap_this:'Swap this one',
   use_b:'Use this course', keep:'Keep my course', applied:"Done! I changed today's course.", back_b:'← Back to Plan B',
-  data_note:'Oreum info comes from oreums.json (Korean only for now).'
+  data_note:'Oreum info comes from oreums.json (Korean only for now).',
+  sort_rain:'🌧 On rainy days, places with the shortest walk come first.', status_note:'Opening hours and parking are coming soon. Please check trail notices before you go.',
+  swap_t:'Swap with which one?', swap_go:'Swap to this', swap_info:'See details', swap_sub:'Not in Plan B yet.',
+  why_t:'Why these three?', why_1:'Picked by shortest walk, so you spend less time in the rain.',
+  why_2:'Every oreum is outdoors and wet trails can be slippery. If it pours, resting today is fine too.', why_3:'Indoor places are coming soon.',
+  orig_c:'Original course (sunny-day pick)', walk_tot:'Walking time to the top',
+  ck_t:'Quick check', ck_walk:'Walking time', ck_short:'A short walk', ck_mid:'Allow about an hour',
+  ck_kid:'With kids', ck_kid_s:'Short walk, easy for kids', ck_kid_m:'A bit longer. Take breaks along the way',
+  ck_rain:'On rainy days', ck_rain_s:'Good for a quick visit', ck_rain_m:'Long walk, better to pick another place in the rain',
+  ck_fee:'Entrance fee', ck_fee_v:'Yes', ck_close:'Trail', ck_close_v:'Trails may close at certain hours. Check before you go'
  }
 };
 
@@ -327,18 +352,22 @@ const SCREENS = {
  },
 
  today(){
-  const list = O().filter(o => S.filter==='all' || (S.filter==='short'&&isShort(o)) || (S.filter==='sun'&&isSun(o)) || (S.filter==='grass'&&isGrass(o)));
   const child = S.who === '2';
+  const shortFirst = S.rain || child;
+  let list = O().filter(o => S.filter==='all' || (S.filter==='short'&&isShort(o)) || (S.filter==='sun'&&isSun(o)) || (S.filter==='grass'&&isGrass(o)));
+  if (shortFirst) list = list.slice().sort((a,b) => mins(a)[0] - mins(b)[0] || a.id - b.id);
   const body = `
    ${hdr(t('today'), true)}
    <div class="talk"><div class="ava">${IMG}</div><div class="bub ${S.rain?'t':''}">
      ${S.rain ? t('rain_b') : t('sun_b')}
      ${S.rain ? `<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button>` : ''}
    </div></div>
-   ${child ? `<p class="sub" style="margin:-4px 0 10px">👧 ${t('child_note')}</p>` : ''}
+   ${child ? `<p class="sub" style="margin:-4px 0 6px">👧 ${t('child_note')}</p>` : ''}
+   ${S.rain ? `<p class="sub" style="margin:0 0 10px">${t('sort_rain')}</p>` : ''}
    <h2 class="sec" style="margin-top:4px">${t('list_t')}</h2>
    <div class="chips">${[['all','chip_all'],['short','chip_short'],['sun','chip_sun'],['grass','chip_grass']].map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" data-act="filter" data-v="${k}">${t(l)}</button>`).join('')}</div>
    ${list.length ? list.map(oCard).join('') : `<p class="sub">${t('empty_list')}</p>`}
+   <div class="card ph">${t('status_note')}</div>
    <p class="foot-note">${t('data_note')}</p>`;
   return {body, foot: tabbar('today')};
  },
@@ -346,8 +375,17 @@ const SCREENS = {
  detail(){
   const o = byId(S.detailId); if (!o) return SCREENS.today();
   const inPlan = S.plan.includes(o.id);
-  const swap = S.swapIdx !== null;
+  const swap = S.swapIdx !== null && S.stack[S.stack.length-1] === 'swap';
   const bub = o.id === 1 ? t('bub_fee') : t('bub_close');
+  const sh = isShort(o);
+  const ck = (ic, k, v, ok) => `<div class="ck"><span class="ci">${ic}</span><div><b>${k}</b>${v}</div><span class="ok ${ok===false?'no':''}">${ok===false?'!':'✓'}</span></div>`;
+  const checks = [
+    ck('🥾', t('ck_walk'), esc(walkTxt(o)) + ' · ' + (sh ? t('ck_short') : t('ck_mid')), true),
+    ck('👧', t('ck_kid'), sh ? t('ck_kid_s') : t('ck_kid_m'), sh),
+    S.rain ? ck('🌧', t('ck_rain'), sh ? t('ck_rain_s') : t('ck_rain_m'), sh) : '',
+    o.id === 1 ? ck('🎫', t('ck_fee'), t('ck_fee_v'), false) : '',
+    ck('🚧', t('ck_close'), t('ck_close_v'), false)
+  ].join('');
   const body = `
    ${hdr(o.name, false, true)}
    <p class="sub" style="margin:-4px 0 8px">${t('detail_t')}</p>
@@ -359,12 +397,11 @@ const SCREENS = {
      <div class="fact" style="grid-column:span 2"><b>🍂 ${t('season')}</b>${esc(clean(o.best_season))}</div>
    </div>
    <div class="talk"><div class="ava">${IMG}</div><div class="bub t">${bub}</div></div>
+   <h2 class="sec" style="margin-top:4px">${t('ck_t')}</h2>
+   <div class="card">${checks}</div>
    <h2 class="sec">🗿 ${t('story')}</h2>
    <div class="card"><div class="story quote">${esc(o.story)}</div></div>
    ${o.guide ? `<h2 class="sec">${t('guide_t')}</h2><div class="card"><div class="story">${esc(o.guide)}</div></div>` : ''}
-   <h2 class="sec">${t('notice_t')}</h2>
-   <div class="card" style="font-size:13.5px;line-height:1.6">
-     ${o.id===1 ? '· '+t('note_fee')+'<br>' : ''}· ${t('note_close')}</div>
    ${S.move==='car' ? `<div class="card ph">${t('ph_park')}</div>` : `<div class="card ph">${t('ph_how')}</div><button class="btn b-sub" style="margin-bottom:11px" data-act="taxi">${t('taxi')}</button>`}
    <div class="card ph">${t('ph_rev')}</div>`;
   const label = swap ? t('swap_to') : (inPlan ? t('added_in') : t('add'));
@@ -394,12 +431,27 @@ const SCREENS = {
    <div class="talk"><div class="ava">${IMG}</div><div class="bub t">${t('planb_b')}</div></div>
    ${S.who==='2' ? `<p class="sub" style="margin:-6px 0 10px">👧 ${t('child_note')}</p>` : ''}
    <div class="cmp">
-     <div class="col"><h4>${t('cur')}</h4>${S.plan.length ? S.plan.map(id=>{const o=byId(id);return `<div class="it">${o.name}<small>${t('walk')} ${walkTxt(o)}</small></div>`}).join('') : `<div class="it" style="color:var(--stone-m);font-weight:400">${t('none_cur')}</div>`}</div>
-     <div class="col new"><h4>${t('newc')}</h4>${S.planB.map((id,i)=>{const o=byId(id);return `<div class="it"><button data-act="open" data-v="${id}:${i}" style="text-align:left;font-weight:800;font-size:13px">${o.name}</button><small>${t('walk')} ${walkTxt(o)}</small><button class="sw" data-act="open" data-v="${id}:${i}">${t('swap_this')}</button></div>`}).join('')}</div>
-   </div>`;
+     <div class="col"><h4>${S.plan.length ? t('cur') : t('orig_c')}</h4>${(S.plan.length ? S.plan : O().slice(0,3).map(o=>o.id)).map(id=>{const o=byId(id);return `<div class="it">${o.name}<small>${t('walk')} ${walkTxt(o)}</small></div>`}).join('')}</div>
+     <div class="col new"><h4>${t('newc')}</h4>${S.planB.map((id,i)=>{const o=byId(id);return `<div class="it"><button data-act="open" data-v="${id}" style="text-align:left;font-weight:800;font-size:13px">${o.name}</button><small>${t('walk')} ${walkTxt(o)}</small><button class="sw" data-act="swap" data-v="${i}">${t('swap_this')}</button></div>`}).join('')}</div>
+   </div>
+   <div class="card" style="font-size:13.5px;line-height:1.6"><b style="color:var(--green-d)">${t('why_t')}</b><br>· ${t('why_1')}<br>· ${t('why_2')}<br><span class="sub">· ${t('why_3')}</span></div>`;
   const foot = `<div class="action"><button class="btn b-pt" data-act="apply">${t('use_b')}</button>
     <button class="btn b-sub" style="margin-top:9px;box-shadow:none;font-size:14px;padding:10px" data-act="keep">${t('keep')}</button></div>`;
   return {body, foot};
+ },
+
+ swap(){
+  ensurePlanB();
+  const cur = S.swapIdx !== null ? byId(S.planB[S.swapIdx]) : null;
+  const cands = planBCandidates().filter(o => !S.planB.includes(o.id));
+  const body = `
+   ${hdr(t('swap_t'), false, true)}
+   <p class="sub" style="margin:-4px 0 12px">${cur ? '← ' + cur.name + ' · ' : ''}${t('swap_sub')}</p>
+   ${cands.map(o => `<div class="card oc"><h3>${o.name}</h3>
+     <div class="meta">📍 ${esc(clean(o.location))} · ⛰ ${o.elevation_m}m · 🥾 ${walkTxt(o)}</div>
+     <div style="margin-bottom:9px">${tagsOf(o).map(x=>`<span class="tag">${x[1]}</span>`).join('')}${o.id===1?'<span class="tag o">'+(S.lang==='ko'?'입장료 있음':'Entrance fee')+'</span>':''}</div>
+     <div style="display:flex;gap:8px"><button class="btn b-main b-sm" style="flex:1" data-act="pick" data-v="${o.id}">${t('swap_go')}</button><button class="btn b-sub b-sm" style="flex:1" data-act="open" data-v="${o.id}">${t('swap_info')}</button></div></div>`).join('')}`;
+  return {body, foot: ''};
  }
 };
 
@@ -445,7 +497,8 @@ let toastTimer;
 function toast(msg, link, act){ S.toast = {msg, link, act}; render(true); clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ S.toast = null; render(true); }, 3200); }
 
 function go(screen){ S.stack.push(S.screen); S.screen = screen; render(); }
-function back(){ S.swapIdx = null; S.screen = S.stack.pop() || 'today'; render(); }
+function back(){ S.screen = S.stack.pop() || 'today'; if (S.screen !== 'swap') S.swapIdx = null; render(); }
+function toPlanB(){ S.swapIdx = null; while (S.stack.length) { if (S.stack.pop() === 'planb') break; } S.screen = 'planb'; render(); }
 function tab(screen){ S.stack = []; S.swapIdx = null; S.screen = screen; render(); }
 
 /* ───── 이벤트 ───── */
@@ -464,10 +517,12 @@ document.addEventListener('click', e => {
     case 'to': go(v); break;
     case 'tab': tab(v); break;
     case 'back': back(); break;
-    case 'open': { const [id, idx] = String(v).split(':'); S.detailId = Number(id); S.swapIdx = idx !== undefined ? Number(idx) : null; go('detail'); break; }
+    case 'open': S.detailId = Number(v); go('detail'); break;
+    case 'swap': S.swapIdx = Number(v); go('swap'); break;
+    case 'pick': S.planB = S.planB.slice(); S.planB[S.swapIdx] = Number(v); toPlanB(); toast(t('swapped')); break;
     case 'addplan': {
       const id = S.detailId;
-      if (S.swapIdx !== null) { S.planB = S.planB.slice(); S.planB[S.swapIdx] = id; S.swapIdx = null; back(); toast(t('swapped')); break; }
+      if (S.swapIdx !== null && S.stack[S.stack.length-1] === 'swap') { S.planB = S.planB.slice(); S.planB[S.swapIdx] = id; toPlanB(); toast(t('swapped')); break; }
       if (!S.plan.includes(id)) S.plan.push(id);
       back(); toast(t('added'), t('see_plan'), 'toplan'); break;
     }
