@@ -101,7 +101,8 @@
     header h1 { font-size: 23px; }
     section, .summary { padding: 18px 16px; }
   }
-  .pdf-btn { float: right; margin: 0 0 10px 12px; padding: 9px 18px; border: 0; border-radius: 999px; background: #fff; color: var(--sea); font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+  .actions { float: right; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin: 0 0 10px 12px; max-width: 70%; }
+  .pdf-btn { display: inline-block; padding: 9px 18px; border: 0; border-radius: 999px; background: #fff; color: var(--sea); font: 700 14px/1 inherit; font-family: inherit; text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
   .pdf-btn:hover { background: var(--tangerine-soft); }
   .pdf-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.18); }
 
@@ -131,7 +132,11 @@
 <body>
 <header>
   <div class="wrap">
-    <button type="button" class="pdf-btn no-print" id="pdf-btn" onclick="window.print()" title="A4 인쇄 화면에서 'PDF로 저장'을 고르세요">PDF로 저장</button>
+    <div class="actions no-print">
+      <a class="pdf-btn" id="word-btn" href="report.docx" download="report.docx" title="같은 폴더의 report.docx 를 내려받습니다">Word로 받기</a>
+      <a class="pdf-btn" id="excel-btn" href="report.xlsx" download="report.xlsx" title="같은 폴더의 report.xlsx 를 내려받습니다">Excel로 받기</a>
+      <button type="button" class="pdf-btn" id="pdf-btn" onclick="window.print()" title="A4 인쇄 화면에서 'PDF로 저장'을 고르세요">PDF로 저장</button>
+    </div>
     <h1>제주 여행자 불편 사항 설문 리포트</h1>
     <p>제주 여행 중 겪는 불편을 알아보기 위한 설문 결과 (앱 기획용)</p>
     <div class="kpis" id="kpis"></div>
@@ -419,6 +424,11 @@ function dist(rows, col, k) {
     const want = topN(rows, 8, q9, 2, true);
     const hard = rows.filter((r) => /불편했다|매우 불편했다/.test(r[6])).length;
     const line = (x) => esc(x.label) + ' <b>' + x.p + '%</b> (' + x.c + '/' + n + '명)';
+    window.__groups = window.__groups || [];
+    window.__groups.push({ key: g.key, name: g.name, desc: g.desc, n: n, p: pct(n, N),
+      companion: dist(rows, 2, 3), age: dist(rows, 0, 3), move: dist(rows, 3, 3),
+      pain: pain.map((x) => ({ label: x.label, c: x.c, p: x.p })), want: want.map((x) => ({ label: x.label, c: x.c, p: x.p })),
+      hard: hard, hardP: pct(hard, n) });
     return '<div class="group" style="--gc:' + g.color + '"><h3>' + esc(g.name) + '</h3>' +
       '<div class="ratio">' + n + '명 · 전체의 ' + pct(n, N) + '%</div><p class="desc">' + esc(g.desc) + '</p><dl>' +
       '<dt>주요 특징</dt><dd>동행: ' + esc(dist(rows, 2, 3)) + '<br>연령: ' + esc(dist(rows, 0, 3)) + '<br>이동: ' + esc(dist(rows, 3, 3)) + '</dd>' +
@@ -432,6 +442,34 @@ $('#insights').innerHTML = INSIGHTS.map((it, k) =>
   '<div class="insight"><div class="num">' + (k + 1) + '</div><h3>' + it.title + '</h3>' +
   '<p class="evidence"><span>근거 </span>' + it.evidence + '</p><p class="act">' + it.action + '</p></div>').join('');
 $('#foot-n').textContent = N;
+
+// ───────── Word 파일(report.docx)을 만드는 도구가 읽어 가는 데이터 (화면에는 보이지 않음) ─────────
+(function () {
+  const text = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const data = {
+    n: N,
+    notice: $('.notice').textContent.replace(/\s+/g, ' ').trim(),
+    kpis: Array.from(document.querySelectorAll('.kpi')).map((k) => ({ value: k.querySelector('b').textContent, label: k.querySelector('span').textContent })),
+    summary: SUMMARY_POINTS.map(text),
+    insights: INSIGHTS.map((i) => ({ title: text(i.title), evidence: text(i.evidence), action: text(i.action) })),
+    groups: window.__groups,
+    questions: QUESTIONS.map((q, idx) => {
+      const o = { no: idx + 1, title: q.title, kind: q.kind, chart: q.chart, analysis: text(q.el.querySelector('.analysis').innerHTML) };
+      if (q.kind === 'text') {
+        const t = themes(q);
+        o.answers = t.total; o.blank = t.blank;
+        o.themes = t.groups.map((g) => ({ name: g.name, n: g.list.length, p: pct(g.list.length, t.total), samples: g.list.slice().sort((a, b) => a.length - b.length).slice(0, 2) }));
+      } else {
+        o.base = N;
+        o.items = count(q).map((i) => ({ label: i.label, n: i.n, p: pct(i.n, N) }));
+      }
+      return o;
+    })
+  };
+  const s = document.createElement('script');
+  s.type = 'application/json'; s.id = 'report-data'; s.textContent = JSON.stringify(data);
+  document.body.appendChild(s);
+})();
 
 // 주관식의 "나머지 N건 보기"는 PDF에서도 모두 보이도록, 인쇄하는 동안만 펼침
 QUESTIONS[9].el.classList.add('long');
