@@ -71,6 +71,8 @@
   .tab { border:3px solid var(--ink); border-radius:18px; background:#fff; overflow:hidden; box-shadow:var(--shadow); }
   .tab-head { border-bottom:3px solid var(--ink); padding:7px 9px; }
   .tab-head b { font-size:16px; } .tab-head small { display:block; font-size:11px; font-weight:600; line-height:1.3; }
+  .tab.later { border-style:dashed; }
+  .soon { display:inline-block; font-size:10px; font-weight:800; background:#fff; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:0 7px; vertical-align:middle; margin-left:4px; }
   .tab.t1 .tab-head { background:var(--yellow); } .tab.t2 .tab-head { background:#7fd1f0; } .tab.t3 .tab-head { background:var(--pink); color:#fff; text-shadow:1px 1px 0 var(--ink); }
   .tab-body { padding:9px 8px 12px; display:flex; flex-direction:column; gap:10px; background:var(--cream); }
   .group { border:3px solid var(--ink); border-radius:16px; padding:6px; background:#e4f6fc; }
@@ -218,10 +220,10 @@
     <!-- ═══ A안 ═══ -->
     <section class="opt">
       <div class="opt-head"><h2>제주길잡이 메뉴 구조</h2><span class="tag">장소 중심 탭 · 확정</span></div>
-      <p class="opt-sub">“어디로 갈까?” 기준. 하단 탭 3개 (오늘 · 장소 · 내 일정)</p>
+      <p class="opt-sub">“어디로 갈까?” 기준. 첫 출시는 하단 탭 2개 (오늘 · 내 일정), 장소 탭은 다음 단계</p>
 
       <div class="top">
-        <div class="root">🍊 제주길잡이<small>하단 탭 3개</small></div>
+        <div class="root">🍊 제주길잡이<small>첫 출시 탭 2개 + 다음 단계 1개</small></div>
         <div class="setup"><b>🙋 처음 한 번만 묻기</b><br>🌐 언어(한국어 / English) → 누구랑? 뭐 타고? (차면 주차, 버스·택시면 가는 법을 먼저!)</div>
       </div>
       <div class="down">⬇</div>
@@ -236,8 +238,8 @@
             <button class="card nice" data-f="2"><span class="n">②</span><b>🧭 헛걸음 대안</b>닫혔거나 만석이면 근처 대안</button>
           </div>
         </div>
-        <div class="tab t2">
-          <div class="tab-head"><b>📍 장소</b><small>고르고, 한 화면에서 결정!</small></div>
+        <div class="tab t2 later">
+          <div class="tab-head"><b>📍 장소 <span class="soon">🔜 다음 단계</span></b><small>첫 출시엔 오늘 탭 목록이 대신해요. 장소 상세는 첫 출시에 포함!</small></div>
           <div class="tab-body">
             <button class="card" data-f="1"><span class="n">①</span><b>🗺 지도·목록 + 문 연 곳 필터</b>식당·카페·오름·숙소</button>
             <div class="group">
@@ -271,7 +273,7 @@
         </div>
       </div>
       <div class="why"><h3>🤔 왜 이렇게?</h3>
-        <p>운전하다 멈춰 한 손으로 보는 사람들이라 탭을 3개로 줄였어요. ‘꼭 필요’ 4개는 전부 “지금 정보”라 홈에서 바로 보여요.</p>
+        <p>운전하다 멈춰 한 손으로 보는 사람들이라 탭을 첫 출시 2개로 줄였어요. ‘꼭 필요’ 4개는 전부 “지금 정보”라 홈에서 바로 보여요.</p>
         <p>후기·영업·주차는 ‘장소 상세’ 한 화면에 모아서 화면을 오가지 않게 했어요.</p></div>
     </section>
 
