@@ -25,6 +25,16 @@
   .summary h2 { margin: 0 0 8px; font-size: 18px; color: var(--sea); }
   .summary ol { margin: 0; padding-left: 22px; }
   .summary li { margin: 4px 0; }
+  .insights { background: var(--card); border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(35,41,45,.06); border-top: 5px solid var(--tangerine); }
+  .insights h2 { margin: 0 0 4px; font-size: 20px; color: var(--sea); }
+  .insights .lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .insight { display: grid; grid-template-columns: 40px 1fr; gap: 4px 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .insight .num { grid-row: span 3; width: 36px; height: 36px; border-radius: 50%; background: var(--tangerine); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .insight h3 { margin: 0; font-size: 17px; line-height: 1.45; }
+  .insight .evidence { margin: 2px 0 0; font-size: 14px; color: #3d454a; }
+  .insight .evidence b { color: var(--sea); background: var(--sea-soft); border-radius: 6px; padding: 0 6px; margin-right: 2px; white-space: nowrap; }
+  .insight .act { margin: 6px 0 0; padding: 8px 12px; background: var(--tangerine-soft); border-radius: 10px; font-size: 14.5px; }
+  .insight .act::before { content: "앱 반영 "; font-weight: 800; color: #a65200; }
   section h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.45; }
   section h2 .no { display: inline-block; background: var(--sea); color: #fff; border-radius: 8px; padding: 0 9px; margin-right: 8px; font-size: 14px; }
   .meta { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
@@ -95,6 +105,11 @@
     <div class="summary">
       <h2>한눈에 보기</h2>
       <ol id="summary"></ol>
+    </div>
+    <div class="insights" id="insights-box">
+      <h2>인사이트 5가지</h2>
+      <p class="lead">설문 결과를 종합해 앱 기획에 바로 쓸 수 있는 시사점을 정리했습니다. 근거 숫자는 아래 문항별 결과와 교차 집계에서 가져왔습니다.</p>
+      <div id="insights"></div>
     </div>
     <div id="sections"></div>
   </div>
@@ -248,6 +263,25 @@ function Q10_ANALYSIS(g, names, total) {
     '공통점은 정보가 부정확하거나 실시간이 아니거나 여러 앱에 나뉘어 있다는 것이고, 응답자들이 바라는 도움은 ' +
     '<b>믿을 수 있는 실시간 정보와 막혔을 때의 대안 제시</b>입니다.';
 }
+// 인사이트: 근거 숫자는 문항별 집계와 교차 집계(예: 차량 이용자 36명 중 주차 불편)에서 가져온 값입니다.
+const INSIGHTS = [
+  { title: '가장 큰 빈틈은 "지금 이 순간"의 정보다',
+    evidence: '<b>56%</b> 휴무·영업시간 실시간 확인이 1위 기능, <b>62%</b> 예상 밖 상황의 최대 어려움이 대안 장소 찾기·실시간 정보 확인, <b>94%(47명)</b>가 3개 이하 선택에서 휴무·혼잡도·검증 후기 중 하나 이상을 고름.',
+    action: '홈 화면에 "지금 문 연 곳" 필터를 두고, 모든 장소에 영업·휴무 상태를 실시간으로 표시한다.' },
+  { title: '광고가 아닌 "검증된 후기"를 원한다',
+    evidence: '<b>44%(22명)</b>가 맛집·카페 정보 신뢰 부족을 불편으로 꼽았고 그중 <b>50%(11명)</b>가 검증된 후기 기능을 선택, 앱 기능 <b>46%</b>로 2위, 공식 관광 안내는 정보원으로 <b>12%</b>만 이용.',
+    action: '방문 인증(위치·영수증)을 거친 후기만 기본으로 보여 주고, 광고성 글은 따로 표시해 분리한다.' },
+  { title: '차량 여행자에게는 혼잡과 주차를 한 화면에서',
+    evidence: '차량 이용 <b>72%(36명)</b> 중 주차 불편 <b>53%</b>, 혼잡·대기 불편 <b>53%</b>, 주차장 정보 기능 선택 <b>47%</b>. 전체로도 혼잡 <b>46%</b>, 주차 <b>42%</b>.',
+    action: '장소 상세에 시간대별 혼잡도 그래프와 주변 주차장 빈자리 정보를 함께 보여 준다.' },
+  { title: '일정은 날씨에 따라 바뀌어야 한다',
+    evidence: '일정 짜기가 불편했다는 응답 <b>72%</b>, 날씨 변화로 인한 일정 변경 불편 <b>42%</b>(일정이 불편했던 36명 중에서도 <b>42%</b>), 날씨별 일정 추천 기능 <b>38%</b>.',
+    action: '비·강풍 예보가 뜨면 실내·대체 코스(플랜 B)를 자동으로 제안하고 일정에 바로 반영할 수 있게 한다.' },
+  { title: '외국인은 소수지만 전원이 막힌다',
+    evidence: '해외 거주 응답자 <b>14%(7명)</b> 모두(<b>100%</b>) 언어·결제 불편을 겪었고 일정 짜기도 불편했으며 외국어·결제 지원 기능을 선택. (표본이 7명이라 참고용)',
+    action: '영어 화면을 기본 제공하고, 장소마다 해외 카드 결제 가능 여부와 영어 메뉴 유무를 표시한다.' }
+];
+
 const SUMMARY_POINTS = [
   '응답자는 <b>20~40대가 92%</b>, 수도권 거주가 60%, 렌터카·자가용 이용이 72%입니다. 외지에서 차를 가지고 다니는 젊은 여행자가 중심입니다.',
   '불편은 하나가 아니라 겹쳐 있습니다. <b>96%가 여행 중 불편을 겪었고, 72%가 일정 짜기를 불편</b>하다고 답했습니다. 혼잡·후기 신뢰·주차·숙소 정보·날씨가 모두 40% 중반 안팎입니다.',
@@ -294,6 +328,9 @@ $('#kpis').innerHTML =
   '<div class="kpi"><b>' + (100 - share(4, '특별히 불편한 점 없음')) + '%</b><span>여행 중 불편을 겪었다</span></div>' +
   '<div class="kpi"><b>' + share(8, '휴무일·영업시간') + '%</b><span>휴무·영업시간 확인이 가장 필요</span></div>';
 $('#summary').innerHTML = SUMMARY_POINTS.map((s) => '<li>' + s + '</li>').join('');
+$('#insights').innerHTML = INSIGHTS.map((it, k) =>
+  '<div class="insight"><div class="num">' + (k + 1) + '</div><h3>' + it.title + '</h3>' +
+  '<p class="evidence"><span>근거 </span>' + it.evidence + '</p><p class="act">' + it.action + '</p></div>').join('');
 $('#foot-n').textContent = N;
 </script>
 </body>
