@@ -229,7 +229,115 @@ const EMBED = {
     }
   ]
 };
+const EMBED_IN = {
+  "title": "비 오는 날 갈 만한 제주 실내 장소",
+  "description": "웹 검색으로 찾은 여행 매체와 블로그 소개글을 보고 정리한 목록이에요. 공식 정보가 아니라서 운영 시간, 요금, 예약 여부는 가기 전에 꼭 공식 안내로 확인해야 해요.",
+  "collected": "2026-12-16",
+  "notes": [
+    "장소 소개는 검색된 글의 내용을 짧게 줄여 쓴 것이고, 직접 가 보고 확인한 정보가 아니에요.",
+    "아이와 가기 좋다는 표시는 소개글에서 가족·아이용으로 분류된 곳만 true로 두었어요. 표시가 없으면 null이에요.",
+    "아쿠아플라넷(성산)과 아르떼뮤지엄(애월)처럼 멀리 떨어진 곳을 하루에 묶으면 이동 시간이 길어진다는 안내가 있어, 지역(zone)별로 묶어 쓰는 것이 좋아요."
+  ],
+  "places": [
+    {
+      "id": 101,
+      "name": "아쿠아플라넷 제주",
+      "kind": "수족관",
+      "zone": "성산",
+      "location": "제주 서귀포시 성산읍",
+      "kid_friendly": true,
+      "summary": "규모가 커서 비 오는 날 시간을 보내기 좋은 실내 수족관이에요. 다이빙 쇼, 물범 공연, 해녀 물질 시연이 볼거리로 소개돼요.",
+      "tip": "하루를 넉넉히 잡으라는 안내가 있어요.",
+      "sources": [
+        {"title": "제주 가족여행 비오는날 아이와 가볼만한곳 3곳, 실내 코스 총정리", "url": "https://www.trvlogue.com/ko/jeju-rainy-day-family-trip"},
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    },
+    {
+      "id": 102,
+      "name": "제주 빛의 벙커",
+      "kind": "미디어아트",
+      "zone": "성산",
+      "location": "제주 서귀포시 성산읍",
+      "kid_friendly": true,
+      "summary": "날씨와 상관없이 관광객이 많이 찾는 몰입형 미디어아트 전시예요. 자유롭게 돌아다니며 볼 수 있어 아이와도 가기 좋다고 소개돼요.",
+      "tip": "",
+      "sources": [
+        {"title": "비 오는 날 가기 좋은 제주 실내 공간", "url": "https://www.allurekorea.com/2023/07/04/%eb%b9%84-%ec%98%a4%eb%8a%94-%eb%82%a0-%ea%b0%80%ea%b8%b0-%ec%a2%8b%ec%9d%80-%ec%a0%9c%ec%a3%bc-%ec%8b%a4%eb%82%b4-%ea%b3%b5%ea%b0%84/"},
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    },
+    {
+      "id": 103,
+      "name": "제주 해녀박물관",
+      "kind": "박물관",
+      "zone": "구좌",
+      "location": "제주 제주시 구좌읍",
+      "kid_friendly": true,
+      "summary": "해녀의 역사와 생활, 물질 과정을 전시하는 박물관이에요. 해녀 문화를 알고 싶은 가족에게 알맞다고 소개돼요.",
+      "tip": "",
+      "sources": [
+        {"title": "제주 가족여행 비오는날 아이와 가볼만한곳 3곳, 실내 코스 총정리", "url": "https://www.trvlogue.com/ko/jeju-rainy-day-family-trip"}
+      ]
+    },
+    {
+      "id": 104,
+      "name": "아르떼뮤지엄 제주",
+      "kind": "미디어아트",
+      "zone": "애월",
+      "location": "제주 제주시 애월읍",
+      "kid_friendly": null,
+      "summary": "벽 전체가 움직이는 몰입형 미디어아트 전시예요. 빛과 소리, 향기를 함께 쓴다고 소개돼요.",
+      "tip": "호수가 보이는 뮤지엄 카페도 비 오는 날 가기 좋다는 소개가 있어요.",
+      "sources": [
+        {"title": "비 오는 날 가기 좋은 제주 실내 공간", "url": "https://www.allurekorea.com/2023/07/04/%eb%b9%84-%ec%98%a4%eb%8a%94-%eb%82%a0-%ea%b0%80%ea%b8%b0-%ec%a2%8b%ec%9d%80-%ec%a0%9c%ec%a3%bc-%ec%8b%a4%eb%82%b4-%ea%b3%b5%ea%b0%84/"},
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    },
+    {
+      "id": 105,
+      "name": "테디베어뮤지엄",
+      "kind": "박물관",
+      "zone": "중문",
+      "location": "제주 서귀포시 중문",
+      "kid_friendly": true,
+      "summary": "곰인형을 전시하는 실내 박물관으로, 가족 여행객에게 알맞은 곳으로 소개돼요.",
+      "tip": "",
+      "sources": [
+        {"title": "비 오는 날 가기 좋은 제주 실내 공간", "url": "https://www.allurekorea.com/2023/07/04/%eb%b9%84-%ec%98%a4%eb%8a%94-%eb%82%a0-%ea%b0%80%ea%b8%b0-%ec%a2%8b%ec%9d%80-%ec%a0%9c%ec%a3%bc-%ec%8b%a4%eb%82%b4-%ea%b3%b5%ea%b0%84/"},
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    },
+    {
+      "id": 106,
+      "name": "넥슨뮤지엄",
+      "kind": "체험 박물관",
+      "zone": "제주시",
+      "location": "제주 제주시",
+      "kid_friendly": true,
+      "summary": "게임과 코딩을 체험해 볼 수 있는 실내 박물관이에요.",
+      "tip": "",
+      "sources": [
+        {"title": "제주 가족여행 비오는날 아이와 가볼만한곳 3곳, 실내 코스 총정리", "url": "https://www.trvlogue.com/ko/jeju-rainy-day-family-trip"}
+      ]
+    },
+    {
+      "id": 107,
+      "name": "오설록 티뮤지엄",
+      "kind": "박물관",
+      "zone": "안덕",
+      "location": "제주 서귀포시 안덕면",
+      "kid_friendly": null,
+      "summary": "한국 차 문화를 보여 주는 조용한 실내 공간으로 소개돼요.",
+      "tip": "",
+      "sources": [
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    }
+  ]
+};
 let DATA = EMBED;
+let IN = EMBED_IN;
 
 /* ───── 문구 (한국어 / English) ───── */
 const T = {
@@ -241,10 +349,10 @@ const T = {
   go:'삼춘, 출발!', skip:'일단 건너뛸게요', skipped:'괜찮수다. 한국어와 차량으로 맞춰 둘게요. 나중에 ⚙에서 바꿔요.',
   saved:'설정을 바꿔 놨수다.',
   today:'좋은 아침이우다', tab_today:'☀️ 오늘', tab_plan:'🗓 내 일정',
-  rain_b:'오늘 비 와도 괜찮수다. 짧게 다녀올 오름 세 곳 골라 놨수다.', sun_b:'오늘은 날씨가 좋수다. 오름 가기 딱 좋은 날이우다.',
-  see_b:'플랜 B 보기', list_t:'오늘 가 볼 만한 오름', chip_all:'전체', chip_short:'짧게 걷기', chip_sun:'일출', chip_grass:'억새',
+  rain_b:'오늘 비 와도 괜찮수다. 실내로 세 곳 골라 놨수다.', sun_b:'오늘은 날씨가 좋수다. 오름 가기 딱 좋은 날이우다.',
+  see_b:'플랜 B 보기', list_t:'오늘 가 볼 만한 곳', chip_all:'전체', chip_in:'실내', chip_short:'짧게 걷기', chip_sun:'일출', chip_grass:'억새',
   empty_list:'조건에 맞는 곳이 없수다. 다른 칩을 눌러 보세요.', walk:'정상까지', min:'분', elev:'높이',
-  child_note:'아이와 함께라서 짧게 걷는 곳 위주로 골랐어요.',
+  child_note:'아이와 함께라서 걷는 시간이 짧거나 아이와 가기 좋다고 소개된 곳부터 보여 드려요.',
   detail_t:'여기 가도 되겠수다?', loc:'위치', time:'걷는 시간', season:'좋은 때', height:'높이',
   story:'할망이 들려주는 이야기', guide_t:'길 안내', notice_t:'가기 전에 꼭',
   note_fee:'성산일출봉은 입장료가 있어요.', note_close:'오름마다 탐방로를 막아 두는 시간이 있으니 오기 전에 꼭 알아보세요.',
@@ -255,14 +363,18 @@ const T = {
   plan_t:'오늘 코스', plan_sun:'오늘은 맑아요. 코스 그대로 가면 되겠수다.', plan_rain:'오늘 비 예보가 있수다. 플랜 B 한 번 볼까요?',
   empty_plan:'아직 코스가 비었수다. 오늘 화면에서 갈 곳을 담아 보세요.', find:'갈 곳 고르러 가기', up:'위로', down:'아래로', rm:'빼기',
   undo_b:'아까 코스로 돌아가기', undone:'아까 코스로 돌려 놨수다.', undo_t:'플랜 B로 바꿨어요. 마음에 안 들면 몇 분 안에 되돌릴 수 있어요.',
-  planb_t:'삼춘이 짜 놓은 플랜 B', planb_b:'비 와도 괜찮수다. 짧게 다녀올 세 곳 골라 놨수다.',
+  planb_t:'삼춘이 짜 놓은 플랜 B', planb_b:'비 와도 괜찮수다. 실내로 세 곳 골라 놨수다.',
   cur:'지금 코스', newc:'플랜 B 코스', none_cur:'아직 코스가 없수다', swap_this:'이 곳만 바꾸기',
   use_b:'이 코스로 갈게요', keep:'그냥 둘게요', applied:'됐수다! 오늘 코스를 바꿔 놨수다.', back_b:'← 플랜 B로 돌아가기',
   data_note:'오름 정보는 oreums.json에서 가져왔어요.',
-  sort_rain:'🌧 비 오는 날은 걷는 시간이 짧은 곳부터 보여 드려요.', status_note:'영업·주차 정보는 아직 준비 중이에요. 가기 전에 탐방 안내를 꼭 확인하세요.',
+  sort_rain:'🌧 비 오는 날은 실내 장소부터 보여 드려요.', status_note:'영업·주차 정보는 아직 준비 중이에요. 운영 시간과 요금은 가기 전에 공식 안내로 꼭 확인하세요.',
+  in_data:'실내 장소는 웹에서 찾은 소개글을 정리한 것이에요.', in_tag:'실내', kid_tag:'아이와 OK', kind:'종류', zone:'지역', one:'소개', tip_l:'참고', src_t:'참고한 글', src_n:'직접 확인한 정보가 아니라 소개글을 줄여 쓴 거예요.',
+  bub_in:'비 오는 날 가기 좋은 곳이우다. 운영 시간은 가기 전에 꼭 확인하세요.',
+  ck_in:'비 오는 날', ck_in_v:'비를 피할 수 있는 실내예요', ck_kid_i:'아이와 가기 좋다고 소개된 곳이에요', ck_kid_u:'아이와 가도 되는지는 확인이 필요해요',
+  ck_open:'운영 시간·요금', ck_open_v:'바뀔 수 있어요. 가기 전에 공식 안내를 확인하세요',
   swap_t:'어디로 바꿀까요?', swap_go:'여기로 바꾸기', swap_info:'자세히 보기', swap_sub:'지금 플랜 B에 없는 곳이에요.',
-  why_t:'왜 이 세 곳이우다?', why_1:'걷는 시간이 짧은 순서로 골랐어요. 오래 비를 맞지 않고 다녀올 수 있어요.',
-  why_2:'오름은 모두 야외라서 젖은 길은 미끄러울 수 있수다. 비가 많이 오면 오늘은 쉬어 가도 괜찮아요.', why_3:'실내 장소 정보는 아직 준비 중이에요.',
+  why_t:'왜 이 세 곳이우다?', why_1:'비를 피할 수 있는 실내이고, 같은 동쪽 지역(성산·구좌)끼리 묶어서 이동이 덜해요.',
+  why_2:'멀리 떨어진 곳을 한 날에 묶으면 이동이 길어지니, 바꿀 때도 같은 지역을 골라 보세요.', why_3:'운영 시간과 요금은 바뀔 수 있어요. 가기 전에 꼭 확인하세요.',
   orig_c:'원래 코스 (맑은 날 추천)', walk_tot:'걷는 시간 합계 정상까지',
   ck_t:'한눈에 체크', ck_walk:'걷는 시간', ck_short:'짧은 편이에요', ck_mid:'넉넉히 한 시간쯤 잡으세요',
   ck_kid:'아이와', ck_kid_s:'걷는 시간이 짧아서 부담이 적어요', ck_kid_m:'걷는 시간이 조금 길어요. 쉬어 가며 다녀오세요',
@@ -277,10 +389,10 @@ const T = {
   go:"Let's go!", skip:'Skip for now', skipped:"No problem. I'll set Korean and car for now. You can change it in ⚙ anytime.",
   saved:'Settings updated.',
   today:'Good morning', tab_today:'☀️ Today', tab_plan:'🗓 My plan',
-  rain_b:"Rain today? No worries. I picked three oreums for a short walk.", sun_b:"The weather is nice today. Perfect day for an oreum.",
-  see_b:'See Plan B', list_t:'Oreums to visit today', chip_all:'All', chip_short:'Short walk', chip_sun:'Sunrise', chip_grass:'Silvergrass',
+  rain_b:"Rain today? No worries. I picked three indoor spots.", sun_b:"The weather is nice today. Perfect day for an oreum.",
+  see_b:'See Plan B', list_t:'Places to visit today', chip_all:'All', chip_in:'Indoor', chip_short:'Short walk', chip_sun:'Sunrise', chip_grass:'Silvergrass',
   empty_list:'Nothing matches. Try another chip.', walk:'To the top', min:'min', elev:'Height',
-  child_note:"You're with kids, so I picked short walks.",
+  child_note:"You're with kids, so short walks and kid-friendly places come first.",
   detail_t:'Should we go here?', loc:'Location', time:'Walking time', season:'Best time', height:'Height',
   story:"Grandmother's story", guide_t:'Trail tips', notice_t:'Before you go',
   note_fee:'Seongsan Ilchulbong has an entrance fee.', note_close:'Trails close at certain hours, so check before you go.',
@@ -291,14 +403,18 @@ const T = {
   plan_t:"Today's course", plan_sun:'Sunny today. Your course looks good.', plan_rain:'Rain is expected today. Want to see Plan B?',
   empty_plan:'Your course is empty. Add places from the Today screen.', find:'Find places', up:'Up', down:'Down', rm:'Remove',
   undo_b:'Go back to the old course', undone:'Brought back your old course.', undo_t:'Switched to Plan B. You can undo it for a few minutes.',
-  planb_t:"Samchun's Plan B", planb_b:"Rain's fine. I picked three short-walk spots for you.",
+  planb_t:"Samchun's Plan B", planb_b:"Rain's fine. I picked three indoor spots for you.",
   cur:'Current course', newc:'Plan B course', none_cur:'No course yet', swap_this:'Swap this one',
   use_b:'Use this course', keep:'Keep my course', applied:"Done! I changed today's course.", back_b:'← Back to Plan B',
   data_note:'Oreum info comes from oreums.json (Korean only for now).',
-  sort_rain:'🌧 On rainy days, places with the shortest walk come first.', status_note:'Opening hours and parking are coming soon. Please check trail notices before you go.',
+  sort_rain:'🌧 On rainy days, indoor places come first.', status_note:'Parking info is coming soon. Please check opening hours and fees with official sources before you go.',
+  in_data:'Indoor places are summarized from web articles.', in_tag:'Indoor', kid_tag:'Kid-friendly', kind:'Type', zone:'Area', one:'About', tip_l:'Note', src_t:'Sources', src_n:'Summarized from articles, not checked in person.',
+  bub_in:'A good spot for a rainy day. Please check opening hours before you go.',
+  ck_in:'On rainy days', ck_in_v:'Indoors, so you stay dry', ck_kid_i:'Described as good for kids', ck_kid_u:'Check whether it suits kids',
+  ck_open:'Hours & fees', ck_open_v:'These can change. Check official sources before you go',
   swap_t:'Swap with which one?', swap_go:'Swap to this', swap_info:'See details', swap_sub:'Not in Plan B yet.',
-  why_t:'Why these three?', why_1:'Picked by shortest walk, so you spend less time in the rain.',
-  why_2:'Every oreum is outdoors and wet trails can be slippery. If it pours, resting today is fine too.', why_3:'Indoor places are coming soon.',
+  why_t:'Why these three?', why_1:'All indoors, and all in the east (Seongsan, Gujwa), so less travel between them.',
+  why_2:'Places far apart make a long drive, so pick nearby areas when you swap.', why_3:'Hours and fees can change. Check before you go.',
   orig_c:'Original course (sunny-day pick)', walk_tot:'Walking time to the top',
   ck_t:'Quick check', ck_walk:'Walking time', ck_short:'A short walk', ck_mid:'Allow about an hour',
   ck_kid:'With kids', ck_kid_s:'Short walk, easy for kids', ck_kid_m:'A bit longer. Take breaks along the way',
@@ -317,17 +433,29 @@ const $ = s => document.querySelector(s);
 const IMG = '<img src="assets/dolsamchun.webp" alt="돌삼춘">';
 
 /* ───── 오름 데이터 도우미 ───── */
-const O = () => DATA.oreums;
-const byId = id => O().find(o => o.id === id);
+const O = () => DATA.oreums;                 /* 오름 6곳 (oreums.json) */
+const I = () => (IN && IN.places) || [];     /* 비 오는 날 실내 장소 (indoor.json) */
+const ALL = () => O().concat(I());
+const isIn = o => o.id >= 100;
+const byId = id => ALL().find(o => o.id === id);
+const kindTxt = o => isIn(o) ? o.kind : (S.lang==='ko' ? '오름' : 'Oreum');
+const subTxt = o => isIn(o) ? o.kind + ' · ' + o.zone : t('walk') + ' ' + walkTxt(o);
+const metaTxt = o => isIn(o)
+  ? `📍 ${esc(o.location)} · 🏛 ${esc(o.kind)}`
+  : `📍 ${esc(clean(o.location))} · ⛰ ${o.elevation_m}m · 🥾 ${walkTxt(o)}`;
 const clean = s => String(s || '').replace(/(란다|단다)\.?$/, '').trim();
 function mins(o){ const m = String(o.walking_time).match(/(\d+)\s*~\s*(\d+)\s*분/) || String(o.walking_time).match(/(\d+)\s*분/); return m ? [Number(m[1]), Number(m[2] || m[1])] : [999, 999]; }
 function walkTxt(o){ const [a,b] = mins(o); if (a === 999) return ''; return (a === b ? a : a + '~' + b) + t('min'); }
-const isShort = o => mins(o)[0] <= 15;
-const isSun = o => /일출|해돋이/.test(o.best_season + o.story + o.name);
-const isGrass = o => /억새/.test(o.best_season);
-const tagsOf = o => { const r = []; if (isShort(o)) r.push(['짧게', t('chip_short')]); if (isSun(o)) r.push(['일출', t('chip_sun')]); if (isGrass(o)) r.push(['억새', t('chip_grass')]); return r; };
-const planBCandidates = () => O().slice().sort((a,b) => mins(a)[0] - mins(b)[0] || a.id - b.id);
-const ensurePlanB = () => { if (!S.planB) S.planB = planBCandidates().slice(0,3).map(o => o.id); };
+const isShort = o => !isIn(o) && mins(o)[0] <= 15;
+const isSun = o => !isIn(o) && /일출|해돋이/.test(o.best_season + o.story + o.name);
+const isGrass = o => !isIn(o) && /억새/.test(o.best_season);
+const tagsOf = o => { const r = [];
+  if (isIn(o)) { r.push(['실내', t('in_tag')]); if (o.kid_friendly) r.push(['아이', t('kid_tag')]); return r; }
+  if (isShort(o)) r.push(['짧게', t('chip_short')]); if (isSun(o)) r.push(['일출', t('chip_sun')]); if (isGrass(o)) r.push(['억새', t('chip_grass')]); return r; };
+/* 플랜 B 기본 코스: 같은 동쪽 지역(성산·구좌)의 실내 장소 세 곳. 바꾸기 후보는 나머지 실내 장소 */
+const DEFAULT_B = [101, 102, 103];
+const planBCandidates = () => I().slice();
+const ensurePlanB = () => { if (!S.planB) { const ids = DEFAULT_B.filter(id => byId(id)); S.planB = ids.length === 3 ? ids : I().slice(0,3).map(o => o.id); } };
 
 /* ───── 화면 ───── */
 const SCREENS = {
@@ -353,9 +481,10 @@ const SCREENS = {
 
  today(){
   const child = S.who === '2';
-  const shortFirst = S.rain || child;
-  let list = O().filter(o => S.filter==='all' || (S.filter==='short'&&isShort(o)) || (S.filter==='sun'&&isSun(o)) || (S.filter==='grass'&&isGrass(o)));
-  if (shortFirst) list = list.slice().sort((a,b) => mins(a)[0] - mins(b)[0] || a.id - b.id);
+  let list = ALL().filter(o => S.filter==='all' || (S.filter==='in'&&isIn(o)) || (S.filter==='short'&&isShort(o)) || (S.filter==='sun'&&isSun(o)) || (S.filter==='grass'&&isGrass(o)));
+  /* 비 오는 날은 실내 먼저, 오름은 걷는 시간이 짧은 순. 아이 동반이면 아이와 가기 좋은 곳·짧은 곳을 앞으로 */
+  const rank = o => (S.rain ? (isIn(o) ? 0 : 2) : (isIn(o) ? 2 : 0)) + (child ? (isIn(o) ? (o.kid_friendly ? 0 : 0.5) : (isShort(o) ? 0 : 0.5)) : 0);
+  list = list.slice().sort((a,b) => rank(a) - rank(b) || (isIn(a) || isIn(b) ? a.id - b.id : (S.rain || child ? mins(a)[0] - mins(b)[0] : 0) || a.id - b.id));
   const body = `
    ${hdr(t('today'), true)}
    <div class="talk"><div class="ava">${IMG}</div><div class="bub ${S.rain?'t':''}">
@@ -365,10 +494,10 @@ const SCREENS = {
    ${child ? `<p class="sub" style="margin:-4px 0 6px">👧 ${t('child_note')}</p>` : ''}
    ${S.rain ? `<p class="sub" style="margin:0 0 10px">${t('sort_rain')}</p>` : ''}
    <h2 class="sec" style="margin-top:4px">${t('list_t')}</h2>
-   <div class="chips">${[['all','chip_all'],['short','chip_short'],['sun','chip_sun'],['grass','chip_grass']].map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" data-act="filter" data-v="${k}">${t(l)}</button>`).join('')}</div>
+   <div class="chips">${[['all','chip_all'],['in','chip_in'],['short','chip_short'],['sun','chip_sun'],['grass','chip_grass']].map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" data-act="filter" data-v="${k}">${t(l)}</button>`).join('')}</div>
    ${list.length ? list.map(oCard).join('') : `<p class="sub">${t('empty_list')}</p>`}
    <div class="card ph">${t('status_note')}</div>
-   <p class="foot-note">${t('data_note')}</p>`;
+   <p class="foot-note">${t('data_note')}<br>${t('in_data')}</p>`;
   return {body, foot: tabbar('today')};
  },
 
@@ -376,39 +505,51 @@ const SCREENS = {
   const o = byId(S.detailId); if (!o) return SCREENS.today();
   const inPlan = S.plan.includes(o.id);
   const swap = S.swapIdx !== null && S.stack[S.stack.length-1] === 'swap';
-  const bub = o.id === 1 ? t('bub_fee') : t('bub_close');
+  const indoor = isIn(o);
+  const bub = indoor ? t('bub_in') : (o.id === 1 ? t('bub_fee') : t('bub_close'));
   const sh = isShort(o);
   const ck = (ic, k, v, ok) => `<div class="ck"><span class="ci">${ic}</span><div><b>${k}</b>${v}</div><span class="ok ${ok===false?'no':''}">${ok===false?'!':'✓'}</span></div>`;
-  const checks = [
+  const checks = indoor ? [
+    ck('🌧', t('ck_in'), t('ck_in_v'), true),
+    ck('👧', t('ck_kid'), o.kid_friendly ? t('ck_kid_i') : t('ck_kid_u'), o.kid_friendly ? true : false),
+    ck('🕒', t('ck_open'), t('ck_open_v'), false)
+  ].join('') : [
     ck('🥾', t('ck_walk'), esc(walkTxt(o)) + ' · ' + (sh ? t('ck_short') : t('ck_mid')), true),
     ck('👧', t('ck_kid'), sh ? t('ck_kid_s') : t('ck_kid_m'), sh),
     S.rain ? ck('🌧', t('ck_rain'), sh ? t('ck_rain_s') : t('ck_rain_m'), sh) : '',
     o.id === 1 ? ck('🎫', t('ck_fee'), t('ck_fee_v'), false) : '',
     ck('🚧', t('ck_close'), t('ck_close_v'), false)
   ].join('');
+  const facts = indoor ? `
+     <div class="fact"><b>📍 ${t('loc')}</b>${esc(o.location)}</div>
+     <div class="fact"><b>🏛 ${t('kind')}</b>${esc(o.kind)}</div>
+     <div class="fact" style="grid-column:span 2"><b>📝 ${t('one')}</b>${esc(o.summary)}</div>
+     ${o.tip ? `<div class="fact" style="grid-column:span 2"><b>💡 ${t('tip_l')}</b>${esc(o.tip)}</div>` : ''}` : `
+     <div class="fact"><b>📍 ${t('loc')}</b>${esc(clean(o.location))}</div>
+     <div class="fact"><b>⛰ ${t('height')}</b>${o.elevation_m}m${o.relative_height_m?` <span class="sub">(+${o.relative_height_m}m)</span>`:''}</div>
+     <div class="fact" style="grid-column:span 2"><b>🥾 ${t('time')}</b>${esc(clean(o.walking_time))}</div>
+     <div class="fact" style="grid-column:span 2"><b>🍂 ${t('season')}</b>${esc(clean(o.best_season))}</div>`;
+  const extra = indoor ? `
+   <h2 class="sec">${t('src_t')}</h2>
+   <div class="card" style="font-size:13px;line-height:1.7">${o.sources.map(s=>`· <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--green-d)">${esc(s.title)}</a>`).join('<br>')}<br><span class="sub">${t('src_n')}</span></div>` : `
+   <h2 class="sec">🗿 ${t('story')}</h2>
+   <div class="card"><div class="story quote">${esc(o.story)}</div></div>
+   ${o.guide ? `<h2 class="sec">${t('guide_t')}</h2><div class="card"><div class="story">${esc(o.guide)}</div></div>` : ''}`;
   const body = `
    ${hdr(o.name, false, true)}
    <p class="sub" style="margin:-4px 0 8px">${t('detail_t')}</p>
    <div style="margin-bottom:10px">${tagsOf(o).map(x=>`<span class="tag">${x[1]}</span>`).join('')}</div>
-   <div class="facts">
-     <div class="fact"><b>📍 ${t('loc')}</b>${esc(clean(o.location))}</div>
-     <div class="fact"><b>⛰ ${t('height')}</b>${o.elevation_m}m${o.relative_height_m?` <span class="sub">(+${o.relative_height_m}m)</span>`:''}</div>
-     <div class="fact" style="grid-column:span 2"><b>🥾 ${t('time')}</b>${esc(clean(o.walking_time))}</div>
-     <div class="fact" style="grid-column:span 2"><b>🍂 ${t('season')}</b>${esc(clean(o.best_season))}</div>
-   </div>
+   <div class="facts">${facts}</div>
    <div class="talk"><div class="ava">${IMG}</div><div class="bub t">${bub}</div></div>
    <h2 class="sec" style="margin-top:4px">${t('ck_t')}</h2>
    <div class="card">${checks}</div>
-   <h2 class="sec">🗿 ${t('story')}</h2>
-   <div class="card"><div class="story quote">${esc(o.story)}</div></div>
-   ${o.guide ? `<h2 class="sec">${t('guide_t')}</h2><div class="card"><div class="story">${esc(o.guide)}</div></div>` : ''}
+   ${extra}
    ${S.move==='car' ? `<div class="card ph">${t('ph_park')}</div>` : `<div class="card ph">${t('ph_how')}</div><button class="btn b-sub" style="margin-bottom:11px" data-act="taxi">${t('taxi')}</button>`}
    <div class="card ph">${t('ph_rev')}</div>`;
   const label = swap ? t('swap_to') : (inPlan ? t('added_in') : t('add'));
   const foot = `<div class="action"><button class="btn ${inPlan&&!swap?'b-off':'b-main'}" data-act="addplan" ${inPlan&&!swap?'disabled':''}>${label}</button></div>`;
   return {body, foot};
  },
-
  plan(){
   const undo = S.backup && (Date.now() - S.backupAt < 5*60*1000);
   const body = `
@@ -418,7 +559,7 @@ const SCREENS = {
      <div class="talk"><div class="ava">${IMG}</div><div class="bub ${S.rain?'t':''}">${S.rain ? t('plan_rain') : t('plan_sun')}
        ${S.rain ? `<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button>` : ''}</div></div>
      ${S.plan.map((id,i)=>{const o=byId(id);return `<div class="card"><div class="pi"><div class="no">${i+1}</div>
-       <button class="tx" data-act="open" data-v="${id}"><b>${o.name}</b><span class="sub">${t('walk')} ${walkTxt(o)}</span></button>
+       <button class="tx" data-act="open" data-v="${id}"><b>${o.name}</b><span class="sub">${subTxt(o)}</span></button>
        <div class="acts"><button data-act="mv" data-v="${i}:-1" aria-label="${t('up')}">▲</button><button data-act="mv" data-v="${i}:1" aria-label="${t('down')}">▼</button><button data-act="rm" data-v="${i}" aria-label="${t('rm')}">✕</button></div></div></div>`}).join('')}`
    : `<div class="talk"><div class="ava">${IMG}</div><div class="bub">${t('empty_plan')}<button class="btn b-main b-sm" data-act="tab" data-v="today">${t('find')}</button></div></div>`}`;
   return {body, foot: tabbar('plan')};
@@ -431,8 +572,8 @@ const SCREENS = {
    <div class="talk"><div class="ava">${IMG}</div><div class="bub t">${t('planb_b')}</div></div>
    ${S.who==='2' ? `<p class="sub" style="margin:-6px 0 10px">👧 ${t('child_note')}</p>` : ''}
    <div class="cmp">
-     <div class="col"><h4>${S.plan.length ? t('cur') : t('orig_c')}</h4>${(S.plan.length ? S.plan : O().slice(0,3).map(o=>o.id)).map(id=>{const o=byId(id);return `<div class="it">${o.name}<small>${t('walk')} ${walkTxt(o)}</small></div>`}).join('')}</div>
-     <div class="col new"><h4>${t('newc')}</h4>${S.planB.map((id,i)=>{const o=byId(id);return `<div class="it"><button data-act="open" data-v="${id}" style="text-align:left;font-weight:800;font-size:13px">${o.name}</button><small>${t('walk')} ${walkTxt(o)}</small><button class="sw" data-act="swap" data-v="${i}">${t('swap_this')}</button></div>`}).join('')}</div>
+     <div class="col"><h4>${S.plan.length ? t('cur') : t('orig_c')}</h4>${(S.plan.length ? S.plan : O().slice(0,3).map(o=>o.id)).map(id=>{const o=byId(id);return `<div class="it">${o.name}<small>${subTxt(o)}</small></div>`}).join('')}</div>
+     <div class="col new"><h4>${t('newc')}</h4>${S.planB.map((id,i)=>{const o=byId(id);return `<div class="it"><button data-act="open" data-v="${id}" style="text-align:left;font-weight:800;font-size:13px">${o.name}</button><small>${subTxt(o)}</small><button class="sw" data-act="swap" data-v="${i}">${t('swap_this')}</button></div>`}).join('')}</div>
    </div>
    <div class="card" style="font-size:13.5px;line-height:1.6"><b style="color:var(--green-d)">${t('why_t')}</b><br>· ${t('why_1')}<br>· ${t('why_2')}<br><span class="sub">· ${t('why_3')}</span></div>`;
   const foot = `<div class="action"><button class="btn b-pt" data-act="apply">${t('use_b')}</button>
@@ -448,7 +589,7 @@ const SCREENS = {
    ${hdr(t('swap_t'), false, true)}
    <p class="sub" style="margin:-4px 0 12px">${cur ? '← ' + cur.name + ' · ' : ''}${t('swap_sub')}</p>
    ${cands.map(o => `<div class="card oc"><h3>${o.name}</h3>
-     <div class="meta">📍 ${esc(clean(o.location))} · ⛰ ${o.elevation_m}m · 🥾 ${walkTxt(o)}</div>
+     <div class="meta">${metaTxt(o)}</div>
      <div style="margin-bottom:9px">${tagsOf(o).map(x=>`<span class="tag">${x[1]}</span>`).join('')}${o.id===1?'<span class="tag o">'+(S.lang==='ko'?'입장료 있음':'Entrance fee')+'</span>':''}</div>
      <div style="display:flex;gap:8px"><button class="btn b-main b-sm" style="flex:1" data-act="pick" data-v="${o.id}">${t('swap_go')}</button><button class="btn b-sub b-sm" style="flex:1" data-act="open" data-v="${o.id}">${t('swap_info')}</button></div></div>`).join('')}`;
   return {body, foot: ''};
@@ -468,7 +609,7 @@ function tabbar(cur){
 function oCard(o){
   return `<button class="card tap oc" data-act="open" data-v="${o.id}">
     <h3>${o.name}</h3>
-    <div class="meta">📍 ${esc(clean(o.location))} · ⛰ ${o.elevation_m}m · 🥾 ${walkTxt(o)}</div>
+    <div class="meta">${metaTxt(o)}</div>
     <div>${tagsOf(o).map(x=>`<span class="tag">${x[1]}</span>`).join('')}${o.id===1?'<span class="tag o">'+(S.lang==='ko'?'입장료 있음':'Entrance fee')+'</span>':''}</div>
   </button>`;
 }
@@ -540,8 +681,9 @@ document.addEventListener('click', e => {
   }
 });
 
-/* 데이터: 같은 폴더의 oreums.json을 먼저 시도하고, 열리지 않으면 포함된 복사본을 씁니다 */
+/* 데이터: 같은 폴더의 oreums.json·indoor.json을 먼저 시도하고, 열리지 않으면 포함된 복사본을 씁니다 */
 fetch('oreums.json').then(r => r.json()).then(d => { DATA = d; render(true); }).catch(() => {});
+fetch('indoor.json').then(r => r.json()).then(d => { IN = d; render(true); }).catch(() => {});
 render();
 </script>
 </body>

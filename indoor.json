@@ -1,0 +1,107 @@
+{
+  "title": "비 오는 날 갈 만한 제주 실내 장소",
+  "description": "웹 검색으로 찾은 여행 매체와 블로그 소개글을 보고 정리한 목록이에요. 공식 정보가 아니라서 운영 시간, 요금, 예약 여부는 가기 전에 꼭 공식 안내로 확인해야 해요.",
+  "collected": "2026-12-16",
+  "notes": [
+    "장소 소개는 검색된 글의 내용을 짧게 줄여 쓴 것이고, 직접 가 보고 확인한 정보가 아니에요.",
+    "아이와 가기 좋다는 표시는 소개글에서 가족·아이용으로 분류된 곳만 true로 두었어요. 표시가 없으면 null이에요.",
+    "아쿠아플라넷(성산)과 아르떼뮤지엄(애월)처럼 멀리 떨어진 곳을 하루에 묶으면 이동 시간이 길어진다는 안내가 있어, 지역(zone)별로 묶어 쓰는 것이 좋아요."
+  ],
+  "places": [
+    {
+      "id": 101,
+      "name": "아쿠아플라넷 제주",
+      "kind": "수족관",
+      "zone": "성산",
+      "location": "제주 서귀포시 성산읍",
+      "kid_friendly": true,
+      "summary": "규모가 커서 비 오는 날 시간을 보내기 좋은 실내 수족관이에요. 다이빙 쇼, 물범 공연, 해녀 물질 시연이 볼거리로 소개돼요.",
+      "tip": "하루를 넉넉히 잡으라는 안내가 있어요.",
+      "sources": [
+        {"title": "제주 가족여행 비오는날 아이와 가볼만한곳 3곳, 실내 코스 총정리", "url": "https://www.trvlogue.com/ko/jeju-rainy-day-family-trip"},
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    },
+    {
+      "id": 102,
+      "name": "제주 빛의 벙커",
+      "kind": "미디어아트",
+      "zone": "성산",
+      "location": "제주 서귀포시 성산읍",
+      "kid_friendly": true,
+      "summary": "날씨와 상관없이 관광객이 많이 찾는 몰입형 미디어아트 전시예요. 자유롭게 돌아다니며 볼 수 있어 아이와도 가기 좋다고 소개돼요.",
+      "tip": "",
+      "sources": [
+        {"title": "비 오는 날 가기 좋은 제주 실내 공간", "url": "https://www.allurekorea.com/2023/07/04/%eb%b9%84-%ec%98%a4%eb%8a%94-%eb%82%a0-%ea%b0%80%ea%b8%b0-%ec%a2%8b%ec%9d%80-%ec%a0%9c%ec%a3%bc-%ec%8b%a4%eb%82%b4-%ea%b3%b5%ea%b0%84/"},
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    },
+    {
+      "id": 103,
+      "name": "제주 해녀박물관",
+      "kind": "박물관",
+      "zone": "구좌",
+      "location": "제주 제주시 구좌읍",
+      "kid_friendly": true,
+      "summary": "해녀의 역사와 생활, 물질 과정을 전시하는 박물관이에요. 해녀 문화를 알고 싶은 가족에게 알맞다고 소개돼요.",
+      "tip": "",
+      "sources": [
+        {"title": "제주 가족여행 비오는날 아이와 가볼만한곳 3곳, 실내 코스 총정리", "url": "https://www.trvlogue.com/ko/jeju-rainy-day-family-trip"}
+      ]
+    },
+    {
+      "id": 104,
+      "name": "아르떼뮤지엄 제주",
+      "kind": "미디어아트",
+      "zone": "애월",
+      "location": "제주 제주시 애월읍",
+      "kid_friendly": null,
+      "summary": "벽 전체가 움직이는 몰입형 미디어아트 전시예요. 빛과 소리, 향기를 함께 쓴다고 소개돼요.",
+      "tip": "호수가 보이는 뮤지엄 카페도 비 오는 날 가기 좋다는 소개가 있어요.",
+      "sources": [
+        {"title": "비 오는 날 가기 좋은 제주 실내 공간", "url": "https://www.allurekorea.com/2023/07/04/%eb%b9%84-%ec%98%a4%eb%8a%94-%eb%82%a0-%ea%b0%80%ea%b8%b0-%ec%a2%8b%ec%9d%80-%ec%a0%9c%ec%a3%bc-%ec%8b%a4%eb%82%b4-%ea%b3%b5%ea%b0%84/"},
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    },
+    {
+      "id": 105,
+      "name": "테디베어뮤지엄",
+      "kind": "박물관",
+      "zone": "중문",
+      "location": "제주 서귀포시 중문",
+      "kid_friendly": true,
+      "summary": "곰인형을 전시하는 실내 박물관으로, 가족 여행객에게 알맞은 곳으로 소개돼요.",
+      "tip": "",
+      "sources": [
+        {"title": "비 오는 날 가기 좋은 제주 실내 공간", "url": "https://www.allurekorea.com/2023/07/04/%eb%b9%84-%ec%98%a4%eb%8a%94-%eb%82%a0-%ea%b0%80%ea%b8%b0-%ec%a2%8b%ec%9d%80-%ec%a0%9c%ec%a3%bc-%ec%8b%a4%eb%82%b4-%ea%b3%b5%ea%b0%84/"},
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    },
+    {
+      "id": 106,
+      "name": "넥슨뮤지엄",
+      "kind": "체험 박물관",
+      "zone": "제주시",
+      "location": "제주 제주시",
+      "kid_friendly": true,
+      "summary": "게임과 코딩을 체험해 볼 수 있는 실내 박물관이에요.",
+      "tip": "",
+      "sources": [
+        {"title": "제주 가족여행 비오는날 아이와 가볼만한곳 3곳, 실내 코스 총정리", "url": "https://www.trvlogue.com/ko/jeju-rainy-day-family-trip"}
+      ]
+    },
+    {
+      "id": 107,
+      "name": "오설록 티뮤지엄",
+      "kind": "박물관",
+      "zone": "안덕",
+      "location": "제주 서귀포시 안덕면",
+      "kid_friendly": null,
+      "summary": "한국 차 문화를 보여 주는 조용한 실내 공간으로 소개돼요.",
+      "tip": "",
+      "sources": [
+        {"title": "things to do in jeju on a rainy day", "url": "https://www.ivisitkorea.com/things-to-do-in-jeju-on-a-rainy-day/"}
+      ]
+    }
+  ]
+}
