@@ -101,12 +101,37 @@
     header h1 { font-size: 23px; }
     section, .summary { padding: 18px 16px; }
   }
-  @media print { header { background: var(--sea); } section, .summary { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; } }
+  .pdf-btn { float: right; margin: 0 0 10px 12px; padding: 9px 18px; border: 0; border-radius: 999px; background: #fff; color: var(--sea); font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+  .pdf-btn:hover { background: var(--tangerine-soft); }
+  .pdf-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.18); }
+
+  /* ───── 인쇄(PDF 저장) ───── */
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 13.5px; }
+    .no-print, .pdf-btn { display: none !important; }
+    header { padding: 22px 20px 36px; border-radius: 0; }
+    main { margin-top: -20px; padding: 0; }
+    .wrap { max-width: none; }
+    /* 그래프·카드는 페이지 중간에서 잘리지 않게 한 덩어리로 유지 */
+    section, .summary, .notice, .insight, .group, .theme, .kpi, .analysis, .sharebar, .col, .donut-wrap, .hbar, blockquote, .insights .lead, .groups-box .lead {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    section, .summary, .insights, .groups-box { box-shadow: none; border: 1px solid var(--line); margin-bottom: 12px; }
+    /* 길이가 긴 묶음 상자는 안의 카드 단위로만 나눔 */
+    .insights, .groups-box, section.long { break-inside: auto; page-break-inside: auto; }
+    .insights h2, .groups-box h2, section h2, .summary h2, .meta { break-after: avoid; page-break-after: avoid; }
+    .groups { grid-template-columns: repeat(2, 1fr); }
+    .insights, .groups-box { margin-top: 0; }
+    details > summary { display: none; }
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
+    <button type="button" class="pdf-btn no-print" id="pdf-btn" onclick="window.print()" title="A4 인쇄 화면에서 'PDF로 저장'을 고르세요">PDF로 저장</button>
     <h1>제주 여행자 불편 사항 설문 리포트</h1>
     <p>제주 여행 중 겪는 불편을 알아보기 위한 설문 결과 (앱 기획용)</p>
     <div class="kpis" id="kpis"></div>
@@ -407,6 +432,15 @@ $('#insights').innerHTML = INSIGHTS.map((it, k) =>
   '<div class="insight"><div class="num">' + (k + 1) + '</div><h3>' + it.title + '</h3>' +
   '<p class="evidence"><span>근거 </span>' + it.evidence + '</p><p class="act">' + it.action + '</p></div>').join('');
 $('#foot-n').textContent = N;
+
+// 주관식의 "나머지 N건 보기"는 PDF에서도 모두 보이도록, 인쇄하는 동안만 펼침
+QUESTIONS[9].el.classList.add('long');
+let reopen = [];
+window.addEventListener('beforeprint', () => {
+  reopen = Array.from(document.querySelectorAll('details:not([open])'));
+  reopen.forEach((d) => d.setAttribute('open', ''));
+});
+window.addEventListener('afterprint', () => { reopen.forEach((d) => d.removeAttribute('open')); reopen = []; });
 </script>
 </body>
 </html>
