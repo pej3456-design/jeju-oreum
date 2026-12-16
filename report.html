@@ -28,6 +28,23 @@
   .insights { background: var(--card); border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(35,41,45,.06); border-top: 5px solid var(--tangerine); }
   .insights h2 { margin: 0 0 4px; font-size: 20px; color: var(--sea); }
   .insights .lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .groups-box { background: var(--card); border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(35,41,45,.06); border-top: 5px solid var(--sea); }
+  .groups-box h2 { margin: 0 0 4px; font-size: 20px; color: var(--sea); }
+  .groups-box .lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .sharebar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+  .sharebar div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .group { border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; border-top: 5px solid var(--gc); }
+  .group h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+  .group .ratio { color: var(--gc); font-weight: 800; font-size: 14px; margin: 2px 0 4px; }
+  .group .desc { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; }
+  .group dl { margin: 0; font-size: 14px; }
+  .group dt { font-weight: 800; font-size: 12.5px; color: var(--muted); margin-top: 9px; }
+  .group dd { margin: 1px 0 0; }
+  .group dd b { background: var(--sea-soft); border-radius: 6px; padding: 0 6px; }
+  .group dd.big { font-size: 15px; font-weight: 700; }
+  .group dd .sub { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+  @media (max-width: 640px) { .groups { grid-template-columns: 1fr; } }
   .insight { display: grid; grid-template-columns: 40px 1fr; gap: 4px 14px; padding: 16px 0; border-top: 1px solid var(--line); }
   .insight .num { grid-row: span 3; width: 36px; height: 36px; border-radius: 50%; background: var(--tangerine); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
   .insight h3 { margin: 0; font-size: 17px; line-height: 1.45; }
@@ -110,6 +127,12 @@
       <h2>인사이트 5가지</h2>
       <p class="lead">설문 결과를 종합해 앱 기획에 바로 쓸 수 있는 시사점을 정리했습니다. 근거 숫자는 아래 문항별 결과와 교차 집계에서 가져왔습니다.</p>
       <div id="insights"></div>
+    </div>
+    <div class="groups-box" id="groups-box">
+      <h2>응답자 그룹 4가지</h2>
+      <p class="lead">비슷한 특징끼리 응답자를 나눴습니다. 해외 거주 → 아이·어르신 동반 가족 → 혼자 → 커플·친구 순서로 한 번씩만 배정해 겹치지 않으며, 각 그룹의 연령·이동 수단이 서로 뚜렷이 달라 대표 그룹으로 볼 수 있습니다. 그룹별 응답자가 적어(7~18명) 경향을 보는 용도입니다.</p>
+      <div class="sharebar" id="sharebar"></div>
+      <div class="groups" id="groups"></div>
     </div>
     <div id="sections"></div>
   </div>
@@ -328,6 +351,58 @@ $('#kpis').innerHTML =
   '<div class="kpi"><b>' + (100 - share(4, '특별히 불편한 점 없음')) + '%</b><span>여행 중 불편을 겪었다</span></div>' +
   '<div class="kpi"><b>' + share(8, '휴무일·영업시간') + '%</b><span>휴무·영업시간 확인이 가장 필요</span></div>';
 $('#summary').innerHTML = SUMMARY_POINTS.map((s) => '<li>' + s + '</li>').join('');
+// ───────── 응답자 그룹 ─────────
+const SHORT = { '부모님 등 어르신을 동반한 가족': '어르신 동반 가족', '아이를 동반한 가족': '아이 동반 가족', '버스·택시 등 대중교통': '대중교통',
+  '자가용 (배편·차량 선적)': '자가용', '수도권 (서울·경기·인천)': '수도권' };
+const short = (s) => SHORT[s] || s;
+// 열 번호: 거주 1, 동행 2, 이동 3, 연령 0, 불편 4, 일정 6, 기능 8
+function segment(r) {
+  if (r[1] === '해외') return 'foreign';
+  if (r[2] === '아이를 동반한 가족' || r[2] === '부모님 등 어르신을 동반한 가족') return 'family';
+  if (r[2] === '혼자') return 'solo';
+  return 'couple';
+}
+const GROUPS = [
+  { key: 'family', name: '차로 움직이는 가족 여행자', color: '#0f6f7a', desc: '아이·어르신과 함께 차로 다니는 30~40대 중심의 가족' },
+  { key: 'couple', name: '렌터카로 즐기는 커플·친구', color: '#f28c1b', desc: '렌터카로 다니는 20~30대 커플·친구 여행자' },
+  { key: 'solo', name: '대중교통·도보 혼자 여행자', color: '#3f9aa5', desc: '대중교통이나 도보로 다니는 20~30대 혼자 여행자' },
+  { key: 'foreign', name: '언어 장벽에 막힌 외국인', color: '#d9700a', desc: '해외에서 온 20~30대 여행자, 일정 짜기도 가장 힘들어함' }
+];
+function topN(rows, col, opts, k, multi, skip) {
+  const n = rows.length;
+  return opts.filter((o) => o !== skip).map((o) => ({ label: o, c: rows.filter((r) => (multi ? r[col].includes(o) : r[col] === o)).length }))
+    .sort((a, b) => b.c - a.c).slice(0, k).map((x) => ({ label: x.label, c: x.c, p: pct(x.c, n) }));
+}
+function dist(rows, col, k) {
+  const m = {};
+  rows.forEach((r) => { m[r[col]] = (m[r[col]] || 0) + 1; });
+  return Object.keys(m).sort((a, b) => m[b] - m[a]).slice(0, k).map((l) => short(l) + ' ' + m[l] + '명').join(' · ');
+}
+(function () {
+  const q5 = QUESTIONS[4].options, q9 = QUESTIONS[8].options;
+  const by = {};
+  ROWS.forEach((r) => { (by[segment(r)] = by[segment(r)] || []).push(r); });
+  const sorted = GROUPS.slice().sort((a, b) => (by[b.key] || []).length - (by[a.key] || []).length);
+  $('#sharebar').innerHTML = sorted.map((g) => {
+    const n = (by[g.key] || []).length;
+    return '<div style="width:' + (n / N * 100) + '%;background:' + g.color + '" title="' + esc(g.name) + '">' + pct(n, N) + '%</div>';
+  }).join('');
+  $('#groups').innerHTML = sorted.map((g) => {
+    const rows = by[g.key] || [], n = rows.length;
+    if (!n) return '';
+    const pain = topN(rows, 4, q5, 2, true, '특별히 불편한 점 없음');
+    const want = topN(rows, 8, q9, 2, true);
+    const hard = rows.filter((r) => /불편했다|매우 불편했다/.test(r[6])).length;
+    const line = (x) => esc(x.label) + ' <b>' + x.p + '%</b> (' + x.c + '/' + n + '명)';
+    return '<div class="group" style="--gc:' + g.color + '"><h3>' + esc(g.name) + '</h3>' +
+      '<div class="ratio">' + n + '명 · 전체의 ' + pct(n, N) + '%</div><p class="desc">' + esc(g.desc) + '</p><dl>' +
+      '<dt>주요 특징</dt><dd>동행: ' + esc(dist(rows, 2, 3)) + '<br>연령: ' + esc(dist(rows, 0, 3)) + '<br>이동: ' + esc(dist(rows, 3, 3)) + '</dd>' +
+      '<dt>가장 큰 불편</dt><dd class="big">' + line(pain[0]) + '<span class="sub">' + (pain[1].c === pain[0].c ? '같은 비율 ' : '그다음 ') + line(pain[1]) + '</span></dd>' +
+      '<dt>가장 원하는 기능</dt><dd class="big">' + line(want[0]) + '<span class="sub">' + (want[1].c === want[0].c ? '같은 비율 ' : '그다음 ') + line(want[1]) + '</span></dd>' +
+      '<dt>일정 짜기가 불편했다</dt><dd>' + hard + '/' + n + '명 (' + pct(hard, n) + '%)</dd></dl></div>';
+  }).join('');
+})();
+
 $('#insights').innerHTML = INSIGHTS.map((it, k) =>
   '<div class="insight"><div class="num">' + (k + 1) + '</div><h3>' + it.title + '</h3>' +
   '<p class="evidence"><span>근거 </span>' + it.evidence + '</p><p class="act">' + it.action + '</p></div>').join('');
