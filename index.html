@@ -6,7 +6,7 @@
 <title>제주 삼춘픽</title>
 <style>
   :root{
-    --green:#5e8c26; --green-d:#3f6118; --green-l:#eaf3d4;
+    --green:#4f7a1f; --green-d:#32520f; --green-l:#eaf3d4;
     --stone:#352f38; --stone-m:#6b656f; --stone-l:#edebef;
     --cream:#fdf3d8; --bg:#faf8f1; --white:#fff;
     --tang:#f48a1e; --tang-l:#fdebd0; --line:#e1e8c9;
@@ -17,12 +17,12 @@
   button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
   /* 데모 패널 (큰 화면에서만) */
-  .demo{width:210px;background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:14px;font-size:13px;box-shadow:0 8px 22px rgba(94,140,38,.12)}
-  .demo h3{font-size:13px;color:var(--green-d);margin-bottom:8px}
+  .demo{width:210px;background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:14px;font-size:0.8125rem;box-shadow:0 8px 22px rgba(94,140,38,.12)}
+  .demo h3{font-size:0.8125rem;color:var(--green-d);margin-bottom:8px}
   .demo .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-  .demo button{border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;background:var(--white)}
+  .demo button{border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;font-size:0.8125rem;font-weight:700;background:var(--white)}
   .demo button.on{background:var(--green);color:#fff;border-color:var(--green)}
-  .demo p{font-size:11.5px;color:var(--stone-m);line-height:1.45}
+  .demo p{font-size:0.8125rem;color:var(--stone-m);line-height:1.45}
 
   /* 휴대폰 */
   .phone{position:relative;width:390px;height:min(844px,calc(100vh - 24px));background:var(--bg);border:10px solid var(--stone);border-radius:42px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(53,47,56,.28)}
@@ -36,33 +36,33 @@
 
   /* 공통 */
   .hdr{display:flex;align-items:center;gap:8px;padding:14px 0 10px;position:sticky;top:0;background:var(--bg);z-index:5}
-  .hdr h1{font-size:20px;flex:1;letter-spacing:-.4px;color:var(--green-d)}
-  .ic{width:38px;height:38px;border-radius:50%;background:var(--white);border:1.5px solid var(--line);font-size:17px;display:grid;place-items:center}
-  .ic.lang{width:auto;padding:0 12px;font-size:12.5px;font-weight:800;border-radius:999px}
-  .btn{display:block;width:100%;font-weight:800;font-size:16px;border-radius:999px;padding:14px 18px;box-shadow:0 4px 10px rgba(53,47,56,.16);text-align:center}
+  .hdr h1{font-size:1.25rem;flex:1;letter-spacing:-.4px;color:var(--green-d)}
+  .ic{width:44px;height:44px;border-radius:50%;background:var(--white);border:1.5px solid var(--line);font-size:1.0625rem;display:grid;place-items:center}
+  .ic.lang{width:auto;padding:0 12px;font-size:0.8125rem;font-weight:800;border-radius:999px}
+  .btn{display:block;width:100%;min-height:48px;font-weight:800;font-size:1rem;border-radius:999px;padding:14px 18px;box-shadow:0 4px 10px rgba(53,47,56,.16);text-align:center}
   .btn:active{transform:translateY(2px);box-shadow:none}
   .b-main{background:var(--green);color:#fff}
   .b-sub{background:var(--white);color:var(--green-d);box-shadow:inset 0 0 0 1.5px var(--green)}
   .b-pt{background:var(--tang);color:#2b1700}
-  .b-off{background:var(--stone-l);color:#9a94a0;box-shadow:none}
-  .b-sm{display:inline-block;width:auto;font-size:13.5px;padding:8px 16px}
+  .b-off{background:var(--stone-l);color:#67616d;box-shadow:none}
+  .b-sm{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:44px;font-size:0.9375rem;padding:8px 18px}
   .card{background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:0 5px 14px rgba(53,47,56,.07);margin-bottom:11px}
   .card.tap{cursor:pointer;text-align:left;width:100%;display:block}
   .card.tap:active{background:var(--green-l)}
-  .ph{border-style:dashed;background:var(--bg);box-shadow:none;color:var(--stone-m);font-size:13px}
+  .ph{border-style:dashed;background:var(--bg);box-shadow:none;color:var(--stone-m);font-size:0.8125rem}
   .chips{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 12px}
-  .chip{font-size:13px;font-weight:800;border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;background:var(--white)}
+  .chip{display:inline-flex;align-items:center;min-height:44px;font-size:0.9375rem;font-weight:800;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;background:var(--white)}
   .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
-  .tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--green-l);color:var(--green-d);margin-right:5px}
+  .tag{display:inline-block;font-size:0.8125rem;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--green-l);color:var(--green-d);margin-right:5px}
   .tag.o{background:var(--tang-l);color:#a85200}
-  .sub{font-size:12.5px;color:var(--stone-m)}
-  h2.sec{font-size:15px;margin:16px 0 8px;color:var(--green-d)}
+  .sub{font-size:0.8125rem;color:var(--stone-m)}
+  h2.sec{font-size:0.9375rem;margin:16px 0 8px;color:var(--green-d)}
 
   /* 말풍선 */
   .talk{display:flex;gap:10px;align-items:flex-start;margin:6px 0 14px}
   .ava{flex:none;width:56px;height:56px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);overflow:hidden;display:grid;place-items:center}
   .ava img{width:100%;height:100%;object-fit:contain}
-  .bub{position:relative;background:var(--green-l);border:1.5px solid var(--green);border-radius:16px;padding:10px 13px;font-size:14.5px;font-weight:700;color:var(--green-d);flex:1;line-height:1.45}
+  .bub{position:relative;background:var(--green-l);border:1.5px solid var(--green);border-radius:16px;padding:10px 13px;font-size:0.9062rem;font-weight:700;color:var(--green-d);flex:1;line-height:1.45}
   .bub:before{content:"";position:absolute;left:-9px;top:16px;border:7px solid transparent;border-right-color:var(--green);border-left:0}
   .bub.t{background:var(--tang-l);border-color:var(--tang);color:#7a3a05}
   .bub.t:before{border-right-color:var(--tang)}
@@ -72,70 +72,94 @@
   .hero{text-align:center;padding:26px 0 6px}
   .hero .big{width:120px;height:120px;margin:0 auto 8px;background:var(--cream);border-radius:50%;padding:8px 10px 0}
   .hero .big img{width:100%;height:100%;object-fit:contain}
-  .hero h1{font-size:24px;color:var(--green-d);letter-spacing:-.5px}
-  .q{font-size:15px;font-weight:800;margin:16px 0 8px}
+  .hero h1{font-size:1.5rem;color:var(--green-d);letter-spacing:-.5px}
+  .q{font-size:0.9375rem;font-weight:800;margin:16px 0 8px}
   .opts{display:flex;gap:8px;flex-wrap:wrap}
-  .opt{flex:1 1 auto;border:1.5px solid var(--line);background:var(--white);border-radius:14px;padding:11px 12px;font-weight:800;font-size:14px;text-align:center}
+  .opt{flex:1 1 auto;min-height:48px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);background:var(--white);border-radius:14px;padding:8px 12px;font-weight:800;font-size:0.875rem;text-align:center}
   .opt.on{background:var(--green);color:#fff;border-color:var(--green)}
-  .note{font-size:12.5px;color:var(--stone-m);margin-top:7px}
+  .note{font-size:0.8125rem;color:var(--stone-m);margin-top:7px}
 
   /* 오름 카드 */
-  .oc h3{font-size:17px;margin-bottom:3px}
-  .oc .meta{font-size:12.5px;color:var(--stone-m);margin:2px 0 7px}
+  .oc h3{font-size:1.0625rem;margin-bottom:3px;display:block}
+  .oc .meta{font-size:0.8125rem;color:var(--stone-m);margin:2px 0 7px}
   .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-  .fact{background:var(--stone-l);border-radius:12px;padding:8px 10px;font-size:12.5px}
-  .fact b{display:block;font-size:11px;color:var(--stone-m);margin-bottom:2px}
-  .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.45}
+  .fact{background:var(--stone-l);border-radius:12px;padding:8px 10px;font-size:0.8125rem}
+  .fact b{display:block;font-size:0.8125rem;color:var(--stone-m);margin-bottom:2px}
+  .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:0.8438rem;line-height:1.45}
   .ck:first-child{border-top:0;padding-top:0}.ck:last-child{padding-bottom:0}
-  .ck .ci{flex:none;font-size:18px;width:24px;text-align:center}
-  .ck b{display:block;font-size:12px;color:var(--stone-m);margin-bottom:1px}
+  .ck .ci{flex:none;font-size:1.125rem;width:24px;text-align:center}
+  .ck b{display:block;font-size:0.8125rem;color:var(--stone-m);margin-bottom:1px}
   .ck > div{flex:1}
-  .ck .ok{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green-l);color:var(--green-d);font-weight:800;font-size:13px;display:grid;place-items:center}
+  .ck .ok{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green-l);color:var(--green-d);font-weight:800;font-size:0.8125rem;display:grid;place-items:center}
   .ck .ok.no{background:var(--tang-l);color:#a85200}
-  .story{font-size:14.5px;line-height:1.65}
+  .story{font-size:0.9062rem;line-height:1.65}
   .quote{border-left:4px solid var(--green);padding:2px 0 2px 12px}
 
   /* 비교 */
-  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+  .cmp{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
   .cmp .col{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:10px}
   .cmp .col.new{background:var(--green-l);border-color:var(--green)}
-  .cmp h4{font-size:12.5px;margin-bottom:7px;color:var(--stone-m)}
+  .cmp h4{font-size:0.8125rem;margin-bottom:7px;color:var(--stone-m)}
   .cmp .col.new h4{color:var(--green-d)}
-  .cmp .it{font-size:13px;font-weight:700;padding:6px 0;border-top:1px dashed var(--line)}
+  .cmp .it{font-size:0.9375rem;font-weight:700;padding:8px 0;border-top:1px dashed var(--line)}
   .cmp .it:first-of-type{border-top:0}
-  .cmp .it small{display:block;font-weight:400;color:var(--stone-m);font-size:11.5px}
-  .cmp .it .sw{margin-top:4px;font-size:11.5px;font-weight:800;color:var(--green-d);text-decoration:underline}
+  .cmp .it small{display:block;font-weight:400;color:var(--stone-m);font-size:0.8125rem}
+  .cmp .it .nm{display:block;width:100%;min-height:44px;text-align:left;font-weight:800;font-size:0.9375rem}
 
   /* 내 일정 */
   .pi{display:flex;align-items:center;gap:9px}
-  .pi .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
-  .pi .tx{flex:1;text-align:left}
-  .pi .tx b{display:block;font-size:15px}
-  .pi .acts button{width:30px;height:30px;border-radius:9px;background:var(--stone-l);font-size:13px;font-weight:800;margin-left:3px}
+  .pi .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:0.875rem}
+  .pi .tx{flex:1;text-align:left;min-height:44px}
+  .pi .tx b{display:block;font-size:0.9375rem}
+  .pi .acts{display:flex}.pi .acts button{width:44px;height:44px;border-radius:12px;background:var(--stone-l);font-size:0.9375rem;font-weight:800;margin-left:2px}
 
   /* 하단 */
   .tabbar{display:flex;background:var(--white);border-top:1.5px solid var(--line);padding:6px 8px 10px}
-  .tabbar button{flex:1;padding:9px 0;border-radius:14px;font-weight:800;font-size:14px;color:var(--stone-m)}
+  .tabbar button{flex:1;min-height:48px;padding:9px 0;border-radius:14px;font-weight:800;font-size:0.875rem;color:var(--stone-m)}
   .tabbar button.on{background:var(--green);color:#fff}
   .action{padding:10px 16px 14px;background:var(--bg);border-top:1.5px solid var(--line)}
 
-  .toast{position:absolute;left:14px;right:14px;bottom:86px;background:var(--stone);color:#fff;border-radius:16px;padding:11px 14px;font-size:14px;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-  .toast button{color:#ffd27a;font-weight:800;font-size:13px;white-space:nowrap}
-  .modal{position:absolute;inset:0;background:rgba(53,47,56,.92);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;color:#fff}
-  .modal .k{font-size:15px;opacity:.85;margin-bottom:12px}
-  .modal .nm{font-size:44px;font-weight:800;line-height:1.2;margin-bottom:14px}
-  .modal .ad{font-size:22px;font-weight:700;margin-bottom:26px;line-height:1.4}
+  .toast{position:absolute;left:14px;right:14px;bottom:86px;background:var(--stone);color:#fff;border-radius:16px;padding:11px 14px;font-size:0.875rem;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .toast button{color:#ffd27a;font-weight:800;font-size:0.875rem;white-space:nowrap;min-height:44px;padding:0 6px}
+  .modal{position:absolute;inset:0;cursor:pointer;background:rgba(53,47,56,.92);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;color:#fff}
+  .modal .k{font-size:0.9375rem;opacity:.85;margin-bottom:12px}
+  .modal .nm{font-size:2.75rem;font-weight:800;line-height:1.2;margin-bottom:14px}
+  .modal .ad{font-size:1.375rem;font-weight:700;margin-bottom:26px;line-height:1.4}
   .modal .btn{max-width:260px}
-  .foot-note{font-size:11.5px;color:var(--stone-m);text-align:center;margin:14px 0 0}
+  .foot-note{font-size:0.8125rem;color:var(--stone-m);text-align:center;margin:14px 0 0}
+  .cmp:after{content:"→";position:absolute;left:50%;top:44px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--tang);color:#2b1700;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 8px rgba(53,47,56,.25);z-index:2}
+  .cmp .it .sw{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:6px;border-radius:12px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--green);font-size:0.875rem;font-weight:800;color:var(--green-d)}
+  .cmp .col .foot{font-size:0.8125rem;color:var(--stone-m);margin-top:6px}
+  .ocs h3{font-size:1.0625rem;margin-bottom:3px}
+  .ocs .meta{font-size:0.8125rem;color:var(--stone-m);margin:2px 0 7px}
+  /* 접근성 */
+  :focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} .btn:active{transform:none} }
+  /* 오늘 화면 머리말·카드 아이콘·삼춘픽 배지 */
+  .brand{display:flex;align-items:center;gap:7px;flex:1;font-weight:800;font-size:0.9375rem;color:var(--green-d)}
+  .brand .lg{width:34px;height:34px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);overflow:hidden;display:grid;place-items:center}
+  .brand .lg img{width:100%;height:100%;object-fit:contain}
+  h1.greet{font-size:1.5rem;letter-spacing:-.5px;color:var(--green-d);margin:2px 0 8px}
+  .sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 8px}
+  .sechead h2{font-size:1.0625rem;color:var(--green-d)}
+  .sechead .sub{text-align:right}
+  .oc{display:flex;gap:12px;align-items:flex-start}
+  .oc .ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--cream);border:1.5px solid var(--line);display:grid;place-items:center;font-size:1.5rem}
+  .oc .tx{flex:1;min-width:0}
+  .pick{display:inline-block;font-size:0.8125rem;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--tang);color:#2b1700;margin-right:5px}
+  .lnk{display:flex;align-items:center;min-height:44px;color:var(--green-d);font-weight:700;text-decoration:underline;line-height:1.35}
+  .err{border-color:var(--tang);background:var(--tang-l)}
+  .plain{font-size:0.9375rem;color:var(--green-d);font-weight:700;margin:0 0 12px}
+  .tag.o{color:#8a4300}
 </style>
 </head>
 <body>
 
 <aside class="demo" id="demo">
   <h3>🗿 발표용 도구</h3>
-  <h3 style="margin-top:2px;color:var(--stone-m);font-size:12px">오늘 날씨</h3>
+  <h3 style="margin-top:2px;color:var(--stone-m);font-size:0.8125rem">오늘 날씨</h3>
   <div class="row"><button data-act="weather" data-v="rain" id="dw-rain">🌧 비</button><button data-act="weather" data-v="sun" id="dw-sun">☀️ 맑음</button></div>
-  <h3 style="color:var(--stone-m);font-size:12px">화면 바로 가기</h3>
+  <h3 style="color:var(--stone-m);font-size:0.8125rem">화면 바로 가기</h3>
   <div class="row">
     <button data-act="jump" data-v="setup">1 설정</button>
     <button data-act="jump" data-v="today">2 오늘</button>
@@ -379,7 +403,11 @@ const T = {
   ck_t:'한눈에 체크', ck_walk:'걷는 시간', ck_short:'짧은 편이에요', ck_mid:'넉넉히 한 시간쯤 잡으세요',
   ck_kid:'아이와', ck_kid_s:'걷는 시간이 짧아서 부담이 적어요', ck_kid_m:'걷는 시간이 조금 길어요. 쉬어 가며 다녀오세요',
   ck_rain:'비 오는 날', ck_rain_s:'짧게 다녀오기 좋아요', ck_rain_m:'걷는 시간이 긴 편이라 비 오는 날엔 다른 곳이 나아요',
-  ck_fee:'입장료', ck_fee_v:'있어요', ck_close:'탐방로', ck_close_v:'막아 두는 시간이 있을 수 있어요. 가기 전에 확인하세요'
+  ck_fee:'입장료', ck_fee_v:'있어요', ck_close:'탐방로', ck_close_v:'막아 두는 시간이 있을 수 있어요. 가기 전에 확인하세요',
+  hint_rain:'🌧 실내 먼저', hint_child:'👧 아이와 가기 좋은 곳 먼저', pick_badge:'삼춘픽',
+  err_t:'장소를 불러오지 못했어요', err_b:'파일을 읽지 못했어요. 인터넷이나 파일 위치를 확인하고 다시 눌러 주세요.', retry:'다시 불러오기',
+  still_err:'아직 못 불러왔수다. 잠시 뒤 다시 눌러 주세요.', loaded:'불러왔수다!', foot_orig:'☀️ 맑은 날엔 이 코스', foot_new:'🌧 오늘은 이 코스',
+  logo_alt:'돌삼춘'
  },
  en:{
   appname:'Samchun Pick', hello:"Welcome! I'm Samchun", hello_b:"Welcome! I'm Samchun. Tell me three things and I'll pick your way.",
@@ -419,7 +447,11 @@ const T = {
   ck_t:'Quick check', ck_walk:'Walking time', ck_short:'A short walk', ck_mid:'Allow about an hour',
   ck_kid:'With kids', ck_kid_s:'Short walk, easy for kids', ck_kid_m:'A bit longer. Take breaks along the way',
   ck_rain:'On rainy days', ck_rain_s:'Good for a quick visit', ck_rain_m:'Long walk, better to pick another place in the rain',
-  ck_fee:'Entrance fee', ck_fee_v:'Yes', ck_close:'Trail', ck_close_v:'Trails may close at certain hours. Check before you go'
+  ck_fee:'Entrance fee', ck_fee_v:'Yes', ck_close:'Trail', ck_close_v:'Trails may close at certain hours. Check before you go',
+  hint_rain:'🌧 Indoor first', hint_child:'👧 Kid-friendly first', pick_badge:"Samchun's pick",
+  err_t:"Couldn't load the places", err_b:'The data file could not be read. Check your connection or the file location and try again.', retry:'Try again',
+  still_err:"Still can't load. Please try again in a moment.", loaded:'Loaded!', foot_orig:'☀️ Course for sunny days', foot_new:'🌧 Course for today',
+  logo_alt:'Dol Samchun'
  }
 };
 
@@ -430,10 +462,10 @@ let S = fresh();
 const t = k => (T[S.lang][k] !== undefined ? T[S.lang][k] : T.ko[k]);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = s => document.querySelector(s);
-const IMG = '<img src="assets/dolsamchun.webp" alt="돌삼춘">';
+const IMG = '<img src="assets/dolsamchun.webp" alt="돌삼춘" onerror="this.replaceWith(document.createTextNode(\'🗿\'))">';
 
 /* ───── 오름 데이터 도우미 ───── */
-const O = () => DATA.oreums;                 /* 오름 6곳 (oreums.json) */
+const O = () => (DATA && DATA.oreums) || [];  /* 오름 6곳 (oreums.json) */
 const I = () => (IN && IN.places) || [];     /* 비 오는 날 실내 장소 (indoor.json) */
 const ALL = () => O().concat(I());
 const isIn = o => o.id >= 100;
@@ -455,7 +487,10 @@ const tagsOf = o => { const r = [];
 /* 플랜 B 기본 코스: 같은 동쪽 지역(성산·구좌)의 실내 장소 세 곳. 바꾸기 후보는 나머지 실내 장소 */
 const DEFAULT_B = [101, 102, 103];
 const planBCandidates = () => I().slice();
-const ensurePlanB = () => { if (!S.planB) { const ids = DEFAULT_B.filter(id => byId(id)); S.planB = ids.length === 3 ? ids : I().slice(0,3).map(o => o.id); } };
+const ensurePlanB = () => { if (!S.planB || (S.planB.length === 0 && I().length)) { const ids = DEFAULT_B.filter(id => byId(id)); S.planB = ids.length === 3 ? ids : I().slice(0,3).map(o => o.id); } };
+const iconOf = o => !isIn(o) ? '⛰' : ({'수족관':'🐠','미디어아트':'🎨','박물관':'🏛','체험 박물관':'🎮'}[o.kind] || '🏛');
+/* 삼춘이 골라 둔 곳: 비 오는 날은 플랜 B 실내 3곳, 맑은 날은 원래 코스(오름 3곳) */
+const pickIds = () => { ensurePlanB(); return S.rain ? S.planB : O().slice(0,3).map(o => o.id); };
 
 /* ───── 화면 ───── */
 const SCREENS = {
@@ -475,7 +510,7 @@ const SCREENS = {
    <div class="opts">${T_.move.map((w,i)=>`<button class="opt ${S.move===['car','bus','walk'][i]?'on':''}" data-act="move" data-v="${['car','bus','walk'][i]}">${w}</button>`).join('')}</div>
    <p class="note">${t('move_note')}</p>`;
   const foot = `<div class="action"><button class="btn b-main" data-act="start">${t('go')}</button>
-     <button class="btn b-sub" style="margin-top:9px;box-shadow:none;font-size:14px;padding:10px" data-act="skip">${t('skip')}</button></div>`;
+     <button class="btn b-sub" style="margin-top:9px;box-shadow:none;font-size:0.875rem;padding:10px" data-act="skip">${t('skip')}</button></div>`;
   return {body, foot};
  },
 
@@ -485,17 +520,18 @@ const SCREENS = {
   /* 비 오는 날은 실내 먼저, 오름은 걷는 시간이 짧은 순. 아이 동반이면 아이와 가기 좋은 곳·짧은 곳을 앞으로 */
   const rank = o => (S.rain ? (isIn(o) ? 0 : 2) : (isIn(o) ? 2 : 0)) + (child ? (isIn(o) ? (o.kid_friendly ? 0 : 0.5) : (isShort(o) ? 0 : 0.5)) : 0);
   list = list.slice().sort((a,b) => rank(a) - rank(b) || (isIn(a) || isIn(b) ? a.id - b.id : (S.rain || child ? mins(a)[0] - mins(b)[0] : 0) || a.id - b.id));
+  const hints = [S.rain ? t('hint_rain') : '', child ? t('hint_child') : ''].filter(Boolean).join(' · ');
+  const noData = ALL().length === 0;
   const body = `
-   ${hdr(t('today'), true)}
-   <div class="talk"><div class="ava">${IMG}</div><div class="bub ${S.rain?'t':''}">
-     ${S.rain ? t('rain_b') : t('sun_b')}
-     ${S.rain ? `<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button>` : ''}
-   </div></div>
-   ${child ? `<p class="sub" style="margin:-4px 0 6px">👧 ${t('child_note')}</p>` : ''}
-   ${S.rain ? `<p class="sub" style="margin:0 0 10px">${t('sort_rain')}</p>` : ''}
-   <h2 class="sec" style="margin-top:4px">${t('list_t')}</h2>
-   <div class="chips">${[['all','chip_all'],['in','chip_in'],['short','chip_short'],['sun','chip_sun'],['grass','chip_grass']].map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" data-act="filter" data-v="${k}">${t(l)}</button>`).join('')}</div>
-   ${list.length ? list.map(oCard).join('') : `<p class="sub">${t('empty_list')}</p>`}
+   <div class="hdr"><div class="brand"><span class="lg">${IMG}</span>${t('appname')}</div>
+     <button class="ic lang" data-act="togglelang">🌐 ${S.lang==='ko'?'EN':'한국어'}</button><button class="ic" data-act="settings" aria-label="settings">⚙</button></div>
+   <h1 class="greet">${t('today')}</h1>
+   ${S.rain
+     ? `<div class="talk"><div class="ava">${IMG}</div><div class="bub t" role="status">${t('rain_b')}<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button></div></div>`
+     : `<p class="plain">☀️ ${t('sun_b')}</p>`}
+   <div class="sechead"><h2>${t('list_t')}</h2><span class="sub">${hints}</span></div>
+   <div class="chips" role="group">${[['all','chip_all'],['in','chip_in'],['short','chip_short'],['sun','chip_sun'],['grass','chip_grass']].map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" aria-pressed="${S.filter===k}" data-act="filter" data-v="${k}">${t(l)}</button>`).join('')}</div>
+   ${noData ? errCard() : (list.length ? list.map(oCard).join('') : `<div class="card ph">${t('empty_list')}<br><button class="btn b-sub b-sm" style="margin-top:8px" data-act="filter" data-v="all">${t('chip_all')}</button></div>`)}
    <div class="card ph">${t('status_note')}</div>
    <p class="foot-note">${t('data_note')}<br>${t('in_data')}</p>`;
   return {body, foot: tabbar('today')};
@@ -506,7 +542,7 @@ const SCREENS = {
   const inPlan = S.plan.includes(o.id);
   const swap = S.swapIdx !== null && S.stack[S.stack.length-1] === 'swap';
   const indoor = isIn(o);
-  const bub = indoor ? t('bub_in') : (o.id === 1 ? t('bub_fee') : t('bub_close'));
+  const bub = o.id === 1 ? t('bub_fee') : '';   /* 말풍선은 꼭 알려야 할 때만 (성산일출봉 입장료) */
   const sh = isShort(o);
   const ck = (ic, k, v, ok) => `<div class="ck"><span class="ci">${ic}</span><div><b>${k}</b>${v}</div><span class="ok ${ok===false?'no':''}">${ok===false?'!':'✓'}</span></div>`;
   const checks = indoor ? [
@@ -531,7 +567,7 @@ const SCREENS = {
      <div class="fact" style="grid-column:span 2"><b>🍂 ${t('season')}</b>${esc(clean(o.best_season))}</div>`;
   const extra = indoor ? `
    <h2 class="sec">${t('src_t')}</h2>
-   <div class="card" style="font-size:13px;line-height:1.7">${o.sources.map(s=>`· <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--green-d)">${esc(s.title)}</a>`).join('<br>')}<br><span class="sub">${t('src_n')}</span></div>` : `
+   <div class="card" style="font-size:0.875rem">${o.sources.map(s=>`<a class="lnk" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('')}<span class="sub">${t('src_n')}</span></div>` : `
    <h2 class="sec">🗿 ${t('story')}</h2>
    <div class="card"><div class="story quote">${esc(o.story)}</div></div>
    ${o.guide ? `<h2 class="sec">${t('guide_t')}</h2><div class="card"><div class="story">${esc(o.guide)}</div></div>` : ''}`;
@@ -540,7 +576,7 @@ const SCREENS = {
    <p class="sub" style="margin:-4px 0 8px">${t('detail_t')}</p>
    <div style="margin-bottom:10px">${tagsOf(o).map(x=>`<span class="tag">${x[1]}</span>`).join('')}</div>
    <div class="facts">${facts}</div>
-   <div class="talk"><div class="ava">${IMG}</div><div class="bub t">${bub}</div></div>
+   ${bub ? `<div class="talk"><div class="ava">${IMG}</div><div class="bub t" role="status">${bub}</div></div>` : ''}
    <h2 class="sec" style="margin-top:4px">${t('ck_t')}</h2>
    <div class="card">${checks}</div>
    ${extra}
@@ -554,10 +590,11 @@ const SCREENS = {
   const undo = S.backup && (Date.now() - S.backupAt < 5*60*1000);
   const body = `
    ${hdr(t('plan_t'), true)}
-   ${undo ? `<div class="card" style="background:var(--tang-l);border-color:var(--tang)"><p style="font-size:13.5px;margin-bottom:9px">${t('undo_t')}</p><button class="btn b-pt b-sm" data-act="undo">${t('undo_b')}</button></div>` : ''}
+   ${undo ? `<div class="card" style="background:var(--tang-l);border-color:var(--tang)"><p style="font-size:0.8438rem;margin-bottom:9px">${t('undo_t')}</p><button class="btn b-pt b-sm" data-act="undo">${t('undo_b')}</button></div>` : ''}
    ${S.plan.length ? `
-     <div class="talk"><div class="ava">${IMG}</div><div class="bub ${S.rain?'t':''}">${S.rain ? t('plan_rain') : t('plan_sun')}
-       ${S.rain ? `<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button>` : ''}</div></div>
+     ${S.rain
+       ? `<div class="talk"><div class="ava">${IMG}</div><div class="bub t" role="status">${t('plan_rain')}<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button></div></div>`
+       : `<p class="plain">☀️ ${t('plan_sun')}</p>`}
      ${S.plan.map((id,i)=>{const o=byId(id);return `<div class="card"><div class="pi"><div class="no">${i+1}</div>
        <button class="tx" data-act="open" data-v="${id}"><b>${o.name}</b><span class="sub">${subTxt(o)}</span></button>
        <div class="acts"><button data-act="mv" data-v="${i}:-1" aria-label="${t('up')}">▲</button><button data-act="mv" data-v="${i}:1" aria-label="${t('down')}">▼</button><button data-act="rm" data-v="${i}" aria-label="${t('rm')}">✕</button></div></div></div>`}).join('')}`
@@ -567,17 +604,19 @@ const SCREENS = {
 
  planb(){
   ensurePlanB();
-  const body = `
+  const ok = S.planB.length > 0;
+  const body = ok ? `
    ${hdr(t('planb_t'), false, true)}
-   <div class="talk"><div class="ava">${IMG}</div><div class="bub t">${t('planb_b')}</div></div>
+   <div class="talk"><div class="ava">${IMG}</div><div class="bub t" role="status">${t('planb_b')}</div></div>
    ${S.who==='2' ? `<p class="sub" style="margin:-6px 0 10px">👧 ${t('child_note')}</p>` : ''}
    <div class="cmp">
-     <div class="col"><h4>${S.plan.length ? t('cur') : t('orig_c')}</h4>${(S.plan.length ? S.plan : O().slice(0,3).map(o=>o.id)).map(id=>{const o=byId(id);return `<div class="it">${o.name}<small>${subTxt(o)}</small></div>`}).join('')}</div>
-     <div class="col new"><h4>${t('newc')}</h4>${S.planB.map((id,i)=>{const o=byId(id);return `<div class="it"><button data-act="open" data-v="${id}" style="text-align:left;font-weight:800;font-size:13px">${o.name}</button><small>${subTxt(o)}</small><button class="sw" data-act="swap" data-v="${i}">${t('swap_this')}</button></div>`}).join('')}</div>
+     <div class="col"><h4>${S.plan.length ? t('cur') : t('orig_c')}</h4>${(S.plan.length ? S.plan : O().slice(0,3).map(o=>o.id)).map(id=>{const o=byId(id);return `<div class="it">${o.name}<small>${subTxt(o)}</small></div>`}).join('')}<div class="foot">${t('foot_orig')}</div></div>
+     <div class="col new"><h4>${t('newc')}</h4>${S.planB.map((id,i)=>{const o=byId(id);return `<div class="it"><button class="nm" data-act="open" data-v="${id}">${o.name}</button><small>${subTxt(o)}</small><button class="sw" data-act="swap" data-v="${i}">${t('swap_this')}</button></div>`}).join('')}<div class="foot">${t('foot_new')}</div></div>
    </div>
-   <div class="card" style="font-size:13.5px;line-height:1.6"><b style="color:var(--green-d)">${t('why_t')}</b><br>· ${t('why_1')}<br>· ${t('why_2')}<br><span class="sub">· ${t('why_3')}</span></div>`;
-  const foot = `<div class="action"><button class="btn b-pt" data-act="apply">${t('use_b')}</button>
-    <button class="btn b-sub" style="margin-top:9px;box-shadow:none;font-size:14px;padding:10px" data-act="keep">${t('keep')}</button></div>`;
+   <div class="card" style="font-size:0.875rem;line-height:1.6"><b style="color:var(--green-d)">${t('why_t')}</b><br>· ${t('why_1')}<br>· ${t('why_2')}<br><span class="sub">· ${t('why_3')}</span></div>`
+   : `${hdr(t('planb_t'), false, true)}${errCard()}`;
+  const foot = `<div class="action"><button class="btn ${ok ? 'b-pt' : 'b-off'}" data-act="apply" ${ok ? '' : 'disabled'}>${t('use_b')}</button>
+    <button class="btn b-sub" style="margin-top:9px;box-shadow:none;font-size:0.875rem;padding:10px" data-act="keep">${t('keep')}</button></div>`;
   return {body, foot};
  },
 
@@ -588,7 +627,7 @@ const SCREENS = {
   const body = `
    ${hdr(t('swap_t'), false, true)}
    <p class="sub" style="margin:-4px 0 12px">${cur ? '← ' + cur.name + ' · ' : ''}${t('swap_sub')}</p>
-   ${cands.map(o => `<div class="card oc"><h3>${o.name}</h3>
+   ${cands.map(o => `<div class="card ocs"><h3>${o.name}</h3>
      <div class="meta">${metaTxt(o)}</div>
      <div style="margin-bottom:9px">${tagsOf(o).map(x=>`<span class="tag">${x[1]}</span>`).join('')}${o.id===1?'<span class="tag o">'+(S.lang==='ko'?'입장료 있음':'Entrance fee')+'</span>':''}</div>
      <div style="display:flex;gap:8px"><button class="btn b-main b-sm" style="flex:1" data-act="pick" data-v="${o.id}">${t('swap_go')}</button><button class="btn b-sub b-sm" style="flex:1" data-act="open" data-v="${o.id}">${t('swap_info')}</button></div></div>`).join('')}`;
@@ -607,11 +646,25 @@ function tabbar(cur){
   return `<div class="tabbar"><button class="${cur==='today'?'on':''}" data-act="tab" data-v="today">${t('tab_today')}</button><button class="${cur==='plan'?'on':''}" data-act="tab" data-v="plan">${t('tab_plan')}</button></div>`;
 }
 function oCard(o){
+  const picked = pickIds().includes(o.id);
+  /* 같은 태그가 모든 카드에 반복되지 않게: 실내는 '아이와 OK'만, 오름은 특징 태그만 */
+  const tags = (isIn(o) ? tagsOf(o).filter(x => x[0] !== '실내') : tagsOf(o)).map(x=>`<span class="tag">${x[1]}</span>`).join('');
   return `<button class="card tap oc" data-act="open" data-v="${o.id}">
-    <h3>${o.name}</h3>
+    <span class="ico" aria-hidden="true">${iconOf(o)}</span>
+    <span class="tx"><h3>${o.name}</h3>
     <div class="meta">${metaTxt(o)}</div>
-    <div>${tagsOf(o).map(x=>`<span class="tag">${x[1]}</span>`).join('')}${o.id===1?'<span class="tag o">'+(S.lang==='ko'?'입장료 있음':'Entrance fee')+'</span>':''}</div>
+    <div>${picked ? `<span class="pick">⭐ ${t('pick_badge')}</span>` : ''}${tags}${o.id===1?'<span class="tag o">'+(S.lang==='ko'?'입장료 있음':'Entrance fee')+'</span>':''}</div></span>
   </button>`;
+}
+/* 장소 데이터를 못 불러왔을 때 */
+function errCard(){
+  return `<div class="card err" role="alert"><b>⚠️ ${t('err_t')}</b><p style="font-size:0.9375rem;margin:6px 0 10px">${t('err_b')}</p><button class="btn b-pt b-sm" data-act="retry">${t('retry')}</button></div>`;
+}
+function loadData(){
+  return Promise.all([
+    fetch('oreums.json').then(r => r.json()).then(d => { DATA = d; }),
+    fetch('indoor.json').then(r => r.json()).then(d => { IN = d; })
+  ]);
 }
 
 /* ───── 그리기 ───── */
@@ -621,21 +674,24 @@ function render(keepScroll){
   body.innerHTML = sc.body + (S.toast ? '' : '');
   $('#foot').innerHTML = sc.foot || '';
   body.scrollTop = keepScroll ? y : 0;
+  document.documentElement.lang = S.lang;
   document.querySelectorAll('.phone > .toast,.phone > .modal').forEach(n => n.remove());
   if (S.toast) {
-    const d = document.createElement('div'); d.className = 'toast';
+    const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
     d.innerHTML = `<span>${S.toast.msg}</span>${S.toast.link ? `<button data-act="${S.toast.act}">${S.toast.link}</button>` : ''}`;
     $('#phone').appendChild(d);
   }
   if (S.modal) {
     const o = byId(S.modal); const m = document.createElement('div'); m.className = 'modal';
+    m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.dataset.act = 'closemodal';
     m.innerHTML = `<div class="k">${t('taxi_k')}</div><div class="nm">${o.name}</div><div class="ad">${esc(clean(o.location))}</div><button class="btn b-pt" data-act="closemodal">${t('close')}</button>`;
     $('#phone').appendChild(m);
+    m.querySelector('button').focus();
   }
   document.querySelectorAll('[data-act="weather"]').forEach(b => b.classList.toggle('on', (b.dataset.v==='rain') === S.rain));
 }
 let toastTimer;
-function toast(msg, link, act){ S.toast = {msg, link, act}; render(true); clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ S.toast = null; render(true); }, 3200); }
+function toast(msg, link, act){ S.toast = {msg, link, act}; render(true); clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ S.toast = null; render(true); }, 6000); }
 
 function go(screen){ S.stack.push(S.screen); S.screen = screen; render(); }
 function back(){ S.screen = S.stack.pop() || 'today'; if (S.screen !== 'swap') S.swapIdx = null; render(); }
@@ -670,7 +726,8 @@ document.addEventListener('click', e => {
     case 'toplan': S.toast = null; tab('plan'); break;
     case 'mv': { const [i, d] = v.split(':').map(Number); const j = i + d; if (j >= 0 && j < S.plan.length) { [S.plan[i], S.plan[j]] = [S.plan[j], S.plan[i]]; } render(true); break; }
     case 'rm': S.plan.splice(Number(v), 1); render(true); break;
-    case 'apply': ensurePlanB(); S.backup = S.plan.slice(); S.backupAt = Date.now(); S.plan = S.planB.slice(); S.planB = null; S.stack = []; S.screen = 'plan'; render(); toast(t('applied')); break;
+    case 'retry': loadData().then(() => { render(true); toast(t('loaded')); }).catch(() => { toast(t('still_err')); }); break;
+    case 'apply': ensurePlanB(); if (!S.planB.length) break; S.backup = S.plan.slice(); S.backupAt = Date.now(); S.plan = S.planB.slice(); S.planB = null; S.stack = []; S.screen = 'plan'; render(); toast(t('applied')); break;
     case 'keep': back(); break;
     case 'undo': S.plan = S.backup || []; S.backup = null; render(true); toast(t('undone')); break;
     case 'taxi': S.modal = S.detailId; render(true); break;
@@ -682,8 +739,9 @@ document.addEventListener('click', e => {
 });
 
 /* 데이터: 같은 폴더의 oreums.json·indoor.json을 먼저 시도하고, 열리지 않으면 포함된 복사본을 씁니다 */
-fetch('oreums.json').then(r => r.json()).then(d => { DATA = d; render(true); }).catch(() => {});
-fetch('indoor.json').then(r => r.json()).then(d => { IN = d; render(true); }).catch(() => {});
+loadData().then(() => render(true)).catch(() => {});
+/* Esc로 택시 기사님께 보여 주기 창 닫기 */
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.modal) { S.modal = null; render(true); } });
 render();
 </script>
 </body>
