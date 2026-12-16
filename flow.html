@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주길잡이 메뉴 구조도</title>
+<style>
+  :root { --sea:#0f6f7a; --sea-soft:#d6ecee; --sea-dark:#0a4f57; --tan:#f28c1b; --cream:#fbf6ea; --ink:#243238; --gray:#6b7378; --line:#c9bfa6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif; line-height:1.55; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 48px; }
+  h1 { margin:0 0 4px; font-size:26px; color:var(--sea); }
+  .sub { margin:0 0 18px; color:var(--gray); font-size:14px; }
+
+  .legend { display:flex; flex-wrap:wrap; gap:16px; align-items:center; font-size:13px; margin-bottom:18px; }
+  .legend span { display:inline-flex; align-items:center; gap:7px; }
+  .sw { width:30px; height:16px; border-radius:5px; display:inline-block; }
+  .sw.must { background:#fff; border:2px solid var(--sea); }
+  .sw.nice { background:#fff; border:2px dashed var(--tan); }
+  .sw.setup { background:#f1ece0; border:1px solid var(--line); }
+
+  .diagram { background:#fff; border:1px solid #e6dfcd; border-radius:18px; padding:22px 20px 24px; }
+
+  /* 맨 위: 앱 이름 + 처음 한 번 설정 */
+  .top { display:flex; justify-content:center; align-items:stretch; gap:14px; flex-wrap:wrap; }
+  .root { background:var(--sea); color:#fff; border-radius:14px; padding:12px 28px; text-align:center; font-weight:700; font-size:18px; }
+  .root small { display:block; font-weight:400; font-size:12px; opacity:.85; }
+  .setup { background:#f1ece0; border:1px solid var(--line); border-radius:14px; padding:10px 16px; font-size:13px; color:var(--gray); max-width:380px; }
+  .setup b { color:var(--ink); }
+  .down { text-align:center; color:var(--sea); font-size:20px; line-height:1; margin:6px 0; }
+
+  /* 아래 탭 3개 */
+  .tabs { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .tab { background:#f4fafb; border:1px solid #cfe3e6; border-radius:16px; padding:0 0 14px; overflow:hidden; }
+  .tab-head { background:var(--sea-dark); color:#fff; padding:10px 14px; }
+  .tab-head b { font-size:17px; }
+  .tab-head small { display:block; font-size:12px; opacity:.85; }
+  .tab-body { padding:12px 12px 0; display:flex; flex-direction:column; gap:10px; }
+
+  .card { background:#fff; border:2px solid var(--sea); border-radius:12px; padding:9px 12px; font-size:13px; }
+  .card b { display:block; font-size:14px; color:var(--sea-dark); }
+  .card.nice { border:2px dashed var(--tan); background:#fffaf2; }
+  .card.nice b { color:#b86400; }
+  .card .badge { float:right; background:var(--sea); color:#fff; font-size:11px; font-weight:700; border-radius:999px; padding:1px 8px; margin-left:6px; }
+  .card.nice .badge { background:var(--tan); }
+  .card small { color:var(--gray); display:block; margin-top:2px; }
+  .go { display:block; margin-top:5px; font-size:12px; color:var(--sea); font-weight:700; }
+
+  /* 장소 상세 묶음 */
+  .group { border:2px solid var(--sea); border-radius:14px; padding:8px; background:#fff; }
+  .group > .gt { font-weight:700; font-size:13px; color:#fff; background:var(--sea); border-radius:8px; padding:4px 10px; margin-bottom:8px; }
+  .group .card { margin-bottom:8px; }
+  .group .card:last-child { margin-bottom:0; }
+
+  /* 하루 흐름 */
+  .journey { margin-top:22px; border-top:2px dashed #ddd3b8; padding-top:16px; }
+  .journey h2 { margin:0 0 10px; font-size:16px; color:var(--sea); }
+  .steps { display:grid; grid-template-columns:1fr 28px 1fr 28px 1fr; align-items:stretch; gap:0; }
+  .step { background:#f4fafb; border:1px solid #cfe3e6; border-radius:12px; padding:10px 12px; font-size:13px; }
+  .step b { color:var(--sea-dark); display:block; margin-bottom:2px; }
+  .arrow { display:flex; align-items:center; justify-content:center; color:var(--sea); font-size:22px; }
+
+  .why { margin-top:20px; background:#fff; border:1px solid #e6dfcd; border-left:6px solid var(--tan); border-radius:12px; padding:14px 18px; }
+  .why h2 { margin:0 0 6px; font-size:16px; color:var(--sea); }
+  .why p { margin:0 0 5px; font-size:14px; }
+  .note { margin-top:12px; font-size:12px; color:var(--gray); }
+
+  @media (max-width: 820px) {
+    .tabs { grid-template-columns:1fr; }
+    .steps { grid-template-columns:1fr; gap:6px; }
+    .arrow { transform:rotate(90deg); height:20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>제주길잡이 메뉴 구조도</h1>
+  <p class="sub">‘꼭 필요’ 기능 4개로 만든 첫 출시 화면 구성입니다. 핵심 페르소나: 이준호(가족), 박서연(커플·친구)</p>
+
+  <div class="legend">
+    <span><i class="sw must"></i>꼭 필요 기능 (실선)</span>
+    <span><i class="sw nice"></i>있으면 좋음 (점선)</span>
+    <span><i class="sw setup"></i>설정 (기능 아님)</span>
+    <span><b style="color:var(--sea)">①③⑥⑦</b> = 기능목록의 기능 번호</span>
+  </div>
+
+  <div class="diagram">
+    <div class="top">
+      <div class="root">제주길잡이<small>하단 탭 3개 · 한 손으로 쓰는 앱</small></div>
+      <div class="setup"><b>처음 한 번만 묻기</b><br>동행(혼자·커플·아이·어르신·친구)과 이동 수단(렌터카·대중교통). 차량이면 주차 정보를 먼저 보여 줌</div>
+    </div>
+    <div class="down">▼</div>
+
+    <div class="tabs">
+      <!-- 탭 1 -->
+      <div class="tab">
+        <div class="tab-head"><b>① 오늘</b><small>홈 · 아침 숙소에서 열고 하루 종일 돌아오는 곳</small></div>
+        <div class="tab-body">
+          <div class="card"><span class="badge">⑦</span><b>날씨 배너</b>오늘 날씨. 비·강풍 예보가 뜨면 “플랜 B 보기” 버튼이 나타남<span class="go">→ 내 일정 탭의 플랜 B</span></div>
+          <div class="card"><span class="badge">①</span><b>지금 문 연 곳</b>내 주변에서 지금 열려 있는 식당·카페·관광지 목록<span class="go">→ 장소 상세</span></div>
+          <div class="card nice"><span class="badge">②</span><b>헛걸음 대안 추천</b>가려던 곳이 닫혔거나 만석이면 근처 대안을 바로 제안</div>
+        </div>
+      </div>
+
+      <!-- 탭 2 -->
+      <div class="tab">
+        <div class="tab-head"><b>② 장소</b><small>지도·목록에서 고르고, 한 화면에서 결정</small></div>
+        <div class="tab-body">
+          <div class="card"><span class="badge">①</span><b>지도 / 목록 + “지금 문 연 곳” 필터</b>종류(식당·카페·오름·숙소)로 좁혀 보기</div>
+          <div class="group">
+            <div class="gt">장소 상세 (한 화면)</div>
+            <div class="card"><span class="badge">①</span><b>영업 상태</b>영업 중 / 브레이크타임 / 휴무</div>
+            <div class="card"><span class="badge">③</span><b>방문 인증 후기</b>위치·영수증으로 확인된 후기만 먼저, 광고성 글은 분리</div>
+            <div class="card"><span class="badge">⑥</span><b>주변 주차장 빈자리</b>가까운 주차장 위치와 빈자리, 만차면 다음 주차장</div>
+            <div class="card nice"><span class="badge">⑤</span><b>시간대별 혼잡도</b>한산한 시간대 추천</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 탭 3 -->
+      <div class="tab">
+        <div class="tab-head"><b>③ 내 일정</b><small>오늘 갈 곳 순서 · 계획이 틀어지는 곳</small></div>
+        <div class="tab-body">
+          <div class="card"><b>오늘 코스</b>장소 상세에서 “일정에 담기”로 모은 순서 목록<small>(기능 번호 없는 기본 화면)</small></div>
+          <div class="card"><span class="badge">⑦</span><b>비 오면 자동 플랜 B</b>비·강풍 예보 시 실내·대체 코스를 제안, 한 번 눌러 오늘 코스에 반영</div>
+          <div class="card nice"><span class="badge">⑧</span><b>동행별 추천 코스</b>아이·어르신 동반, 커플, 혼자에 맞춘 코스</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="journey">
+      <h2>이준호(가족)의 하루로 따라가 보기</h2>
+      <div class="steps">
+        <div class="step"><b>① 아침, 숙소</b>오늘 탭에서 비 예보를 보고 ⑦ “플랜 B 보기” → 내 일정에서 실내 코스를 오늘 코스에 반영</div>
+        <div class="arrow">▶</div>
+        <div class="step"><b>② 점심 직전, 차 안</b>오늘 탭 ① “지금 문 연 곳”에서 식당 고르기 → 장소 상세에서 ③ 방문 인증 후기 확인</div>
+        <div class="arrow">▶</div>
+        <div class="step"><b>③ 도착 전, 운전 중</b>같은 장소 상세의 ⑥ 주차장 빈자리로 주차할 곳을 정하고 출발</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h2>왜 이렇게 구성했나</h2>
+    <p>핵심 페르소나는 운전하다 멈춰서 한 손으로 보는 일이 많아서, 메뉴를 깊게 두지 않고 하단 탭 3개(오늘·장소·내 일정)로 줄였습니다. ‘꼭 필요’ 4개는 모두 “지금 이 순간의 정보”라서 홈인 ‘오늘’에서 바로 보이게 했습니다.</p>
+    <p>후기·영업 상태·주차는 따로 메뉴를 만들지 않고 ‘장소 상세’ 한 화면에 모았습니다. 장소를 고를 때 필요한 정보를 화면을 오가지 않고 한 번에 보게 하려는 것입니다. 비 오면 플랜 B는 날씨를 보는 ‘오늘’과 코스를 짜는 ‘내 일정’ 두 곳에서 들어갈 수 있습니다.</p>
+    <p>점선 카드(있으면 좋음)는 같은 탭 안에 자리만 잡아 두었습니다. 나중에 추가해도 메뉴 구조는 바뀌지 않습니다.</p>
+  </div>
+  <p class="note">‘나중에’로 분류된 기능(숙소 실제 상태 후기, 영어 화면, 대중교통·택시 안내)은 이 그림에 넣지 않았습니다. 기능 근거는 docs/기능목록.md를 참고하세요.</p>
+</div>
+</body>
+</html>
