@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 여행자 불편 사항 설문 리포트</title>
+<style>
+  :root {
+    --sea: #0f6f7a; --sea-soft: #d6ecee; --tangerine: #f28c1b; --tangerine-soft: #fde7cc;
+    --basalt: #23292d; --muted: #6b7378; --cream: #fbf6ea; --card: #ffffff; --line: #e6dfcd;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--basalt); font: 16px/1.65 system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  header { background: linear-gradient(135deg, var(--sea), #0a4f58); color: #fff; padding: 40px 20px 56px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.3; }
+  header p { margin: 0; opacity: .9; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 22px; }
+  .kpi { background: rgba(255,255,255,.14); border-radius: 14px; padding: 12px 16px; }
+  .kpi b { display: block; font-size: 26px; line-height: 1.2; }
+  .kpi span { font-size: 13px; opacity: .9; }
+  main { margin-top: -28px; padding: 0 16px 60px; }
+  .notice { background: var(--tangerine-soft); border: 1px solid #f3c58d; border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; font-size: 14px; color: #6b4100; }
+  .summary, section { background: var(--card); border-radius: 18px; padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(35,41,45,.06); }
+  .summary h2 { margin: 0 0 8px; font-size: 18px; color: var(--sea); }
+  .summary ol { margin: 0; padding-left: 22px; }
+  .summary li { margin: 4px 0; }
+  section h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.45; }
+  section h2 .no { display: inline-block; background: var(--sea); color: #fff; border-radius: 8px; padding: 0 9px; margin-right: 8px; font-size: 14px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .analysis { margin-top: 16px; padding: 12px 16px; background: var(--sea-soft); border-left: 5px solid var(--sea); border-radius: 0 12px 12px 0; font-size: 15px; }
+  .analysis b { color: #08525a; }
+
+  /* 가로 막대 */
+  .hbar { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; gap: 8px 12px; align-items: center; }
+  .hbar .label { font-size: 14px; line-height: 1.35; }
+  .hbar .row { display: flex; align-items: center; gap: 10px; }
+  .hbar .track { flex: 1; background: #f1ece0; border-radius: 8px; height: 26px; overflow: hidden; }
+  .hbar .fill { height: 100%; background: var(--sea); border-radius: 8px; }
+  .hbar .fill.top { background: var(--tangerine); }
+  .hbar .val { min-width: 84px; font-size: 13px; font-weight: 700; color: var(--basalt); white-space: nowrap; }
+
+  /* 세로 막대 */
+  .col { display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; height: 230px; padding-top: 24px; border-bottom: 2px solid var(--line); }
+  .col .c { flex: 1; max-width: 90px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .col .bar { width: 100%; border-radius: 8px 8px 0 0; background: var(--sea); min-height: 2px; }
+  .col .n { font-size: 13px; font-weight: 700; margin-bottom: 4px; white-space: nowrap; }
+  .col-labels { display: flex; justify-content: space-around; gap: 10px; margin-top: 6px; }
+  .col-labels span { flex: 1; max-width: 90px; text-align: center; font-size: 13px; line-height: 1.3; }
+
+  /* 원형 */
+  .donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; justify-content: center; }
+  .donut-wrap svg { width: 200px; height: 200px; flex: none; }
+  .legend { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .legend li { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+  .legend em { font-style: normal; color: var(--muted); margin-left: 4px; }
+  .donut-center { font-size: 13px; fill: var(--muted); text-anchor: middle; }
+  .donut-center.big { font-size: 24px; font-weight: 700; fill: var(--basalt); }
+
+  /* 주관식 */
+  .theme { border-top: 1px solid var(--line); padding: 12px 0; }
+  .theme:first-of-type { border-top: 0; }
+  .theme-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; margin-bottom: 6px; }
+  .theme-head .cnt { color: var(--sea); white-space: nowrap; }
+  .theme .track { background: #f1ece0; border-radius: 6px; height: 10px; margin-bottom: 8px; overflow: hidden; }
+  .theme .fill { height: 100%; background: var(--tangerine); border-radius: 6px; }
+  blockquote { margin: 6px 0; padding: 6px 12px; border-left: 3px solid var(--line); color: #3d454a; font-size: 14px; }
+  details summary { cursor: pointer; color: var(--sea); font-size: 13px; margin-top: 4px; }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 0 16px 36px; }
+  @media (max-width: 560px) {
+    .hbar { grid-template-columns: 1fr; gap: 2px 0; }
+    .hbar .label { margin-top: 8px; }
+    header h1 { font-size: 23px; }
+    section, .summary { padding: 18px 16px; }
+  }
+  @media print { header { background: var(--sea); } section, .summary { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>제주 여행자 불편 사항 설문 리포트</h1>
+    <p>제주 여행 중 겪는 불편을 알아보기 위한 설문 결과 (앱 기획용)</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="notice">
+      <b>알림</b> 이 리포트의 응답 51건 중 50건은 화면·분석 시험을 위해 만든 <b>시험용 가상 응답</b>이고, 1건만 직접 받은 응답입니다.
+      실제 여행자의 의견으로 해석하지 말고, 실제 설문을 받은 뒤 같은 방식으로 다시 만들어 사용하세요.
+    </div>
+    <div class="summary">
+      <h2>한눈에 보기</h2>
+      <ol id="summary"></ol>
+    </div>
+    <div id="sections"></div>
+  </div>
+</main>
+<footer>원본: docs/설문결과.xlsx · 응답 수 <span id="foot-n"></span>건 · 복수 선택 문항의 비율은 응답자 수 기준이라 합이 100%를 넘을 수 있습니다.</footer>
+
+<script>
+// ───────── 데이터 (docs/설문결과.xlsx 에서 가져옴: 타임스탬프 제외, Q1~Q10 순서) ─────────
+const ROWS = __DATA__;
+const N = ROWS.length;
+
+const PALETTE = ['#0f6f7a', '#f28c1b', '#3f9aa5', '#d9700a', '#7fbcc4', '#f4b56a', '#23292d'];
+
+// ───────── 문항 정의 ─────────
+const QUESTIONS = [
+  { col: 0, title: '연령대', kind: 'single', chart: 'column',
+    options: ['10대', '20대', '30대', '40대', '50대', '60대 이상'],
+    analysis: '<b>30대(22명, 43%)</b>가 가장 많고 20대(14명, 27%)까지 합치면 <b>20~30대가 71%</b>입니다. 40대가 20%로 뒤를 잇고 50대 이상은 4명(8%)에 그쳤습니다. 앱의 중심 사용자는 스마트폰 이용에 익숙한 20~40대로 보는 것이 자연스럽습니다.' },
+  { col: 1, title: '거주지', kind: 'single', chart: 'donut',
+    options: ['수도권 (서울·경기·인천)', '수도권 외 국내 지역', '해외'],
+    analysis: '<b>수도권 거주자가 31명(61%)</b>로 가장 많고, 수도권 외 국내 25%, 해외 14%(7명)입니다. 대부분 비행기나 배로 제주에 들어오는 외지 여행자라서, 도착 전·후의 이동 정보까지 함께 다루는 편이 좋습니다.' },
+  { col: 2, title: '동행 형태', kind: 'single', chart: 'hbar',
+    options: ['혼자', '연인·부부', '아이를 동반한 가족', '부모님 등 어르신을 동반한 가족', '친구·동료'],
+    analysis: '<b>연인·부부와 혼자 여행이 각각 12명(24%)</b>으로 같고, 아이 동반 가족 20%, 친구·동료 18%, 어르신 동반 가족 16%입니다. 한 유형에 쏠리지 않고 고르게 나뉘어 있어서, 동행 형태에 따라 추천이 달라지는 기능이 의미가 있습니다.' },
+  { col: 3, title: '이동 수단', kind: 'single', chart: 'donut',
+    options: ['렌터카', '자가용 (배편·차량 선적)', '버스·택시 등 대중교통', '자전거·도보', '기타'],
+    analysis: '<b>렌터카(57%)와 자가용(16%)을 합친 차량 이용이 73%</b>로 압도적입니다. 대중교통 이용자는 24%(12명), 자전거·도보는 4%였습니다. 운전자를 위한 주차·혼잡 정보가 핵심이고, 대중교통은 소수지만 필요한 사람에게는 정보가 부족한 영역일 수 있습니다.' },
+  { col: 4, title: '불편을 느낀 부분 (복수 선택)', kind: 'multi', chart: 'hbar',
+    options: ['대중교통 노선·배차 정보 부족', '렌터카·주차 문제', '맛집·카페 정보 신뢰 부족 (광고성 후기 등)', '숙소 정보와 실제 상태 차이', '날씨 변화에 따른 일정 변경', '관광지 혼잡·대기 시간', '언어·결제 등 의사소통 문제', '특별히 불편한 점 없음'],
+    sort: true,
+    analysis: '<b>96%(49명)가 불편을 겪었고</b> 특정 한 가지가 아니라 <b>혼잡·대기(45%), 주차(43%), 맛집 정보 신뢰(43%), 숙소 정보 차이(41%), 날씨 변경(41%)</b>이 비슷한 수준으로 겹칩니다. 언어·결제 문제(14%)는 해외 거주 응답자 7명이 모두 선택해 이들에게는 필수 문제입니다.' },
+  { col: 5, title: '여행 정보를 얻는 곳 (복수 선택)', kind: 'multi', chart: 'hbar',
+    options: ['포털 검색 (네이버, 구글 등)', '지도 앱 (네이버지도, 카카오맵 등)', 'SNS (인스타그램, 유튜브 등)', '여행 커뮤니티·블로그', '지인 추천', '공식 관광 안내 (제주관광공사 등)'],
+    sort: true,
+    analysis: '<b>지도 앱(73%), 커뮤니티·블로그(61%), 포털 검색(53%)</b> 순으로 많이 씁니다. 공식 관광 안내는 12%(6명)로 가장 낮아, 믿을 만한 공식 정보가 실제 여행 중에는 잘 닿지 않고 있습니다. 정보가 여러 곳에 흩어져 있다는 점이 불편의 배경으로 보입니다.' },
+  { col: 6, title: '일정 짜기의 불편 정도', kind: 'single', chart: 'column', scale: true,
+    options: ['매우 편했다', '편했다', '보통이다', '불편했다', '매우 불편했다'],
+    analysis: '<b>71%(36명)가 일정 짜기를 불편하게 느꼈고</b>(불편했다 53%, 매우 불편했다 18%) 편했다는 응답은 6%(3명)뿐입니다. 동행별 평균(5점 만점)은 어르신 동반 가족 4.0점이 가장 높고 연인·부부 3.7점이 가장 낮았지만 차이는 크지 않아, 유형과 상관없이 두루 불편한 문제입니다.' },
+  { col: 7, title: '예상과 다른 상황에서 가장 큰 문제', kind: 'single', chart: 'hbar',
+    options: ['대안 장소를 빨리 찾기 어렵다', '실시간 정보를 확인하기 어렵다', '이동 경로를 다시 짜기 어렵다', '예약 변경·취소가 번거롭다', '이런 경험이 없다'],
+    sort: true,
+    analysis: '<b>대안 장소 찾기(33%)와 실시간 정보 확인(27%)</b>이 합쳐 61%로 가장 큰 어려움입니다. 휴무·날씨·만석 같은 변수가 생겼을 때 "지금 갈 수 있는 곳"을 바로 보여 주는 기능이 필요하다는 뜻입니다. 이런 경험이 없다는 응답은 12%뿐이었습니다.' },
+  { col: 8, title: '제주 여행 앱에 가장 필요한 기능 (복수 선택)', kind: 'multi', chart: 'hbar',
+    options: ['실시간 대중교통·택시 안내', '날씨에 따른 일정 자동 추천', '검증된 맛집·카페 후기', '오름·자연 명소의 혼잡도 안내', '주차장 위치와 빈자리 정보', '외국어·결제 지원', '휴무일·영업시간 실시간 확인'],
+    sort: true,
+    analysis: '<b>휴무일·영업시간 실시간 확인(55%)</b>이 1위이고, 검증된 후기(45%), 혼잡도 안내(41%), 날씨별 일정 추천(39%), 주차 정보(35%)가 뒤를 이었습니다. 상위 기능 대부분이 "지금 이 순간의 정보"라서, 실시간성을 앱의 핵심 가치로 삼는 방향을 제안합니다.' },
+  { col: 9, title: '가장 불편했던 경험과 필요했던 도움 (주관식)', kind: 'text', chart: 'themes', analysis: '__Q10__' }
+];
+
+// ───────── 주관식 묶기 규칙 (위에서부터 먼저 맞는 항목으로 분류) ─────────
+const THEMES = [
+  { name: '외국어·결제 등 언어 장벽', re: /영어|외국|English|Korean|foreign/i },
+  { name: '주차 문제', re: /주차/ },
+  { name: '숙소 정보와 실제 차이', re: /숙소|게스트하우스/ },
+  { name: '후기·정보 신뢰 부족 (광고성 후기)', re: /광고|후기|믿/ },
+  { name: '날씨 변화로 인한 일정 차질', re: /날씨|비가/ },
+  { name: '휴무·영업시간을 몰라 헛걸음', re: /휴무|브레이크|영업|쉬는 날|close/i },
+  { name: '관광지 혼잡·식당 대기', re: /혼잡|대기|웨이팅|사람이 너무|인기 장소/ },
+  { name: '대중교통·이동 수단 불편', re: /버스|배차|대중교통|환승|택시|자전거|운전자|이동/ },
+  { name: '그 밖의 불편 (일정 짜기·예약·편의시설 등)', re: /./ }
+];
+
+// ───────── 집계 도우미 ─────────
+const pct = (n, base) => Math.round((n / base) * 100);
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function count(q) {
+  const rows = ROWS.map((r) => r[q.col] || '');
+  const items = q.options.map((o) => ({
+    label: o,
+    n: rows.filter((v) => (q.kind === 'multi' ? v.includes(o) : v === o)).length
+  }));
+  if (q.sort) items.sort((a, b) => b.n - a.n);
+  return items;
+}
+
+// ───────── 그래프 그리기 ─────────
+function hbar(items) {
+  const max = Math.max.apply(null, items.map((i) => i.n)) || 1;
+  const top = Math.max.apply(null, items.map((i) => i.n));
+  return '<div class="hbar">' + items.map((i) =>
+    '<div class="label">' + esc(i.label) + '</div>' +
+    '<div class="row"><div class="track"><div class="fill' + (i.n === top ? ' top' : '') + '" style="width:' + (i.n / max * 100) + '%"></div></div>' +
+    '<span class="val">' + i.n + '명 · ' + pct(i.n, N) + '%</span></div>'
+  ).join('') + '</div>';
+}
+
+function column(items, scale) {
+  const max = Math.max.apply(null, items.map((i) => i.n)) || 1;
+  const scaleColors = ['#3f9aa5', '#7fbcc4', '#c9c2ae', '#f4b56a', '#d9700a'];
+  const cols = items.map((i, k) =>
+    '<div class="c"><div class="n">' + i.n + '명 (' + pct(i.n, N) + '%)</div>' +
+    '<div class="bar" style="height:' + (i.n / max * 78) + '%;background:' + (scale ? scaleColors[k] : '#0f6f7a') + '"></div></div>'
+  ).join('');
+  const labels = items.map((i) => '<span>' + esc(i.label) + '</span>').join('');
+  return '<div class="col">' + cols + '</div><div class="col-labels">' + labels + '</div>';
+}
+
+function donut(items) {
+  const R = 70, C = 2 * Math.PI * R;
+  let offset = 0;
+  const used = items.filter((i) => i.n > 0);
+  const arcs = used.map((i, k) => {
+    const len = (i.n / N) * C;
+    const el = '<circle r="' + R + '" cx="100" cy="100" fill="none" stroke="' + PALETTE[k % PALETTE.length] +
+      '" stroke-width="34" stroke-dasharray="' + len + ' ' + (C - len) + '" stroke-dashoffset="' + (-offset) +
+      '" transform="rotate(-90 100 100)"><title>' + esc(i.label) + ' ' + i.n + '명</title></circle>';
+    offset += len;
+    return el;
+  }).join('');
+  const svg = '<svg viewBox="0 0 200 200" role="img" aria-label="원형 그래프">' + arcs +
+    '<text class="donut-center big" x="100" y="102">' + N + '명</text><text class="donut-center" x="100" y="122">응답</text></svg>';
+  const legend = '<ul class="legend">' + used.map((i, k) =>
+    '<li><i style="background:' + PALETTE[k % PALETTE.length] + '"></i><span>' + esc(i.label) +
+    '<em>' + i.n + '명 · ' + pct(i.n, N) + '%</em></span></li>').join('') + '</ul>';
+  return '<div class="donut-wrap">' + svg + legend + '</div>';
+}
+
+function themes(q) {
+  const answers = ROWS.map((r) => (r[q.col] || '').trim()).filter(Boolean);
+  const groups = THEMES.map((t) => ({ name: t.name, list: [] }));
+  answers.forEach((a) => {
+    const k = THEMES.findIndex((t) => t.re.test(a));
+    groups[k].list.push(a);
+  });
+  const other = groups[groups.length - 1]; // "그 밖의 불편"은 건수와 상관없이 맨 아래에 둠
+  const used = groups.filter((g) => g.list.length && g !== other).sort((a, b) => b.list.length - a.list.length);
+  if (other.list.length) used.push(other);
+  const max = used[0].list.length;
+  const html = used.map((g) => {
+    const sample = g.list.slice().sort((a, b) => a.length - b.length).slice(0, 2);
+    const rest = g.list.filter((a) => sample.indexOf(a) < 0);
+    return '<div class="theme"><div class="theme-head"><span>' + esc(g.name) + '</span><span class="cnt">' + g.list.length +
+      '건 · ' + pct(g.list.length, answers.length) + '%</span></div>' +
+      '<div class="track"><div class="fill" style="width:' + (g.list.length / max * 100) + '%"></div></div>' +
+      sample.map((a) => '<blockquote>' + esc(a) + '</blockquote>').join('') +
+      (rest.length ? '<details><summary>나머지 ' + rest.length + '건 보기</summary>' +
+        rest.map((a) => '<blockquote>' + esc(a) + '</blockquote>').join('') + '</details>' : '') + '</div>';
+  }).join('');
+  return { html: html, total: answers.length, blank: N - answers.length, groups: used };
+}
+
+// ───────── 주관식 분석 문장과 맨 위 요약 ─────────
+function Q10_ANALYSIS(g, names, total) {
+  const first = g[0], last = g[g.length - 1];
+  return '가장 많이 나온 주제는 <b>' + first.name + '(' + first.list.length + '건, ' + pct(first.list.length, total) + '%)</b>이지만, ' +
+    '1위와 마지막(' + last.list.length + '건)의 차이가 작아 후기 신뢰·날씨·혼잡·언어 장벽 등 <b>여러 불편이 고르게 흩어져 있습니다</b>. ' +
+    '공통점은 정보가 부정확하거나 실시간이 아니거나 여러 앱에 나뉘어 있다는 것이고, 응답자들이 바라는 도움은 ' +
+    '<b>믿을 수 있는 실시간 정보와 막혔을 때의 대안 제시</b>입니다.';
+}
+const SUMMARY_POINTS = [
+  '응답자는 <b>20~40대가 90%</b>, 수도권 거주가 61%, 렌터카·자가용 이용이 73%입니다. 외지에서 차를 가지고 다니는 젊은 여행자가 중심입니다.',
+  '불편은 하나가 아니라 겹쳐 있습니다. <b>96%가 여행 중 불편을 겪었고, 71%가 일정 짜기를 불편</b>하다고 답했습니다. 혼잡·주차·후기 신뢰·숙소 정보·날씨가 모두 40% 안팎입니다.',
+  '앱에는 <b>실시간·검증 정보</b>가 가장 필요합니다. 휴무·영업시간(55%), 검증된 후기(45%), 혼잡도(41%)가 상위이고, 예상 밖 상황의 가장 큰 문제는 대안 장소·실시간 정보 확인(합 61%)입니다.',
+  '해외 거주 응답자 7명은 모두 언어·결제 문제를 겪었습니다. 소수이지만 <b>외국인 대상 지원</b>은 별도 과제로 볼 수 있습니다.'
+];
+
+// ───────── 화면 만들기 ─────────
+const sections = $('#sections');
+const themeInfo = {};
+QUESTIONS.forEach((q, idx) => {
+  let body, meta;
+  if (q.chart === 'themes') {
+    const t = themes(q);
+    themeInfo.t = t;
+    body = t.html;
+    meta = '응답 ' + t.total + '건 (무응답 ' + t.blank + '건) · 비슷한 내용끼리 묶어 많은 순서로 정리';
+  } else {
+    const items = count(q);
+    body = q.chart === 'hbar' ? hbar(items) : q.chart === 'column' ? column(items, q.scale) : donut(items);
+    meta = (q.kind === 'multi' ? '복수 선택 · 응답자 ' : '단일 선택 · 응답자 ') + N + '명';
+  }
+  const el = document.createElement('section');
+  el.innerHTML = '<h2><span class="no">Q' + (idx + 1) + '</span>' + esc(q.title) + '</h2><div class="meta">' + meta + '</div>' + body +
+    '<div class="analysis">' + (q.analysis === '__Q10__' ? '' : q.analysis) + '</div>';
+  q.el = el;
+  sections.appendChild(el);
+});
+
+// 주관식 분석 문장은 묶음 결과를 보고 채움
+(function () {
+  const g = themeInfo.t.groups;
+  const top3 = g.slice(0, 3);
+  const q = QUESTIONS[9];
+  const names = top3.map((x) => '<b>' + x.name + '(' + x.list.length + '건)</b>').join(', ');
+  q.el.querySelector('.analysis').innerHTML = Q10_ANALYSIS(g, names, themeInfo.t.total);
+})();
+
+// 맨 위 숫자와 요약
+const share = (col, opt) => pct(ROWS.filter((r) => (r[col] || '').includes(opt)).length, N);
+$('#kpis').innerHTML =
+  '<div class="kpi"><b>' + N + '명</b><span>응답자 수</span></div>' +
+  '<div class="kpi"><b>' + pct(ROWS.filter((r) => /불편했다|매우 불편했다/.test(r[6])).length, N) + '%</b><span>일정 짜기가 불편했다</span></div>' +
+  '<div class="kpi"><b>' + (100 - share(4, '특별히 불편한 점 없음')) + '%</b><span>여행 중 불편을 겪었다</span></div>' +
+  '<div class="kpi"><b>' + share(8, '휴무일·영업시간') + '%</b><span>휴무·영업시간 확인이 가장 필요</span></div>';
+$('#summary').innerHTML = SUMMARY_POINTS.map((s) => '<li>' + s + '</li>').join('');
+$('#foot-n').textContent = N;
+</script>
+</body>
+</html>
