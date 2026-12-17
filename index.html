@@ -166,6 +166,7 @@
   .wait{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--green-d);margin:8px 0 2px}
   .spin{width:18px;height:18px;border:3px solid var(--green-l);border-top-color:var(--green);border-radius:50%;animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
+  .ttl{color:var(--stone)}
   .srcl{font-size:.8125rem;font-weight:800;color:var(--green-d);margin:4px 2px 6px}
   .sc{display:inline-block;margin-left:4px;background:var(--green);color:#fff;border-radius:999px;padding:0 8px;font-size:.8125rem}
   .why{font-size:.875rem;color:var(--green-d);font-weight:700;margin:0 4px 12px}
@@ -918,7 +919,7 @@ const SCREENS = {
    <div class="hdr"><button class="ic" data-act="tprev" aria-label="${t('t_prev')}">←</button><h1>${t('r_t')}</h1></div>
    <div class="talk"><div class="ava">${IMG}</div><div class="bub" role="status">${t('r_b')}</div></div>
    ${aiBox()}<p class="srcl">${S.ai.status === 'done' ? t('src_ai') : t('src_rule')}</p>
-   ${(S.ai.status === 'done' ? S.ai.picks : r).map(x => `<div class="pickbox">${oCard(x.o)}<p class="why">💬 ${esc(x.why[0])}${x.score !== undefined ? ` <span class="sc">${x.score}점</span>` : ''}</p></div>`).join('')}
+   ${(S.ai.status === 'done' ? S.ai.picks : r).map(x => `<div class="pickbox">${oCard(x.o)}<p class="why">${x.title ? `<b class="ttl">${esc(x.title)}</b><br>` : ''}💬 ${esc(x.why[0])}${x.tip ? `<br>💡 ${esc(x.tip)}` : ''}${x.score !== undefined ? ` <span class="sc">${x.score}점</span>` : ''}</p></div>`).join('')}
    <button class="btn b-sub" style="margin-bottom:10px" data-act="taste">${t('r_again')}</button>`;
   const foot = `<div class="action"><button class="btn b-main" data-act="home">${t('r_home')}</button></div>`;
   return {body, foot};
@@ -1055,7 +1056,9 @@ function parseAiAnswer(raw){
     const o = O().find(x => x.id === p.id);
     if (!o || o.name !== p.name || seen.has(o.id)) throw new Error('not in oreums.json');   /* oreums.json 밖의 오름은 거절 */
     if (typeof p.reason !== 'string' || !p.reason.trim()) throw new Error('reason');
-    seen.add(o.id); return {o, why:[p.reason.trim()]};
+    seen.add(o.id);
+    const opt = v => (typeof v === 'string' && v.trim()) ? v.trim() : '';   /* title·tip은 없어도 받아 준다 */
+    return {o, why:[p.reason.trim()], title:opt(p.title), tip:opt(p.tip)};
   });
   if (typeof d.course !== 'string' || !d.course.trim()) throw new Error('course');
   return {picks, course: d.course.trim()};
@@ -1080,7 +1083,7 @@ function aiBox(){
   let inner;
   if (!aiReady()) inner = `<p class="sub">${t('ai_off')}</p><button class="btn b-off b-sm" disabled>${t('ai_btn')}</button>`;
   else if (st === 'loading') inner = `<p class="wait" role="status" aria-live="polite"><i class="spin"></i>${t('ai_wait')}</p>`;
-  else if (st === 'done') inner = `<p class="sub">${t('ai_done')}</p><div class="course"><b>${t('course_t')}</b><br>${esc(S.ai.course)}</div><button class="lnk" data-act="aioff">${t('ai_rule')}</button>`;
+  else if (st === 'done') inner = `<p class="sub">${t('ai_done')}</p><div class="course"><b>${t('course_t')}</b><br>${esc(S.ai.course).replace(/\n/g, '<br>')}</div><button class="lnk" data-act="aioff">${t('ai_rule')}</button>`;
   else if (st === 'fail') inner = `<p class="sub" role="alert">${t('ai_fail')}</p><button class="btn b-sub b-sm" data-act="ai">${t('ai_retry')}</button>`;
   else inner = `<button class="btn b-main b-sm" data-act="ai">${t('ai_btn')}</button>`;
   return `<div class="card aibox"><b>${t('ai_t')}</b>${inner}</div>`;
