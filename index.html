@@ -161,6 +161,7 @@
   .opts.col{flex-direction:column}
   .opts.col .opt{flex:none;width:100%;justify-content:flex-start;text-align:left;font-size:1rem;min-height:56px;padding:12px 16px}
   .pickbox{margin-bottom:6px}.pickbox .card{margin-bottom:4px}
+  .sc{display:inline-block;margin-left:4px;background:var(--green);color:#fff;border-radius:999px;padding:0 8px;font-size:.8125rem}
   .why{font-size:.875rem;color:var(--green-d);font-weight:700;margin:0 4px 12px}
 </style>
 </head>
@@ -906,7 +907,7 @@ const SCREENS = {
   const body = `
    <div class="hdr"><button class="ic" data-act="tprev" aria-label="${t('t_prev')}">←</button><h1>${t('r_t')}</h1></div>
    <div class="talk"><div class="ava">${IMG}</div><div class="bub" role="status">${t('r_b')}</div></div>
-   ${r.map(x => `<div class="pickbox">${oCard(x.o)}<p class="why">💬 ${x.why.join(' · ')}</p></div>`).join('')}
+   ${r.map(x => `<div class="pickbox">${oCard(x.o)}<p class="why">💬 ${x.why[0]} <span class="sc">${x.score}점</span></p></div>`).join('')}
    <button class="btn b-sub" style="margin-bottom:10px" data-act="taste">${t('r_again')}</button>`;
   const foot = `<div class="action"><button class="btn b-main" data-act="home">${t('r_home')}</button></div>`;
   return {body, foot};
@@ -966,27 +967,32 @@ function oCard(o){
     <div>${picked ? `<span class="pick">⭐ ${t('pick_badge')}</span>` : ''}${tags}${o.id===1?'<span class="tag o">'+(S.lang==='ko'?'입장료 있음':'Entrance fee')+'</span>':''}</div></span>
   </button>`;
 }
-/* 취향 답변으로 오름 3곳 고르기 */
+/* 취향 답변으로 오름 3곳 고르기 — 점수 규칙은 docs/추천규칙.md 와 같아야 해요 */
+const PTS = {company:3, fit:3, time:2, view:4, rain:1};
+const WALK_LIMIT = [10, 20, 30, 999];          /* 체력 답: 10분 / 20분 / 30분 / 제한 없음 */
+const TIME_BUDGET = [90, 180, 480];            /* 시간 답: 한두 시간 / 반나절 / 하루 (분) */
+const VIEW_TAG = ['바다 전망', '억새', '일출', '노을', '숲길', null];
+const COMP_OF = {'0':'혼자', '1':'커플', '2':'가족', '4':'친구'};
 function tastePicks(){
-  const A = S.taste, ko = S.lang === 'ko';
-  const maxWalk = [10, 20, 30, 999][Number(A.walk)] ?? 999;
-  const viewTag = ['바다 전망', '억새', '일출', '노을', '숲길', null][Number(A.view)];
-  const wantComp = {'0':'혼자', '1':'커플', '2':'가족', '4':'친구'}[S.who];
-  const scored = O().map(o => {
+  const A = S.taste, ko = S.lang === 'ko', mn = o => o.walk_min ?? mins(o)[0];
+  const lim = WALK_LIMIT[Number(A.walk)] ?? 999, budget = TIME_BUDGET[Number(A.time)] ?? 480;
+  const tag = VIEW_TAG[Number(A.view)], comp = COMP_OF[S.who];
+  const whoTxt = ko ? {'혼자':'혼자 가기 좋아요','커플':'둘이 가기 좋아요','가족':'아이와 함께 가기 좋아요','친구':'친구와 가기 좋아요'} : {'혼자':'good solo','커플':'good for two','가족':'good with kids','친구':'good with friends'};
+  const walkAns = T[S.lang].tq_walk[Number(A.walk)] ? (ko ? ['10분 안쪽','20분 안쪽','30분 안쪽','오래 걸어도 되는'][Number(A.walk)] : ['under 10 min','under 20 min','under 30 min','long walks OK'][Number(A.walk)]) : '';
+  const timeAns = ko ? ['한두 시간','반나절','하루'][Number(A.time)] : ['1-2 hours','half a day','all day'][Number(A.time)];
+  const list = O().map(o => {
     let s = 0; const why = [];
-    const over = Math.max(0, (o.walk_min ?? mins(o)[0]) - maxWalk);
-    if (over === 0) { if (maxWalk < 999) why.push((ko ? '걷는 시간 ' : 'Walk ') + (o.walk_min ?? mins(o)[0]) + t('min')); }
-    else s -= over / 5 + 1;
-    if (A.time === '0' && (o.walk_min ?? 0) > 30) s -= 1.5;
-    if (viewTag) { if (hasTag(o, viewTag)) { s += 3; why.push(viewTag); } else s -= 0.5; }
-    if (wantComp && (o.companions || []).includes(wantComp)) { s += 1.5; why.push(ko ? ({'혼자':'혼자 가기 좋아요','커플':'커플이 가기 좋아요','가족':'가족과 가기 좋아요','친구':'친구와 가기 좋아요'})[wantComp] : 'Good for your group'); }
-    if (S.who === '3' || S.who === '2') { if (o.difficulty === '쉬움') { s += 1.5; why.push(ko ? '난이도 쉬움' : 'Easy'); } else if (o.difficulty === '어려움') s -= 3; }
-    if (S.rain) { if (o.rain_ok) { s += 1; why.push(t('r_rain_ok')); } else { s -= 1.5; } }
-    return {o, s, why: why.length ? why : [ko ? o.difficulty : o.difficulty]};
+    if (comp && (o.companions || []).includes(comp)) { s += PTS.company; why.push(whoTxt[comp]); }
+    else if (S.who === '3' && o.difficulty === '쉬움') { s += PTS.company; why.push(ko ? '어르신과 걷기 편한 쉬운 길이에요' : 'easy trail for seniors'); }
+    if (mn(o) <= lim) { s += PTS.fit; why.push(ko ? (lim < 999 ? `걷는 시간 ${mn(o)}분, ${walkAns} 걷기에 맞아요` : `걷는 시간 ${mn(o)}분`) : `${mn(o)} min walk, ${walkAns}`); }
+    if (mn(o) * 2 + 40 <= budget) { s += PTS.time; why.push(ko ? `${timeAns} 안에 다녀올 수 있어요` : `fits ${timeAns}`); }
+    if (tag && hasTag(o, tag)) { s += PTS.view; why.push(ko ? (tag.endsWith('전망') ? `${tag}이 좋아요` : `${tag} 풍경이 좋아요`) : `${tag} view`); }
+    if (S.rain && o.rain_ok) { s += PTS.rain; why.push(ko ? '비 오는 날에도 갈 만해요' : 'OK on rainy days'); }
+    const line = why.length ? why.join(' · ') : (ko ? '가장 가까운 조건이에요' : 'closest match');
+    return {o, s, why: [line]};
   });
-  return scored.sort((a, b) => b.s - a.s || a.o.id - b.o.id).slice(0, 3);
-}
-/* 장소 데이터를 못 불러왔을 때 */
+  return list.sort((a, b) => b.s - a.s || a.o.id - b.o.id).slice(0, 3).map(x => (x.score = x.s, x));
+}/* 장소 데이터를 못 불러왔을 때 */
 function errCard(){
   return `<div class="card err" role="alert"><b>⚠️ ${t('err_t')}</b><p style="font-size:0.9375rem;margin:6px 0 10px">${t('err_b')}</p><button class="btn b-pt b-sm" data-act="retry">${t('retry')}</button></div>`;
 }
