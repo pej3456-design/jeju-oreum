@@ -5,6 +5,11 @@
  *
  * ⚠️ API 키는 이 파일(브라우저에 그대로 내려가는 파일)에 절대 넣지 마세요.
  *    키는 중계 서버(endpoint 뒤쪽)에만 보관합니다. 구조는 docs/AI연결구조.md를 보세요.
+ *
+ * 이 파일은 GitHub에 올라가는 공개 파일입니다 (앱이 이 파일을 읽어야 해서 .gitignore에 넣지 않습니다).
+ * 내 컴퓨터에서만 다른 값을 쓰고 싶으면 config.local.js를 만들어 아래처럼 덮어쓰세요.
+ * config.local.js는 .gitignore에 들어 있어서 GitHub에 올라가지 않습니다.
+ *     Object.assign(window.AI_CONFIG, { enabled: true, endpoint: 'http://localhost:8787/recommend' });
  */
 window.AI_CONFIG = {
   /* 연결 스위치. false면 AI를 부르지 않고 규칙 추천만 보여 줍니다. */
