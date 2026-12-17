@@ -151,6 +151,17 @@
   .err{border-color:var(--tang);background:var(--tang-l)}
   .plain{font-size:0.9375rem;color:var(--green-d);font-weight:700;margin:0 0 12px}
   .tag.o{color:#8a4300}
+  .taste-cta{display:flex;gap:12px;align-items:center;background:var(--green-l);border-color:var(--green)}
+  .taste-cta .ico{flex:none;width:44px;height:44px;border-radius:14px;background:var(--white);display:grid;place-items:center;font-size:1.4rem}
+  .prog{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+  .prog .bar{flex:1;height:10px;border-radius:999px;background:var(--stone-l);overflow:hidden}
+  .prog .bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .25s}
+  .prog b{font-size:.9375rem;color:var(--green-d)}
+  .tq{font-size:1.5rem;letter-spacing:-.5px;color:var(--stone);margin:18px 0 14px}
+  .opts.col{flex-direction:column}
+  .opts.col .opt{flex:none;width:100%;justify-content:flex-start;text-align:left;font-size:1rem;min-height:56px;padding:12px 16px}
+  .pickbox{margin-bottom:6px}.pickbox .card{margin-bottom:4px}
+  .why{font-size:.875rem;color:var(--green-d);font-weight:700;margin:0 4px 12px}
 </style>
 </head>
 <body>
@@ -652,6 +663,14 @@ const T = {
   ck_kid:'아이와', ck_kid_s:'걷는 시간이 짧아서 부담이 적어요', ck_kid_m:'걷는 시간이 조금 길어요. 쉬어 가며 다녀오세요',
   ck_rain:'비 오는 날', ck_rain_s:'짧게 다녀오기 좋아요', ck_rain_m:'걷는 시간이 긴 편이라 비 오는 날엔 다른 곳이 나아요',
   ck_fee:'입장료', ck_fee_v:'있어요', ck_close:'탐방로', ck_close_v:'막아 두는 시간이 있을 수 있어요. 가기 전에 확인하세요',
+  taste_cta:'🧭 내 취향으로 골라 보기', taste_cta_s:'질문 네 개면 삼춘이 오름을 골라 드리쿠다.', taste_t:'삼춘이 물어보쿠다',
+  tq:['누구와 가나요?','얼마나 걸을 수 있나요?','시간은 얼마나 있나요?','어떤 풍경을 보고 싶나요?'],
+  tq_walk:['거의 안 걸어도 좋아요 (10분 안쪽)','가볍게 (20분 안쪽)','보통 걸음으로 (30분 안쪽)','걷는 건 자신 있어요 (40분 넘어도 OK)'],
+  tq_time:['한두 시간이면 돼요','반나절쯤 있어요','하루 종일 있어요'],
+  tq_view:['🌊 바다 전망','🌾 억새','🌅 일출','🌇 노을','🌲 숲길','아무거나 좋아요'],
+  t_next:'다음', t_prev:'이전', t_get:'추천 받기', t_pick:'하나를 골라 주세요', t_step:'질문',
+  r_t:'삼춘이 고른 곳이우다', r_b:'말해 준 대로 세 곳 골라 봤수다. 가기 전에 한 번씩 눌러서 확인해 보세요.', r_again:'다시 고르기', r_home:'오늘 화면으로',
+  r_why:'이유', r_none:'딱 맞는 곳이 없어서 가장 가까운 곳을 보여 드려요.', r_rain:'비 오는 날엔 미끄러울 수 있어요', r_rain_ok:'비 오는 날에도 갈 만해요',
   hint_rain:'🌧 실내 먼저', hint_child:'👧 아이와 가기 좋은 곳 먼저', pick_badge:'삼춘픽',
   err_t:'장소를 불러오지 못했어요', err_b:'파일을 읽지 못했어요. 인터넷이나 파일 위치를 확인하고 다시 눌러 주세요.', retry:'다시 불러오기',
   still_err:'아직 못 불러왔수다. 잠시 뒤 다시 눌러 주세요.', loaded:'불러왔수다!', foot_orig:'☀️ 맑은 날엔 이 코스', foot_new:'🌧 오늘은 이 코스',
@@ -696,6 +715,14 @@ const T = {
   ck_kid:'With kids', ck_kid_s:'Short walk, easy for kids', ck_kid_m:'A bit longer. Take breaks along the way',
   ck_rain:'On rainy days', ck_rain_s:'Good for a quick visit', ck_rain_m:'Long walk, better to pick another place in the rain',
   ck_fee:'Entrance fee', ck_fee_v:'Yes', ck_close:'Trail', ck_close_v:'Trails may close at certain hours. Check before you go',
+  taste_cta:'🧭 Pick by my taste', taste_cta_s:'Four questions and Samchun picks an oreum for you.', taste_t:'A few questions',
+  tq:['Who are you going with?','How far can you walk?','How much time do you have?','What view do you want?'],
+  tq_walk:['Barely walk (under 10 min)','Easy (under 20 min)','Normal (under 30 min)','I love walking (40+ min is fine)'],
+  tq_time:['One or two hours','Half a day','All day'],
+  tq_view:['🌊 Sea view','🌾 Silvergrass','🌅 Sunrise','🌇 Sunset','🌲 Forest trail','Anything'],
+  t_next:'Next', t_prev:'Back', t_get:'Get picks', t_pick:'Please choose one', t_step:'Question',
+  r_t:"Samchun's picks", r_b:"Here are three places based on your answers. Tap each one to check before you go.", r_again:'Choose again', r_home:'Back to Today',
+  r_why:'Why', r_none:'No perfect match, so here are the closest ones.', r_rain:'Can be slippery in the rain', r_rain_ok:'Fine on a rainy day too',
   hint_rain:'🌧 Indoor first', hint_child:'👧 Kid-friendly first', pick_badge:"Samchun's pick",
   err_t:"Couldn't load the places", err_b:'The data file could not be read. Check your connection or the file location and try again.', retry:'Try again',
   still_err:"Still can't load. Please try again in a moment.", loaded:'Loaded!', foot_orig:'☀️ Course for sunny days', foot_new:'🌧 Course for today',
@@ -705,7 +732,7 @@ const T = {
 
 /* ───── 상태 ───── */
 const fresh = () => ({lang:'ko', who:'', move:'car', rain:true, screen:'setup', stack:[], plan:[], backup:null, backupAt:0,
-  planB:null, detailId:null, swapIdx:null, filter:'all', toast:null, modal:null, setupFrom:false});
+  taste:{step:0, walk:'', time:'', view:''}, planB:null, detailId:null, swapIdx:null, filter:'all', toast:null, modal:null, setupFrom:false});
 let S = fresh();
 const t = k => (T[S.lang][k] !== undefined ? T[S.lang][k] : T.ko[k]);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -778,6 +805,7 @@ const SCREENS = {
    ${S.rain
      ? `<div class="talk"><div class="ava">${IMG}</div><div class="bub t" role="status">${t('rain_b')}<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button></div></div>`
      : `<p class="plain">☀️ ${t('sun_b')}</p>`}
+   <button class="card tap taste-cta" data-act="taste"><span class="ico">🧭</span><span><b>${t('taste_cta')}</b><br><span class="sub">${t('taste_cta_s')}</span></span></button>
    <div class="sechead"><h2>${t('list_t')}</h2><span class="sub">${hints}</span></div>
    <div class="chips" role="group">${[['all','chip_all'],['in','chip_in'],['short','chip_short'],['sun','chip_sun'],['grass','chip_grass']].map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" aria-pressed="${S.filter===k}" data-act="filter" data-v="${k}">${t(l)}</button>`).join('')}</div>
    ${noData ? errCard() : (list.length ? list.map(oCard).join('') : `<div class="card ph">${t('empty_list')}<br><button class="btn b-sub b-sm" style="margin-top:8px" data-act="filter" data-v="all">${t('chip_all')}</button></div>`)}
@@ -853,6 +881,37 @@ const SCREENS = {
   return {body, foot: tabbar('plan')};
  },
 
+ taste(){
+  const k = S.taste.step, T_ = T[S.lang];
+  const defs = [
+    {key:'who', opts:T_.who, val:i => String(i)},
+    {key:'walk', opts:t('tq_walk'), val:i => String(i)},
+    {key:'time', opts:t('tq_time'), val:i => String(i)},
+    {key:'view', opts:t('tq_view'), val:i => String(i)}
+  ];
+  const d = defs[k]; const cur = d.key === 'who' ? S.who : S.taste[d.key];
+  const body = `
+   <div class="hdr"><button class="ic" data-act="tprev" aria-label="${t('t_prev')}">←</button><h1>${t('taste_t')}</h1></div>
+   <div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="${k+1}">
+     <div class="bar"><i style="width:${(k+1)*25}%"></i></div><b>${k+1}/4</b></div>
+   <h2 class="tq">${t('tq')[k]}</h2>
+   <div class="opts col">${d.opts.map((x,i)=>`<button class="opt ${cur===d.val(i)?'on':''}" aria-pressed="${cur===d.val(i)}" data-act="topt" data-v="${d.key}:${d.val(i)}">${x}</button>`).join('')}</div>`;
+  const last = k === 3, ready = cur !== '' && cur !== undefined;
+  const foot = `<div class="action"><button class="btn ${ready ? 'b-main' : 'b-off'}" data-act="${last ? 'tresult' : 'tnext'}" ${ready ? '' : 'disabled'}>${ready ? (last ? t('t_get') : t('t_next')) : t('t_pick')}</button></div>`;
+  return {body, foot};
+ },
+
+ result(){
+  const r = tastePicks();
+  const body = `
+   <div class="hdr"><button class="ic" data-act="tprev" aria-label="${t('t_prev')}">←</button><h1>${t('r_t')}</h1></div>
+   <div class="talk"><div class="ava">${IMG}</div><div class="bub" role="status">${t('r_b')}</div></div>
+   ${r.map(x => `<div class="pickbox">${oCard(x.o)}<p class="why">💬 ${x.why.join(' · ')}</p></div>`).join('')}
+   <button class="btn b-sub" style="margin-bottom:10px" data-act="taste">${t('r_again')}</button>`;
+  const foot = `<div class="action"><button class="btn b-main" data-act="home">${t('r_home')}</button></div>`;
+  return {body, foot};
+ },
+
  planb(){
   ensurePlanB();
   const ok = S.planB.length > 0;
@@ -906,6 +965,26 @@ function oCard(o){
     <div class="meta">${metaTxt(o)}</div>
     <div>${picked ? `<span class="pick">⭐ ${t('pick_badge')}</span>` : ''}${tags}${o.id===1?'<span class="tag o">'+(S.lang==='ko'?'입장료 있음':'Entrance fee')+'</span>':''}</div></span>
   </button>`;
+}
+/* 취향 답변으로 오름 3곳 고르기 */
+function tastePicks(){
+  const A = S.taste, ko = S.lang === 'ko';
+  const maxWalk = [10, 20, 30, 999][Number(A.walk)] ?? 999;
+  const viewTag = ['바다 전망', '억새', '일출', '노을', '숲길', null][Number(A.view)];
+  const wantComp = {'0':'혼자', '1':'커플', '2':'가족', '4':'친구'}[S.who];
+  const scored = O().map(o => {
+    let s = 0; const why = [];
+    const over = Math.max(0, (o.walk_min ?? mins(o)[0]) - maxWalk);
+    if (over === 0) { if (maxWalk < 999) why.push((ko ? '걷는 시간 ' : 'Walk ') + (o.walk_min ?? mins(o)[0]) + t('min')); }
+    else s -= over / 5 + 1;
+    if (A.time === '0' && (o.walk_min ?? 0) > 30) s -= 1.5;
+    if (viewTag) { if (hasTag(o, viewTag)) { s += 3; why.push(viewTag); } else s -= 0.5; }
+    if (wantComp && (o.companions || []).includes(wantComp)) { s += 1.5; why.push(ko ? ({'혼자':'혼자 가기 좋아요','커플':'커플이 가기 좋아요','가족':'가족과 가기 좋아요','친구':'친구와 가기 좋아요'})[wantComp] : 'Good for your group'); }
+    if (S.who === '3' || S.who === '2') { if (o.difficulty === '쉬움') { s += 1.5; why.push(ko ? '난이도 쉬움' : 'Easy'); } else if (o.difficulty === '어려움') s -= 3; }
+    if (S.rain) { if (o.rain_ok) { s += 1; why.push(t('r_rain_ok')); } else { s -= 1.5; } }
+    return {o, s, why: why.length ? why : [ko ? o.difficulty : o.difficulty]};
+  });
+  return scored.sort((a, b) => b.s - a.s || a.o.id - b.o.id).slice(0, 3);
 }
 /* 장소 데이터를 못 불러왔을 때 */
 function errCard(){
@@ -964,6 +1043,11 @@ document.addEventListener('click', e => {
     case 'filter': S.filter = v; render(true); break;
     case 'to': go(v); break;
     case 'tab': tab(v); break;
+    case 'taste': S.taste = {step:0, walk:'', time:'', view:''}; if (S.screen === 'result') { S.screen = 'taste'; render(); } else go('taste'); break;
+    case 'topt': { const [k, x] = v.split(':'); if (k === 'who') S.who = x; else S.taste[k] = x; render(true); break; }
+    case 'tnext': S.taste.step = Math.min(3, S.taste.step + 1); render(); break;
+    case 'tprev': if (S.screen === 'result') { S.screen = 'taste'; S.taste.step = 3; render(); } else if (S.taste.step > 0) { S.taste.step--; render(); } else back(); break;
+    case 'tresult': S.screen = 'result'; render(); break;
     case 'home': S.filter = 'all'; tab('today'); break;
     case 'back': back(); break;
     case 'open': S.detailId = Number(v); go('detail'); break;
