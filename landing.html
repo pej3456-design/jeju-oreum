@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주 삼춘픽 — 계획이 틀어져도, 삼춘이 다음 길을 골라 둬요</title>
+<meta name="description" content="제주 오름 26곳 중 오늘 나에게 맞는 세 곳을 골라 주는 여행 도우미, 제주 삼춘픽.">
+<style>
+  :root{
+    --green:#4f7a1f; --green-d:#32520f; --green-l:#eaf3d4;
+    --orange:#f48a1e; --orange-d:#a85500;
+    --stone:#352f38; --stone-m:#5f5964; --stone-l:#edebef;
+    --cream:#fdf3d8; --bg:#faf8f1; --white:#fff; --line:#e3dfd2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--stone);background:var(--bg);line-height:1.6;font-size:1rem}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--stone);color:#fff;padding:10px 14px;border-radius:8px;z-index:20}
+  .skip:focus{left:8px}
+
+  header.top{position:sticky;top:0;z-index:10;background:rgba(250,248,241,.94);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.125rem;color:var(--green-d);text-decoration:none}
+  .brand span.ava{width:40px;height:40px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);overflow:hidden;display:grid;place-items:center}
+  .brand img{width:34px;height:34px;object-fit:contain}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .b-main{background:var(--green);color:#fff;box-shadow:0 5px 14px rgba(50,82,15,.28)}
+  .b-main:hover{background:var(--green-d)}
+  .b-sub{background:var(--white);color:var(--green-d);box-shadow:inset 0 0 0 2px var(--green)}
+  .b-sm{min-height:44px;padding:9px 20px;font-size:.9375rem}
+
+  .hero{padding:44px 0 36px;background:linear-gradient(180deg,var(--cream),var(--bg))}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+  .tag{display:inline-block;background:var(--green-l);color:var(--green-d);font-weight:800;font-size:.875rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:2.25rem;line-height:1.28;letter-spacing:-.8px;color:var(--green-d);margin-bottom:14px;word-break:keep-all}
+  h1 em{font-style:normal;color:var(--orange-d)}
+  .lead{font-size:1.125rem;color:var(--stone-m);margin-bottom:24px;word-break:keep-all}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero .mascot{justify-self:center;width:min(300px,70vw);aspect-ratio:1;background:var(--white);border-radius:50%;border:2px solid var(--line);padding:22px 22px 0;box-shadow:0 14px 30px rgba(53,47,56,.12)}
+  .hero .mascot img{width:100%;height:100%;object-fit:contain}
+  .bubble{margin-top:18px;display:inline-block;background:var(--white);border:2px solid var(--green);border-radius:18px 18px 18px 4px;padding:10px 16px;font-weight:800;color:var(--green-d)}
+
+  section{padding:52px 0}
+  h2{font-size:1.75rem;line-height:1.35;letter-spacing:-.5px;color:var(--green-d);margin-bottom:8px;word-break:keep-all}
+  .sec-lead{color:var(--stone-m);margin-bottom:28px;word-break:keep-all}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 5px 14px rgba(53,47,56,.06)}
+  .card .ic{width:52px;height:52px;border-radius:16px;background:var(--cream);display:grid;place-items:center;font-size:1.625rem;margin-bottom:12px}
+  .card h3{font-size:1.1875rem;margin-bottom:6px;color:var(--stone);word-break:keep-all}
+  .card p{color:var(--stone-m);font-size:.9688rem;word-break:keep-all}
+
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+  .steps li{counter-increment:s;background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;position:relative}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;margin-bottom:10px}
+  .steps b{display:block;font-size:1.0625rem;margin-bottom:3px}
+  .steps span{color:var(--stone-m);font-size:.9375rem}
+
+  .alt{background:var(--green-l)}
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .gal figure{background:var(--white);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+  .gal img{aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--cream)}
+  .gal figcaption{padding:10px 14px 12px;font-weight:800}
+  .gal figcaption small{display:block;font-weight:400;color:var(--stone-m);font-size:.8125rem}
+  .ai-note{margin-top:14px;font-size:.875rem;color:var(--stone-m)}
+
+  .honest{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .honest .card{background:var(--cream);border-color:#ecd9a4}
+  .honest h3 small{font-weight:700;color:var(--orange-d);font-size:.8125rem;margin-left:6px}
+
+  .final{text-align:center;background:linear-gradient(180deg,var(--bg),var(--cream))}
+  .final .cta{justify-content:center;margin-top:18px}
+  footer{padding:26px 0 34px;border-top:1.5px solid var(--line);color:var(--stone-m);font-size:.875rem;text-align:center}
+
+  @media (max-width:820px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero .mascot{order:-1;width:min(220px,60vw)}
+    h1{font-size:1.875rem}
+    .cards,.honest{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .gal{grid-template-columns:1fr 1fr}
+    section{padding:40px 0}
+  }
+  @media (max-width:430px){ .steps{grid-template-columns:1fr} .gal{grid-template-columns:1fr} .cta .btn{width:100%} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="제주 삼춘픽 처음으로"><span class="ava"><img src="assets/dolsamchun.webp" alt="" onerror="this.replaceWith(document.createTextNode('🗿'))"></span>제주 삼춘픽</a>
+    <a class="btn b-main b-sm" href="index.html">써 보기</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="tag">제주 오름 길잡이 · 돌삼춘</span>
+        <h1>계획이 틀어져도,<br><em>삼춘이 다음 길</em>을 골라 둬요</h1>
+        <p class="lead">누구와 가는지, 얼마나 걸을 수 있는지, 시간은 얼마나 있는지, 어떤 풍경이 좋은지. 네 가지만 알려 주면 제주 오름 26곳 중 오늘 맞는 세 곳을 골라 드려요.</p>
+        <div class="cta">
+          <a class="btn b-main" href="index.html">삼춘픽 써 보기</a>
+          <a class="btn b-sub" href="#how">어떻게 쓰나요?</a>
+        </div>
+        <p class="bubble" role="note">혼저옵서예! 삼춘이우다. 길은 삼춘이 골라 놨수다.</p>
+      </div>
+      <div class="mascot"><img src="assets/dolsamchun.webp" alt="초록 스카프를 두르고 지도책을 든 돌하르방 캐릭터 돌삼춘" onerror="this.replaceWith(document.createTextNode('🗿'))"></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="why">
+    <div class="wrap">
+      <h2 id="why">여행 중에 막히는 순간을 덜어 드려요</h2>
+      <p class="sec-lead">갑자기 비가 오거나, 아이가 지치거나, 생각보다 길이 험해도. 삼춘이 미리 다음 길을 챙겨 둡니다.</p>
+      <div class="cards">
+        <div class="card"><div class="ic" aria-hidden="true">🧭</div><h3>네 가지만 답하면 세 곳</h3><p>누구와, 얼마나 걸을지, 시간, 풍경. 버튼으로 고르면 오름 세 곳과 고른 이유를 보여 줘요.</p></div>
+        <div class="card"><div class="ic" aria-hidden="true">☔</div><h3>비 오는 날엔 플랜 B</h3><p>비가 오면 미끄러운 곳은 빼고, 실내로 갈 곳을 세 곳 골라 둬요. 코스는 마음에 안 들면 바꿀 수 있어요.</p></div>
+        <div class="card"><div class="ic" aria-hidden="true">📋</div><h3>가기 전에 확인할 것까지</h3><p>입장료, 탐방로를 막는 시간, 미끄러운 길 같은 주의를 함께 알려 드려요. 추천 결과는 친구에게 글로 보낼 수 있어요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="how" aria-labelledby="howt">
+    <div class="wrap">
+      <h2 id="howt">이렇게 쓰면 돼요</h2>
+      <p class="sec-lead">질문은 한 번에 하나씩, 네 번만 고르면 끝나요.</p>
+      <ol class="steps">
+        <li><b>누구와 가나요?</b><span>혼자, 연인·부부, 아이, 어르신, 친구</span></li>
+        <li><b>얼마나 걸을 수 있나요?</b><span>10분, 20분, 30분, 제한 없음</span></li>
+        <li><b>시간은 얼마나 있나요?</b><span>한두 시간, 반나절, 하루</span></li>
+        <li><b>어떤 풍경이 좋나요?</b><span>바다, 억새, 일출, 노을, 숲길</span></li>
+      </ol>
+      <p style="margin-top:22px"><a class="btn b-main" href="index.html">지금 골라 보기</a></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="gal">
+    <div class="wrap">
+      <h2 id="gal">이런 오름들을 골라 드려요</h2>
+      <p class="sec-lead">성산일출봉부터 조용한 숲 속 오름까지, 제주 곳곳의 오름 26곳을 담았어요.</p>
+      <div class="gal">
+        <figure><img src="images/seongsan-ilchulbong.png" alt="바다 위로 솟은 성산일출봉과 떠오르는 해 일러스트" loading="lazy"><figcaption>성산일출봉<small>일출 · 바다 전망</small></figcaption></figure>
+        <figure><img src="images/saebyeol-oreum.png" alt="억새가 덮인 새별오름과 노을 일러스트" loading="lazy"><figcaption>새별오름<small>억새 · 노을</small></figcaption></figure>
+        <figure><img src="images/geum-oreum.png" alt="호수가 있는 금오름 분화구와 노을 일러스트" loading="lazy"><figcaption>금오름<small>분화구 호수 · 노을</small></figcaption></figure>
+        <figure><img src="images/abu-oreum.png" alt="나무가 둘러싼 아부오름 분화구 일러스트" loading="lazy"><figcaption>아부오름<small>분화구 · 짧게 걷기</small></figcaption></figure>
+        <figure><img src="images/yongnunni-oreum.png" alt="부드러운 능선의 용눈이오름 일러스트" loading="lazy"><figcaption>용눈이오름<small>부드러운 능선 · 일출</small></figcaption></figure>
+        <figure><img src="images/sarabong.png" alt="도시 너머로 해가 지는 사라봉 일러스트" loading="lazy"><figcaption>사라봉<small>노을 · 도심 산책</small></figcaption></figure>
+      </div>
+      <p class="ai-note">위 그림은 모두 AI로 만든 일러스트이고, 실제 모습과 다를 수 있어요.</p>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="hon">
+    <div class="wrap">
+      <h2 id="hon">솔직하게 알려 드릴게요</h2>
+      <p class="sec-lead">믿고 쓸 수 있도록, 아직 확인이 덜 된 것은 그대로 말씀드려요.</p>
+      <div class="honest">
+        <div class="card"><h3>'확인 필요' 표시 <small>데이터</small></h3><p>일부 오름의 걷는 시간, 난이도, 비 오는 날 가능 여부는 공식 자료로 다시 확인하지 못했어요. 그런 값에는 "확인 필요"를 붙여 두었으니 가기 전에 한 번 더 알아봐 주세요.</p></div>
+        <div class="card"><h3>제주어 문구 <small>말투</small></h3><p>돌삼춘의 제주 말은 한두 마디만 양념처럼 썼고, 아직 제주 분께 확인받지 않은 초안이에요. 어색한 곳이 있으면 알려 주세요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="go">
+    <div class="wrap">
+      <h2 id="go">오늘은 어느 오름으로 갈까요?</h2>
+      <p class="sec-lead" style="margin-bottom:0">설치도 가입도 없이, 바로 써 볼 수 있어요.</p>
+      <div class="cta"><a class="btn b-main" href="index.html">삼춘픽 시작하기</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">제주 삼춘픽 · 삼춘은 제주 말로 이웃 어른을 부르는 말이에요 · Samchun Pick</div>
+</footer>
+</body>
+</html>
