@@ -161,6 +161,9 @@
   .opts.col{flex-direction:column}
   .opts.col .opt{flex:none;width:100%;justify-content:flex-start;text-align:left;font-size:1rem;min-height:56px;padding:12px 16px}
   .pickbox{margin-bottom:6px}.pickbox .card{margin-bottom:4px}
+  .aibox{background:var(--green-l);border-color:var(--green)} .aibox .btn{margin-top:8px} .aibox .sub{margin:4px 0}
+  .course{background:#fff;border-radius:12px;padding:10px 12px;font-size:.9375rem;line-height:1.6;margin:6px 0}
+  .srcl{font-size:.8125rem;font-weight:800;color:var(--green-d);margin:4px 2px 6px}
   .sc{display:inline-block;margin-left:4px;background:var(--green);color:#fff;border-radius:999px;padding:0 8px;font-size:.8125rem}
   .why{font-size:.875rem;color:var(--green-d);font-weight:700;margin:0 4px 12px}
 </style>
@@ -188,6 +191,7 @@
   <div class="foot" id="foot"></div>
 </div>
 
+<script src="config.js"></script>
 <script>
 const EMBED = {
   "title": "설문대할망이 들려주는 제주 오름 26곳 이야기",
@@ -672,6 +676,7 @@ const T = {
   t_next:'다음', t_prev:'이전', t_get:'추천 받기', t_pick:'하나를 골라 주세요', t_step:'질문',
   r_t:'삼춘이 고른 곳이우다', r_b:'말해 준 대로 세 곳 골라 봤수다. 가기 전에 한 번씩 눌러서 확인해 보세요.', r_again:'다시 고르기', r_home:'오늘 화면으로',
   r_why:'이유', r_none:'딱 맞는 곳이 없어서 가장 가까운 곳을 보여 드려요.', r_rain:'비 오는 날엔 미끄러울 수 있어요', r_rain_ok:'비 오는 날에도 갈 만해요',
+  ai_t:'🤖 AI 추천', ai_off:'AI는 아직 연결 전이에요. 지금은 규칙 추천을 보여 드려요.', ai_btn:'AI에게 코스 추천 받기', ai_wait:'삼춘이 생각 중이우다…', ai_fail:'AI가 답하지 못해서 규칙 추천을 대신 보여 드려요.', ai_retry:'AI 다시 시도', ai_done:'AI가 골라 준 곳이에요', ai_rule:'규칙 추천으로 보기', src_rule:'규칙 추천', src_ai:'AI 추천', course_t:'코스 설명',
   hint_rain:'🌧 실내 먼저', hint_child:'👧 아이와 가기 좋은 곳 먼저', pick_badge:'삼춘픽',
   err_t:'장소를 불러오지 못했어요', err_b:'파일을 읽지 못했어요. 인터넷이나 파일 위치를 확인하고 다시 눌러 주세요.', retry:'다시 불러오기',
   still_err:'아직 못 불러왔수다. 잠시 뒤 다시 눌러 주세요.', loaded:'불러왔수다!', foot_orig:'☀️ 맑은 날엔 이 코스', foot_new:'🌧 오늘은 이 코스',
@@ -724,6 +729,7 @@ const T = {
   t_next:'Next', t_prev:'Back', t_get:'Get picks', t_pick:'Please choose one', t_step:'Question',
   r_t:"Samchun's picks", r_b:"Here are three places based on your answers. Tap each one to check before you go.", r_again:'Choose again', r_home:'Back to Today',
   r_why:'Why', r_none:'No perfect match, so here are the closest ones.', r_rain:'Can be slippery in the rain', r_rain_ok:'Fine on a rainy day too',
+  ai_t:'🤖 AI picks', ai_off:'AI is not connected yet. Showing rule-based picks.', ai_btn:'Ask AI for a course', ai_wait:'Samchun is thinking…', ai_fail:'AI could not answer, so here are the rule-based picks.', ai_retry:'Try AI again', ai_done:'Picked by AI', ai_rule:'Show rule-based picks', src_rule:'Rule-based', src_ai:'AI picks', course_t:'Course',
   hint_rain:'🌧 Indoor first', hint_child:'👧 Kid-friendly first', pick_badge:"Samchun's pick",
   err_t:"Couldn't load the places", err_b:'The data file could not be read. Check your connection or the file location and try again.', retry:'Try again',
   still_err:"Still can't load. Please try again in a moment.", loaded:'Loaded!', foot_orig:'☀️ Course for sunny days', foot_new:'🌧 Course for today',
@@ -733,7 +739,7 @@ const T = {
 
 /* ───── 상태 ───── */
 const fresh = () => ({lang:'ko', who:'', move:'car', rain:true, screen:'setup', stack:[], plan:[], backup:null, backupAt:0,
-  taste:{step:0, walk:'', time:'', view:''}, planB:null, detailId:null, swapIdx:null, filter:'all', toast:null, modal:null, setupFrom:false});
+  taste:{step:0, walk:'', time:'', view:''}, ai:{status:'idle'}, planB:null, detailId:null, swapIdx:null, filter:'all', toast:null, modal:null, setupFrom:false});
 let S = fresh();
 const t = k => (T[S.lang][k] !== undefined ? T[S.lang][k] : T.ko[k]);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -907,7 +913,8 @@ const SCREENS = {
   const body = `
    <div class="hdr"><button class="ic" data-act="tprev" aria-label="${t('t_prev')}">←</button><h1>${t('r_t')}</h1></div>
    <div class="talk"><div class="ava">${IMG}</div><div class="bub" role="status">${t('r_b')}</div></div>
-   ${r.map(x => `<div class="pickbox">${oCard(x.o)}<p class="why">💬 ${x.why[0]} <span class="sc">${x.score}점</span></p></div>`).join('')}
+   ${aiBox()}<p class="srcl">${S.ai.status === 'done' ? t('src_ai') : t('src_rule')}</p>
+   ${(S.ai.status === 'done' ? S.ai.picks : r).map(x => `<div class="pickbox">${oCard(x.o)}<p class="why">💬 ${esc(x.why[0])}${x.score !== undefined ? ` <span class="sc">${x.score}점</span>` : ''}</p></div>`).join('')}
    <button class="btn b-sub" style="margin-bottom:10px" data-act="taste">${t('r_again')}</button>`;
   const foot = `<div class="action"><button class="btn b-main" data-act="home">${t('r_home')}</button></div>`;
   return {body, foot};
@@ -1006,6 +1013,73 @@ function tastePicks(){
     picks.push(pick); pool = pool.filter(x => x !== pick);
   }
   return picks.map(x => (x.score = x.s, x));
+}/* ───── AI 추천 (설정은 config.js, 고정 지시는 prompts/system-prompt.md) ───── */
+const CFG = window.AI_CONFIG || {enabled:false};
+const aiReady = () => !!(CFG.enabled && CFG.endpoint);
+let SYS_PROMPT = null;
+async function loadSystemPrompt(){
+  if (SYS_PROMPT) return SYS_PROMPT;
+  const r = await fetch(CFG.systemPromptPath || 'prompts/system-prompt.md'); if (!r.ok) throw new Error('prompt');
+  const txt = await r.text(); const i = txt.indexOf('\n---');          /* 첫 '---' 줄 아래부터가 AI에게 보내는 내용 */
+  SYS_PROMPT = (i >= 0 ? txt.slice(i + 4) : txt).trim(); return SYS_PROMPT;
+}
+/* AI에게 보낼 요청: 취향 답(말로 풀어서) + 고를 수 있는 오름 목록 */
+function buildAiInput(){
+  const A = S.taste, T_ = T.ko;
+  return {
+    answers: {
+      who: S.who === '' ? '미선택' : T_.who[Number(S.who)],
+      walk: ['10분 안쪽','20분 안쪽','30분 안쪽','오래 걸어도 됨'][Number(A.walk)],
+      time: ['한두 시간','반나절','하루'][Number(A.time)],
+      view: ['바다 전망','억새','일출','노을','숲길','아무거나'][Number(A.view)],
+      rain: !!S.rain
+    },
+    candidates: O().map(o => ({id:o.id, name:o.name, region:o.region, walk_min:o.walk_min, difficulty:o.difficulty,
+      companions:o.companions, mood_tags:o.mood_tags, rain_ok:o.rain_ok, rain_note:clean(o.rain_note), one_liner:o.one_liner,
+      verify:(o.verify || []).map(v => v.field)}))
+  };
+}
+/* AI의 답이 약속한 형식인지 검사. 하나라도 어긋나면 오류로 보고 규칙 추천으로 대신한다 */
+function parseAiAnswer(raw){
+  let d = raw;
+  if (d && typeof d.text === 'string') d = d.text;
+  if (typeof d === 'string') { const m = d.match(/\{[\s\S]*\}/); if (!m) throw new Error('no json'); d = JSON.parse(m[0]); }
+  const n = CFG.pickCount || 3;
+  if (!d || !Array.isArray(d.picks) || d.picks.length !== n) throw new Error('picks');
+  const seen = new Set();
+  const picks = d.picks.map(p => {
+    const o = O().find(x => x.id === p.id);
+    if (!o || o.name !== p.name || seen.has(o.id)) throw new Error('not in oreums.json');   /* oreums.json 밖의 오름은 거절 */
+    if (typeof p.reason !== 'string' || !p.reason.trim()) throw new Error('reason');
+    seen.add(o.id); return {o, why:[p.reason.trim()]};
+  });
+  if (typeof d.course !== 'string' || !d.course.trim()) throw new Error('course');
+  return {picks, course: d.course.trim()};
+}
+async function askAI(){
+  if (!aiReady() || S.ai.status === 'loading') return;
+  S.ai = {status:'loading'}; render(true);
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), CFG.timeoutMs || 15000);
+  try {
+    const system = await loadSystemPrompt();
+    const res = await fetch(CFG.endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, signal:ctl.signal,
+      body: JSON.stringify({model: CFG.model || undefined, system, input: buildAiInput()})});
+    if (!res.ok) throw new Error('http ' + res.status);
+    const out = parseAiAnswer(await res.json());
+    S.ai = {status:'done', picks:out.picks, course:out.course};
+  } catch (e) { S.ai = {status:'fail'}; }      /* 연결 안 됨·시간 초과·형식 오류 모두 규칙 추천으로 */
+  clearTimeout(timer); render(true);
+}
+/* 결과 화면 위쪽의 AI 자리 */
+function aiBox(){
+  const st = S.ai.status;
+  let inner;
+  if (!aiReady()) inner = `<p class="sub">${t('ai_off')}</p><button class="btn b-off b-sm" disabled>${t('ai_btn')}</button>`;
+  else if (st === 'loading') inner = `<p class="sub" role="status">${t('ai_wait')}</p>`;
+  else if (st === 'done') inner = `<p class="sub">${t('ai_done')}</p><div class="course"><b>${t('course_t')}</b><br>${esc(S.ai.course)}</div><button class="lnk" data-act="aioff">${t('ai_rule')}</button>`;
+  else if (st === 'fail') inner = `<p class="sub" role="alert">${t('ai_fail')}</p><button class="btn b-sub b-sm" data-act="ai">${t('ai_retry')}</button>`;
+  else inner = `<button class="btn b-main b-sm" data-act="ai">${t('ai_btn')}</button>`;
+  return `<div class="card aibox"><b>${t('ai_t')}</b>${inner}</div>`;
 }/* 장소 데이터를 못 불러왔을 때 */
 function errCard(){
   return `<div class="card err" role="alert"><b>⚠️ ${t('err_t')}</b><p style="font-size:0.9375rem;margin:6px 0 10px">${t('err_b')}</p><button class="btn b-pt b-sm" data-act="retry">${t('retry')}</button></div>`;
@@ -1063,11 +1137,13 @@ document.addEventListener('click', e => {
     case 'filter': S.filter = v; render(true); break;
     case 'to': go(v); break;
     case 'tab': tab(v); break;
-    case 'taste': S.taste = {step:0, walk:'', time:'', view:''}; if (S.screen === 'result') { S.screen = 'taste'; render(); } else go('taste'); break;
+    case 'taste': S.taste = {step:0, walk:'', time:'', view:''}; S.ai = {status:'idle'}; if (S.screen === 'result') { S.screen = 'taste'; render(); } else go('taste'); break;
     case 'topt': { const [k, x] = v.split(':'); if (k === 'who') S.who = x; else S.taste[k] = x; render(true); break; }
     case 'tnext': S.taste.step = Math.min(3, S.taste.step + 1); render(); break;
     case 'tprev': if (S.screen === 'result') { S.screen = 'taste'; S.taste.step = 3; render(); } else if (S.taste.step > 0) { S.taste.step--; render(); } else back(); break;
-    case 'tresult': S.screen = 'result'; render(); break;
+    case 'tresult': S.ai = {status:'idle'}; S.screen = 'result'; render(); break;
+    case 'ai': askAI(); break;
+    case 'aioff': S.ai = {status:'idle'}; render(true); break;
     case 'home': S.filter = 'all'; tab('today'); break;
     case 'back': back(); break;
     case 'open': S.detailId = Number(v); go('detail'); break;
