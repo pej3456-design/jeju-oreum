@@ -17,10 +17,10 @@ Remove-Item $stopFile -ErrorAction SilentlyContinue
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $mime = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.json'='application/json; charset=utf-8';
            '.md'='text/markdown; charset=utf-8'; '.webp'='image/webp'; '.png'='image/png'; '.css'='text/css; charset=utf-8' }
-# 앱에 필요한 파일만 내보낸다 (루트의 html/js/json, assets, prompts). 비밀 파일·도구·문서는 내보내지 않는다.
+# 앱에 필요한 파일만 내보낸다 (루트의 html/js/json, assets, prompts, images). 비밀 파일·도구·문서는 내보내지 않는다.
 function Test-Servable([string]$rel) {
   if ($rel -match '(^|[\\/])\.' ) { return $false }
-  if ($rel -match '^(assets|prompts)[\\/]') { return $true }
+  if ($rel -match '^(assets|prompts|images)[\\/]') { return $true }
   if ($rel -match '^[^\\/]+\.(html|js|json)$') { return $true }
   return $false
 }

@@ -4,13 +4,14 @@
   "notes": [
     "걷는 시간은 네 걸음 속도와 길에 따라 달라질 수 있단다.",
     "성산일출봉은 입장료가 있고, 오름마다 탐방로를 막아 두는 시간이 있으니 오기 전에 꼭 알아보거라.",
+    "image는 images 폴더의 AI로 만든 그림 파일 경로이고, 파일이 없으면 화면이 기본 그림을 보여 준단다.",
     "7번부터 26번까지는 새로 보탠 곳이고, 높이와 걷는 시간은 대략 값이라 공식 안내로 다시 확인해야 한단다.",
     "verify는 사실과 다를 수 있어 \"확인 필요\"로 표시한 항목(field, reason)이고, 웹으로 직접 대조한 값은 아니란다.",
     "region은 동·서·남·북·중산간, difficulty는 쉬움·보통·어려움, companions는 혼자·커플·가족·친구, rain_ok는 비 오는 날 갈 만한지(true/false)를 뜻한단다."
   ],
   "oreums": [
     {
-      "id": 1, "name": "성산일출봉", "location": "제주 서귀포시 성산읍 성산리란다.",
+      "id": 1, "image": "images/seongsan-ilchulbong.png", "name": "성산일출봉", "location": "제주 서귀포시 성산읍 성산리란다.",
       "region": "동", "elevation_m": 180, "relative_height_m": null,
       "walking_time": "정상까지 20~30분쯤 걸리고, 갔다 오려면 한 시간은 잡아야 한단다.", "walk_min": 25,
       "difficulty": "보통", "companions": ["커플", "가족", "친구", "혼자"],
@@ -23,7 +24,7 @@
       "guide": null
     },
     {
-      "id": 2, "name": "새별오름", "location": "제주 제주시 애월읍 봉성리란다.",
+      "id": 2, "image": "images/saebyeol-oreum.png", "name": "새별오름", "location": "제주 제주시 애월읍 봉성리란다.",
       "region": "서", "elevation_m": 519.3, "relative_height_m": 119,
       "walking_time": "정상까지 20~30분쯤 걸리고, 갔다 오려면 한 시간은 잡아야 한단다.", "walk_min": 25,
       "difficulty": "보통", "companions": ["가족", "친구", "커플"],
@@ -36,7 +37,7 @@
       "guide": null
     },
     {
-      "id": 3, "name": "다랑쉬오름", "location": "제주 제주시 구좌읍 세화리란다.",
+      "id": 3, "image": "images/darangswi-oreum.png", "name": "다랑쉬오름", "location": "제주 제주시 구좌읍 세화리란다.",
       "region": "동", "elevation_m": 382, "relative_height_m": 227,
       "walking_time": "정상까지 20~30분쯤 걸리고, 갔다 오려면 한 시간은 잡아야 한단다.", "walk_min": 25,
       "difficulty": "보통", "companions": ["커플", "친구", "혼자"],
@@ -49,7 +50,7 @@
       "guide": null
     },
     {
-      "id": 4, "name": "용눈이오름", "location": "제주 제주시 구좌읍 종달리란다.",
+      "id": 4, "image": "images/yongnunni-oreum.png", "name": "용눈이오름", "location": "제주 제주시 구좌읍 종달리란다.",
       "region": "동", "elevation_m": 248, "relative_height_m": 88,
       "walking_time": "정상까지 15~20분쯤 걸리고, 갔다 오려면 40분쯤 잡거라.", "walk_min": 18,
       "difficulty": "쉬움", "companions": ["가족", "커플", "혼자"],
@@ -62,7 +63,7 @@
       "guide": "능선과 억새가 상하지 않게 정해진 길로만 다니거라. 바람이 센 날이 많으니 겉옷도 챙기고, 오기 전에 길이 막혔는지 꼭 알아보거라."
     },
     {
-      "id": 5, "name": "따라비오름", "location": "제주 서귀포시 표선면 가시리란다.",
+      "id": 5, "image": "images/ttarabi-oreum.png", "name": "따라비오름", "location": "제주 서귀포시 표선면 가시리란다.",
       "region": "중산간", "elevation_m": 342, "relative_height_m": 107,
       "walking_time": "정상까지 20~30분쯤 걸리고, 능선을 한 바퀴 돌려면 한 시간쯤 걸린단다.", "walk_min": 25,
       "difficulty": "보통", "companions": ["커플", "친구", "혼자"],
@@ -75,7 +76,7 @@
       "guide": null
     },
     {
-      "id": 6, "name": "아부오름", "location": "제주 제주시 구좌읍 송당리란다.",
+      "id": 6, "image": "images/abu-oreum.png", "name": "아부오름", "location": "제주 제주시 구좌읍 송당리란다.",
       "region": "중산간", "elevation_m": 301, "relative_height_m": 51,
       "walking_time": "정상까지 5~10분이면 되고, 분화구 둘레를 한 바퀴 돌려면 20~30분쯤 걸린단다.", "walk_min": 8,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -88,7 +89,7 @@
       "guide": null
     },
     {
-      "id": 7, "name": "지미봉", "location": "제주 제주시 구좌읍 종달리란다.",
+      "id": 7, "image": "images/jimibong.png", "name": "지미봉", "location": "제주 제주시 구좌읍 종달리란다.",
       "region": "동", "elevation_m": 166, "relative_height_m": null,
       "walking_time": "정상까지 20분쯤 걸리고, 갔다 오려면 40~50분쯤 잡거라.", "walk_min": 20,
       "difficulty": "보통", "companions": ["커플", "친구", "혼자"],
@@ -101,7 +102,7 @@
       "guide": "정상 가까이 오르막이 가파르니 운동화를 신고, 바람이 센 날은 조심하거라."
     },
     {
-      "id": 8, "name": "물영아리오름", "location": "제주 서귀포시 남원읍 수망리란다.",
+      "id": 8, "image": "images/mulyeongari-oreum.png", "name": "물영아리오름", "location": "제주 서귀포시 남원읍 수망리란다.",
       "region": "중산간", "elevation_m": 508, "relative_height_m": null,
       "walking_time": "정상까지 25분쯤 걸리고, 갔다 오려면 한 시간쯤 잡거라.", "walk_min": 25,
       "difficulty": "보통", "companions": ["가족", "커플", "친구"],
@@ -114,7 +115,7 @@
       "guide": "정상까지 계단이 이어지니 천천히 쉬엄쉬엄 오르거라. 습지 안으로는 들어가지 말거라."
     },
     {
-      "id": 9, "name": "산굼부리", "location": "제주 제주시 조천읍 교래리란다.",
+      "id": 9, "image": "images/sangumburi.png", "name": "산굼부리", "location": "제주 제주시 조천읍 교래리란다.",
       "region": "중산간", "elevation_m": 438, "relative_height_m": null,
       "walking_time": "탐방로 한 바퀴를 돌면 30~40분쯤 걸린단다.", "walk_min": 35,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -127,7 +128,7 @@
       "guide": "입장료가 있고 운영 시간이 정해져 있으니 오기 전에 꼭 알아보거라."
     },
     {
-      "id": 10, "name": "거문오름", "location": "제주 제주시 조천읍 선흘리란다.",
+      "id": 10, "image": "images/geomun-oreum.png", "name": "거문오름", "location": "제주 제주시 조천읍 선흘리란다.",
       "region": "북", "elevation_m": 456, "relative_height_m": null,
       "walking_time": "정상 코스는 한 시간 반쯤 걸린단다. 이보다 짧은 코스도 있지.", "walk_min": 90,
       "difficulty": "보통", "companions": ["친구", "혼자", "가족"],
@@ -140,7 +141,7 @@
       "guide": "미리 탐방 예약을 해야 들어갈 수 있으니 예약 방법과 시간을 꼭 알아보거라."
     },
     {
-      "id": 11, "name": "송악산", "location": "제주 서귀포시 대정읍 상모리란다.",
+      "id": 11, "image": "images/songaksan.png", "name": "송악산", "location": "제주 서귀포시 대정읍 상모리란다.",
       "region": "남", "elevation_m": 104, "relative_height_m": null,
       "walking_time": "둘레길을 한 바퀴 돌면 40분쯤 걸린단다.", "walk_min": 40,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -153,7 +154,7 @@
       "guide": "바닷바람이 거세니 모자는 꼭 붙잡고, 절벽 가까이는 가지 말거라."
     },
     {
-      "id": 12, "name": "금오름", "location": "제주 제주시 한림읍 상명리란다.",
+      "id": 12, "image": "images/geum-oreum.png", "name": "금오름", "location": "제주 제주시 한림읍 상명리란다.",
       "region": "서", "elevation_m": 428, "relative_height_m": null,
       "walking_time": "주차장에서 정상까지 15분쯤 걸리고, 분화구 둘레는 더 걸린단다.", "walk_min": 15,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -166,7 +167,7 @@
       "guide": "정상에는 바람이 센 날이 많으니 겉옷을 챙기거라."
     },
     {
-      "id": 13, "name": "도두봉", "location": "제주 제주시 도두동이란다.",
+      "id": 13, "image": "images/dodubong.png", "name": "도두봉", "location": "제주 제주시 도두동이란다.",
       "region": "북", "elevation_m": 65, "relative_height_m": null,
       "walking_time": "정상까지 10분이면 되고, 한 바퀴 돌아도 30분이 안 걸린단다.", "walk_min": 10,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -179,7 +180,7 @@
       "guide": null
     },
     {
-      "id": 14, "name": "사라봉", "location": "제주 제주시 건입동이란다.",
+      "id": 14, "image": "images/sarabong.png", "name": "사라봉", "location": "제주 제주시 건입동이란다.",
       "region": "북", "elevation_m": 148, "relative_height_m": null,
       "walking_time": "정상까지 20분쯤 걸리고, 길이 정비되어 있단다.", "walk_min": 20,
       "difficulty": "쉬움", "companions": ["가족", "커플", "혼자", "친구"],
@@ -192,7 +193,7 @@
       "guide": null
     },
     {
-      "id": 15, "name": "별도봉", "location": "제주 제주시 화북동이란다.",
+      "id": 15, "image": "images/byeoldobong.png", "name": "별도봉", "location": "제주 제주시 화북동이란다.",
       "region": "북", "elevation_m": 136, "relative_height_m": null,
       "walking_time": "바닷가 산책로를 따라 정상까지 25분쯤 걸린단다.", "walk_min": 25,
       "difficulty": "쉬움", "companions": ["가족", "커플", "혼자", "친구"],
@@ -205,7 +206,7 @@
       "guide": null
     },
     {
-      "id": 16, "name": "어승생악", "location": "제주 제주시 해안동 한라산 자락이란다.",
+      "id": 16, "image": "images/eoseungsaengak.png", "name": "어승생악", "location": "제주 제주시 해안동 한라산 자락이란다.",
       "region": "중산간", "elevation_m": 1169, "relative_height_m": null,
       "walking_time": "정상까지 30분쯤 걸리고, 갔다 오려면 한 시간 남짓 잡거라.", "walk_min": 30,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -218,7 +219,7 @@
       "guide": "산 위라 날씨가 바뀌기 쉬우니 겉옷을 챙기거라."
     },
     {
-      "id": 17, "name": "백약이오름", "location": "제주 서귀포시 표선면 성읍리란다.",
+      "id": 17, "image": "images/baegyagi-oreum.png", "name": "백약이오름", "location": "제주 서귀포시 표선면 성읍리란다.",
       "region": "동", "elevation_m": 357, "relative_height_m": null,
       "walking_time": "정상까지 20분쯤 걸리고, 분화구 둘레는 더 걸린단다.", "walk_min": 20,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -231,7 +232,7 @@
       "guide": "능선 둘레 길로만 다니고 억새밭에는 들어가지 말거라."
     },
     {
-      "id": 18, "name": "높은오름", "location": "제주 제주시 구좌읍 송당리란다.",
+      "id": 18, "image": "images/nopeun-oreum.png", "name": "높은오름", "location": "제주 제주시 구좌읍 송당리란다.",
       "region": "중산간", "elevation_m": 405, "relative_height_m": null,
       "walking_time": "정상까지 30분쯤 걸리고, 갔다 오려면 한 시간쯤 잡거라.", "walk_min": 30,
       "difficulty": "보통", "companions": ["커플", "친구", "혼자"],
@@ -244,7 +245,7 @@
       "guide": null
     },
     {
-      "id": 19, "name": "두산봉", "location": "제주 서귀포시 성산읍 시흥리란다.",
+      "id": 19, "image": "images/dusanbong.png", "name": "두산봉", "location": "제주 서귀포시 성산읍 시흥리란다.",
       "region": "동", "elevation_m": 127, "relative_height_m": null,
       "walking_time": "정상까지 25분쯤 걸리고, 갔다 오려면 한 시간쯤 잡거라.", "walk_min": 25,
       "difficulty": "보통", "companions": ["커플", "친구", "혼자"],
@@ -257,7 +258,7 @@
       "guide": "정상 쪽 오르막이 가파르니 신발을 단단히 신거라."
     },
     {
-      "id": 20, "name": "군산오름", "location": "제주 서귀포시 안덕면 창천리란다.",
+      "id": 20, "image": "images/gunsan-oreum.png", "name": "군산오름", "location": "제주 서귀포시 안덕면 창천리란다.",
       "region": "남", "elevation_m": 335, "relative_height_m": null,
       "walking_time": "정상까지 20분쯤 걸리고, 갔다 오려면 40분쯤 잡거라.", "walk_min": 20,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -270,7 +271,7 @@
       "guide": null
     },
     {
-      "id": 21, "name": "큰노꼬메오름", "location": "제주 제주시 애월읍 유수암리란다.",
+      "id": 21, "image": "images/keun-nokkome-oreum.png", "name": "큰노꼬메오름", "location": "제주 제주시 애월읍 유수암리란다.",
       "region": "서", "elevation_m": 834, "relative_height_m": null,
       "walking_time": "정상까지 40분쯤 걸리고, 갔다 오려면 두 시간 가까이 잡거라.", "walk_min": 40,
       "difficulty": "어려움", "companions": ["친구", "혼자", "커플"],
@@ -283,7 +284,7 @@
       "guide": "오르막이 이어지니 물과 간식을 챙기고, 체력에 맞게 쉬어 가거라."
     },
     {
-      "id": 22, "name": "원당봉", "location": "제주 제주시 삼양동이란다.",
+      "id": 22, "image": "images/wondangbong.png", "name": "원당봉", "location": "제주 제주시 삼양동이란다.",
       "region": "북", "elevation_m": 171, "relative_height_m": null,
       "walking_time": "정상까지 15분쯤 걸리고, 길이 완만하단다.", "walk_min": 15,
       "difficulty": "쉬움", "companions": ["가족", "커플", "혼자", "친구"],
@@ -296,7 +297,7 @@
       "guide": null
     },
     {
-      "id": 23, "name": "서우봉", "location": "제주 제주시 조천읍 함덕리란다.",
+      "id": 23, "image": "images/seoubong.png", "name": "서우봉", "location": "제주 제주시 조천읍 함덕리란다.",
       "region": "북", "elevation_m": 111, "relative_height_m": null,
       "walking_time": "정상까지 25분쯤 걸리고, 바닷가 산책로가 이어진단다.", "walk_min": 25,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -309,7 +310,7 @@
       "guide": null
     },
     {
-      "id": 24, "name": "저지오름", "location": "제주 제주시 한경면 저지리란다.",
+      "id": 24, "image": "images/jeoji-oreum.png", "name": "저지오름", "location": "제주 제주시 한경면 저지리란다.",
       "region": "서", "elevation_m": 239, "relative_height_m": null,
       "walking_time": "정상까지 20분쯤 걸리고, 둘레길도 이어져 있단다.", "walk_min": 20,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -322,7 +323,7 @@
       "guide": null
     },
     {
-      "id": 25, "name": "우도봉", "location": "제주 제주시 우도면 천진리란다.",
+      "id": 25, "image": "images/udobong.png", "name": "우도봉", "location": "제주 제주시 우도면 천진리란다.",
       "region": "동", "elevation_m": 132, "relative_height_m": null,
       "walking_time": "정상까지 15분쯤 걸리고, 잔디 능선이 이어진단다.", "walk_min": 15,
       "difficulty": "쉬움", "companions": ["가족", "커플", "친구", "혼자"],
@@ -335,7 +336,7 @@
       "guide": "우도에 들어가는 배 시간을 오기 전에 꼭 알아보거라."
     },
     {
-      "id": 26, "name": "단산", "location": "제주 서귀포시 안덕면 사계리란다.",
+      "id": 26, "image": "images/danssan.png", "name": "단산", "location": "제주 서귀포시 안덕면 사계리란다.",
       "region": "남", "elevation_m": 158, "relative_height_m": null,
       "walking_time": "정상까지 30분쯤 걸리고, 계단이 많단다.", "walk_min": 30,
       "difficulty": "보통", "companions": ["커플", "친구", "혼자"],
