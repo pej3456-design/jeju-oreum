@@ -968,7 +968,8 @@ function oCard(o){
   </button>`;
 }
 /* 취향 답변으로 오름 3곳 고르기 — 점수 규칙은 docs/추천규칙.md 와 같아야 해요 */
-const PTS = {company:3, fit:3, time:2, view:4, rain:1};
+const PTS = {company:3, fit:3, time:2, view:4, main:1, rain:3};
+const GRACE_MIN = 5;                           /* 체력 한도보다 이만큼(분)까지만 넘어도 후보에 둠 */
 const WALK_LIMIT = [10, 20, 30, 999];          /* 체력 답: 10분 / 20분 / 30분 / 제한 없음 */
 const TIME_BUDGET = [90, 180, 480];            /* 시간 답: 한두 시간 / 반나절 / 하루 (분) */
 const VIEW_TAG = ['바다 전망', '억새', '일출', '노을', '숲길', null];
@@ -986,12 +987,25 @@ function tastePicks(){
     else if (S.who === '3' && o.difficulty === '쉬움') { s += PTS.company; why.push(ko ? '어르신과 걷기 편한 쉬운 길이에요' : 'easy trail for seniors'); }
     if (mn(o) <= lim) { s += PTS.fit; why.push(ko ? (lim < 999 ? `걷는 시간 ${mn(o)}분, ${walkAns} 걷기에 맞아요` : `걷는 시간 ${mn(o)}분`) : `${mn(o)} min walk, ${walkAns}`); }
     if (mn(o) * 2 + 40 <= budget) { s += PTS.time; why.push(ko ? `${timeAns} 안에 다녀올 수 있어요` : `fits ${timeAns}`); }
-    if (tag && hasTag(o, tag)) { s += PTS.view; why.push(ko ? (tag.endsWith('전망') ? `${tag}이 좋아요` : `${tag} 풍경이 좋아요`) : `${tag} view`); }
-    if (S.rain && o.rain_ok) { s += PTS.rain; why.push(ko ? '비 오는 날에도 갈 만해요' : 'OK on rainy days'); }
+    if (tag && hasTag(o, tag)) { s += PTS.view; if ((o.mood_tags || [])[0] === tag) s += PTS.main; why.push(ko ? (tag.endsWith('전망') ? `${tag}이 좋아요` : `${tag} 풍경이 좋아요`) : `${tag} view`); }
+    if (S.rain && o.rain_ok) { s += PTS.rain; why.push(ko ? '비 오는 날에도 갈 만해요' : 'OK on rainy days'); } else if (S.rain) why.push(ko ? '비 오는 날엔 미끄러울 수 있어요' : 'can be slippery in rain');
     const line = why.length ? why.join(' · ') : (ko ? '가장 가까운 조건이에요' : 'closest match');
     return {o, s, why: [line]};
   });
-  return list.sort((a, b) => b.s - a.s || a.o.id - b.o.id).slice(0, 3).map(x => (x.score = x.s, x));
+  /* 체력 한도를 한참 넘는 곳은 후보에서 빼고, 3곳이 안 남으면 그대로 모두 쓴다 */
+  const safe = S.rain && (S.who === '2' || S.who === '3');   /* 비 오는 날 아이·어르신과 가면 미끄러운 곳은 뺀다 */
+  let pool = list.filter(x => mn(x.o) <= lim + GRACE_MIN && (!safe || x.o.rain_ok)); if (pool.length < 3) pool = list.filter(x => mn(x.o) <= lim + GRACE_MIN); if (pool.length < 3) pool = list;
+  /* 같은 점수면 ① 걷는 시간이 고른 한도에 가까운 곳(한도 없음이면 더 긴 곳) ② 아직 안 뽑힌 지역 ③ 번호 순 */
+  const gap = x => lim < 999 ? Math.abs(lim - mn(x.o)) : -mn(x.o);
+  const picks = [];
+  while (picks.length < 3 && pool.length) {
+    const best = Math.max(...pool.map(x => x.s));
+    const tied = pool.filter(x => x.s === best).sort((a, b) => gap(a) - gap(b) || a.o.id - b.o.id);
+    const used = picks.map(x => x.o.region);
+    const pick = tied.find(x => !used.includes(x.o.region)) || tied[0];
+    picks.push(pick); pool = pool.filter(x => x !== pick);
+  }
+  return picks.map(x => (x.score = x.s, x));
 }/* 장소 데이터를 못 불러왔을 때 */
 function errCard(){
   return `<div class="card err" role="alert"><b>⚠️ ${t('err_t')}</b><p style="font-size:0.9375rem;margin:6px 0 10px">${t('err_b')}</p><button class="btn b-pt b-sm" data-act="retry">${t('retry')}</button></div>`;
