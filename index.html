@@ -161,6 +161,15 @@
   .opts.col{flex-direction:column}
   .opts.col .opt{flex:none;width:100%;justify-content:flex-start;text-align:left;font-size:1rem;min-height:56px;padding:12px 16px}
   .pickbox{margin-bottom:6px}.pickbox .card{margin-bottom:4px}
+  .rc{margin-bottom:4px} .rc h3{font-size:1.125rem;margin:0 0 4px} .rc .ttl{display:block;color:var(--stone);margin-bottom:3px} .rc .why{font-size:.9375rem;margin:4px 0 8px;color:var(--stone)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px} .chip{background:var(--stone-l);border-radius:999px;padding:5px 11px;font-size:.8125rem;font-weight:800;color:var(--stone)}
+  .vf{font-weight:700;color:#8a4a00;font-size:.75rem;margin-left:5px}
+  .rbtns{display:flex;gap:8px;margin:6px 0 10px} .rbtns .btn{flex:1;padding:12px 10px;font-size:.9375rem} .rbtns.v{flex-direction:column;margin-top:14px}
+  .load{text-align:center;padding:46px 12px 20px} .load .lt{font-size:1.125rem;font-weight:800;color:var(--green-d);margin:6px 0 10px}
+  .load .wait{justify-content:center} .load .sub{margin-top:6px;font-size:.9375rem}
+  .load h2{font-size:1.25rem;color:var(--green-d);margin:8px 0 6px}
+  .bob{width:140px;height:140px;margin:0 auto;background:var(--cream);border-radius:50%;padding:10px 12px 0;animation:bob 1.3s ease-in-out infinite} .bob img{width:100%;height:100%;object-fit:contain} .bob.still{animation:none}
+  @keyframes bob{50%{transform:translateY(-9px)}}
   .oimg{margin:0 0 6px;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:var(--cream)}
   .oimg img,.oimg svg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
   .oimg figcaption{font-size:0.75rem;color:var(--stone-m);text-align:right;padding:3px 10px 4px;background:var(--bg)}
@@ -685,6 +694,11 @@ const T = {
   t_next:'다음', t_prev:'이전', t_get:'추천 받기', t_pick:'하나를 골라 주세요', t_step:'질문',
   r_t:'삼춘이 고른 곳이우다', r_b:'말해 준 대로 세 곳 골라 봤수다. 가기 전에 한 번씩 눌러서 확인해 보세요.', r_again:'다시 고르기', r_home:'오늘 화면으로', r_copy:'결과 복사하기', copied:'복사했어요. 카톡에 붙여 넣어 보세요', copy_fail:'복사하지 못했어요. 글을 길게 눌러 직접 복사해 주세요', sh_title:'{w} 여행을 위한 오늘의 오름 3곳', sh_time:'오르는 시간 약 {n}분', sh_chk:'(확인 필요)',
   r_why:'이유', r_none:'딱 맞는 곳이 없어서 가장 가까운 곳을 보여 드려요.', r_rain:'비 오는 날엔 미끄러울 수 있어요', r_rain_ok:'비 오는 날에도 갈 만해요',
+  load_t:'삼춘이 지도책을 넘기고 있수다', load_s:'잠깐이면 돼요. 오름 세 곳을 골라 올게요.',
+  chip_walk:'걷는 시간 약 {n}분', chip_diff:'난이도', vf:'확인 필요',
+  btn_again:'다시 추천 받기', btn_taste:'취향 바꾸기',
+  empty_t:'딱 맞는 오름이 없수다', empty_b:'고른 조건에 맞는 곳을 다 보여 드렸거나, 조건이 너무 빠듯해요. 취향을 조금 바꿔 볼까요?', empty_reset:'처음 추천 다시 보기',
+  loose_n:'딱 맞는 곳은 {n}곳뿐이라, 나머지는 가장 가까운 곳으로 채웠어요.',
   ai_t:'🤖 AI 추천', ai_off:'AI는 아직 연결 전이에요. 지금은 규칙 추천을 보여 드려요.', ai_btn:'AI에게 코스 추천 받기', ai_wait:'추천을 고르는 중…', ai_fail:'AI가 답하지 못해서 규칙 추천을 대신 보여 드려요.', ai_retry:'AI 다시 시도', ai_done:'AI가 골라 준 곳이에요', ai_rule:'규칙 추천으로 보기', src_rule:'규칙 추천', src_ai:'AI 추천', course_t:'코스 설명',
   hint_rain:'🌧 실내 먼저', hint_child:'👧 아이와 가기 좋은 곳 먼저', pick_badge:'삼춘픽',
   err_t:'장소를 불러오지 못했어요', err_b:'파일을 읽지 못했어요. 인터넷이나 파일 위치를 확인하고 다시 눌러 주세요.', retry:'다시 불러오기',
@@ -738,6 +752,11 @@ const T = {
   t_next:'Next', t_prev:'Back', t_get:'Get picks', t_pick:'Please choose one', t_step:'Question',
   r_t:"Samchun's picks", r_b:"Here are three places based on your answers. Tap each one to check before you go.", r_again:'Choose again', r_home:'Back to Today', r_copy:'Copy result', copied:'Copied. Paste it into a chat', copy_fail:'Could not copy. Please select the text and copy it yourself', sh_title:'Today\'s 3 oreums for your {w} trip', sh_time:'Walk about {n} min', sh_chk:'(to be checked)',
   r_why:'Why', r_none:'No perfect match, so here are the closest ones.', r_rain:'Can be slippery in the rain', r_rain_ok:'Fine on a rainy day too',
+  load_t:'Samchun is flipping through the map book', load_s:'Just a moment. Picking three oreums for you.',
+  chip_walk:'Walk about {n} min', chip_diff:'Difficulty', vf:'to be checked',
+  btn_again:'Recommend again', btn_taste:'Change my answers',
+  empty_t:'No oreum fits right now', empty_b:'I have shown every place that fits, or the answers are too strict. Shall we change them a little?', empty_reset:'See the first picks again',
+  loose_n:'Only {n} place(s) fit well, so the rest are the closest matches.',
   ai_t:'🤖 AI picks', ai_off:'AI is not connected yet. Showing rule-based picks.', ai_btn:'Ask AI for a course', ai_wait:'Picking recommendations…', ai_fail:'AI could not answer, so here are the rule-based picks.', ai_retry:'Try AI again', ai_done:'Picked by AI', ai_rule:'Show rule-based picks', src_rule:'Rule-based', src_ai:'AI picks', course_t:'Course',
   hint_rain:'🌧 Indoor first', hint_child:'👧 Kid-friendly first', pick_badge:"Samchun's pick",
   err_t:"Couldn't load the places", err_b:'The data file could not be read. Check your connection or the file location and try again.', retry:'Try again',
@@ -748,7 +767,7 @@ const T = {
 
 /* ───── 상태 ───── */
 const fresh = () => ({lang:'ko', who:'', move:'car', rain:true, screen:'setup', stack:[], plan:[], backup:null, backupAt:0,
-  taste:{step:0, walk:'', time:'', view:''}, ai:{status:'idle'}, planB:null, detailId:null, swapIdx:null, filter:'all', toast:null, modal:null, setupFrom:false});
+  taste:{step:0, walk:'', time:'', view:''}, ai:{status:'idle'}, skip:[], picking:false, planB:null, detailId:null, swapIdx:null, filter:'all', toast:null, modal:null, setupFrom:false});
 let S = fresh();
 const t = k => (T[S.lang][k] !== undefined ? T[S.lang][k] : T.ko[k]);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -918,18 +937,20 @@ const SCREENS = {
  },
 
  result(){
-  const r = tastePicks();
+  if (S.picking || S.ai.status === 'loading') return {body: loadingView(), foot: ''};
+  const r = S.ai.status === 'done' ? S.ai.picks : tastePicks();
+  const foot = `<div class="action"><button class="btn b-main" data-act="home">${t('r_home')}</button></div>`;
+  if (!r.length) return {body: emptyView(), foot};
   const body = `
    <div class="hdr"><button class="ic" data-act="tprev" aria-label="${t('t_prev')}">←</button><h1>${t('r_t')}</h1></div>
    <div class="talk"><div class="ava">${IMG}</div><div class="bub" role="status">${t('r_b')}</div></div>
    ${aiBox()}<p class="srcl">${S.ai.status === 'done' ? t('src_ai') : t('src_rule')}</p>
-   ${(S.ai.status === 'done' ? S.ai.picks : r).map(x => `<div class="pickbox">${oImg(x.o)}${oCard(x.o)}<p class="why">${x.title ? `<b class="ttl">${esc(x.title)}</b><br>` : ''}💬 ${esc(x.why[0])}${x.tip ? `<br>💡 ${esc(x.tip)}` : ''}${x.score !== undefined ? ` <span class="sc">${x.score}점</span>` : ''}</p></div>`).join('')}
-   <button class="btn b-sub" style="margin-bottom:10px" data-act="copy">📋 ${t('r_copy')}</button>`+"`"+`
-   <button class="btn b-sub" style="margin-bottom:10px" data-act="taste">${t('r_again')}</button>`;
-  const foot = `<div class="action"><button class="btn b-main" data-act="home">${t('r_home')}</button></div>`;
+   ${r.loose ? `<p class="note" role="status">${t('loose_n').replace('{n}', r.length - r.loose)}</p>` : ''}
+   ${r.map(resCard).join('')}
+   <div class="rbtns"><button class="btn b-sub" data-act="again">🔄 ${t('btn_again')}</button><button class="btn b-sub" data-act="tchange">✏️ ${t('btn_taste')}</button></div>
+   <button class="btn b-sub" style="margin-bottom:10px" data-act="copy">📋 ${t('r_copy')}</button>`;
   return {body, foot};
  },
-
  planb(){
   ensurePlanB();
   const ok = S.planB.length > 0;
@@ -981,6 +1002,33 @@ function oImg(o){
   const cap = S.lang === 'ko' ? 'AI로 만든 이미지' : 'AI-generated image';
   return `<figure class="oimg"><img src="${esc(o.image)}" alt="${esc(o.name)} ${S.lang === 'ko' ? '일러스트' : 'illustration'}" loading="lazy" onerror="oimgFail(this)"><figcaption>${cap}</figcaption></figure>`;
 }
+/* 추천 결과 카드: 이미지 · 이름 · 추천 이유 · 걷는 시간 · 난이도 ('확인 필요'가 붙은 값은 그렇게 표시) */
+function resCard(x){
+  const o = x.o, ko = S.lang === 'ko';
+  const chk = f => (o.verify || []).some(v => v.field === f) ? ` <small class="vf">${t('vf')}</small>` : '';
+  const dif = ko ? o.difficulty : ({'쉬움':'Easy','보통':'Moderate','어려움':'Hard'}[o.difficulty] || o.difficulty);
+  const min = o.walk_min ?? mins(o)[0];
+  return `<div class="pickbox">${oImg(o)}
+   <button class="card tap rc" data-act="open" data-v="${o.id}">
+     <h3>${esc(o.name)}</h3>
+     ${x.title ? `<b class="ttl">${esc(x.title)}</b>` : ''}
+     <p class="why">💬 ${esc(x.why[0])}${x.tip ? `<br>💡 ${esc(x.tip)}` : ''}</p>
+     <div class="chips"><span class="chip">⏱ ${t('chip_walk').replace('{n}', min)}${chk('walk_min')}</span><span class="chip">🥾 ${t('chip_diff')} ${esc(dif)}${chk('difficulty')}</span></div>
+   </button></div>`;
+}
+function loadingView(){
+  return `<div class="load" role="status" aria-live="polite"><div class="bob">${IMG}</div><p class="lt">${t('load_t')}</p><p class="wait"><i class="spin"></i>${t('ai_wait')}</p><p class="sub">${t('load_s')}</p></div>`;
+}
+function emptyView(){
+  return `<div class="hdr"><button class="ic" data-act="tprev" aria-label="${t('t_prev')}">←</button><h1>${t('r_t')}</h1></div>
+   <div class="load empty" role="status"><div class="bob still">${IMG}</div><h2>${t('empty_t')}</h2><p class="sub">${t('empty_b')}</p>
+   <div class="rbtns v"><button class="btn b-main" data-act="tchange">✏️ ${t('btn_taste')}</button>${S.skip.length ? `<button class="btn b-sub" data-act="reset">🔁 ${t('empty_reset')}</button>` : ''}</div></div>`;
+}
+/* 규칙 추천은 바로 나오지만, 삼춘이 고르는 느낌으로 잠깐 로딩 화면을 보여 준다 */
+function startPicking(){
+  S.picking = true; render();
+  setTimeout(() => { S.picking = false; if (S.screen === 'result') render(); }, 900);
+}
 function oCard(o){
   const picked = pickIds().includes(o.id);
   /* 같은 태그가 모든 카드에 반복되지 않게: 실내는 '아이와 OK'만, 오름은 특징 태그만 */
@@ -1006,7 +1054,7 @@ function tastePicks(){
   const whoTxt = ko ? {'혼자':'혼자 가기 좋아요','커플':'둘이 가기 좋아요','가족':'아이와 함께 가기 좋아요','친구':'친구와 가기 좋아요'} : {'혼자':'good solo','커플':'good for two','가족':'good with kids','친구':'good with friends'};
   const walkAns = T[S.lang].tq_walk[Number(A.walk)] ? (ko ? ['10분 안쪽','20분 안쪽','30분 안쪽','오래 걸어도 되는'][Number(A.walk)] : ['under 10 min','under 20 min','under 30 min','long walks OK'][Number(A.walk)]) : '';
   const timeAns = ko ? ['한두 시간','반나절','하루'][Number(A.time)] : ['1-2 hours','half a day','all day'][Number(A.time)];
-  const list = O().map(o => {
+  const list = O().filter(o => !S.skip.includes(o.id)).map(o => {
     let s = 0; const why = [];
     if (comp && (o.companions || []).includes(comp)) { s += PTS.company; why.push(whoTxt[comp]); }
     else if (S.who === '3' && o.difficulty === '쉬움') { s += PTS.company; why.push(ko ? '어르신과 걷기 편한 쉬운 길이에요' : 'easy trail for seniors'); }
@@ -1019,18 +1067,23 @@ function tastePicks(){
   });
   /* 체력 한도를 한참 넘는 곳은 후보에서 빼고, 3곳이 안 남으면 그대로 모두 쓴다 */
   const safe = S.rain && (S.who === '2' || S.who === '3');   /* 비 오는 날 아이·어르신과 가면 미끄러운 곳은 뺀다 */
-  let pool = list.filter(x => mn(x.o) <= lim + GRACE_MIN && (!safe || x.o.rain_ok)); if (pool.length < 3) pool = list.filter(x => mn(x.o) <= lim + GRACE_MIN); if (pool.length < 3) pool = list;
+  const strict = list.filter(x => mn(x.o) <= lim + GRACE_MIN && (!safe || x.o.rain_ok));
+  if (!strict.length) return Object.assign([], {loose:0});      /* 딱 맞는 곳이 하나도 없으면 빈 결과 → 안내 화면 */
+  let relaxed = list.filter(x => mn(x.o) <= lim + GRACE_MIN); if (relaxed.length < 3) relaxed = list;
+  let pool = strict.slice(), rest = relaxed.filter(x => !strict.includes(x));   /* 딱 맞는 곳을 먼저, 모자라면 가까운 곳으로 채움 */
   /* 같은 점수면 ① 걷는 시간이 고른 한도에 가까운 곳(한도 없음이면 더 긴 곳) ② 아직 안 뽑힌 지역 ③ 번호 순 */
   const gap = x => lim < 999 ? Math.abs(lim - mn(x.o)) : -mn(x.o);
   const picks = [];
-  while (picks.length < 3 && pool.length) {
+  while (picks.length < 3 && (pool.length || rest.length)) {
+    if (!pool.length) { pool = rest; rest = []; }
     const best = Math.max(...pool.map(x => x.s));
     const tied = pool.filter(x => x.s === best).sort((a, b) => gap(a) - gap(b) || a.o.id - b.o.id);
     const used = picks.map(x => x.o.region);
     const pick = tied.find(x => !used.includes(x.o.region)) || tied[0];
     picks.push(pick); pool = pool.filter(x => x !== pick);
   }
-  return picks.map(x => (x.score = x.s, x));
+  const out = picks.map(x => (x.score = x.s, x)); out.loose = out.filter(x => !strict.includes(x)).length;
+  return out;
 }/* ───── AI 추천 (설정은 config.js, 고정 지시는 prompts/system-prompt.md) ───── */
 const CFG = window.AI_CONFIG || {enabled:false};
 const aiReady = () => !!(CFG.enabled && CFG.endpoint);
@@ -1052,7 +1105,7 @@ function buildAiInput(){
       view: ['바다 전망','억새','일출','노을','숲길','아무거나'][Number(A.view)],
       rain: !!S.rain
     },
-    candidates: O().map(o => ({id:o.id, name:o.name, region:o.region, walk_min:o.walk_min, difficulty:o.difficulty,
+    candidates: O().filter(o => !S.skip.includes(o.id)).map(o => ({id:o.id, name:o.name, region:o.region, walk_min:o.walk_min, difficulty:o.difficulty,
       companions:o.companions, mood_tags:o.mood_tags, rain_ok:o.rain_ok, rain_note:clean(o.rain_note), one_liner:o.one_liner,
       verify:(o.verify || []).map(v => v.field)}))
   };
@@ -1175,11 +1228,19 @@ document.addEventListener('click', e => {
     case 'filter': S.filter = v; render(true); break;
     case 'to': go(v); break;
     case 'tab': tab(v); break;
-    case 'taste': S.taste = {step:0, walk:'', time:'', view:''}; S.ai = {status:'idle'}; if (S.screen === 'result') { S.screen = 'taste'; render(); } else go('taste'); break;
+    case 'taste': S.skip = []; S.taste = {step:0, walk:'', time:'', view:''}; S.ai = {status:'idle'}; if (S.screen === 'result') { S.screen = 'taste'; render(); } else go('taste'); break;
     case 'topt': { const [k, x] = v.split(':'); if (k === 'who') S.who = x; else S.taste[k] = x; render(true); break; }
     case 'tnext': S.taste.step = Math.min(3, S.taste.step + 1); render(); break;
-    case 'tprev': if (S.screen === 'result') { S.screen = 'taste'; S.taste.step = 3; render(); } else if (S.taste.step > 0) { S.taste.step--; render(); } else back(); break;
-    case 'tresult': S.ai = {status:'idle'}; S.screen = 'result'; render(); break;
+    case 'tprev': if (S.screen === 'result') { S.picking = false; S.screen = 'taste'; S.taste.step = 3; render(); } else if (S.taste.step > 0) { S.taste.step--; render(); } else back(); break;
+    case 'tresult': S.ai = {status:'idle'}; S.skip = []; S.screen = 'result'; startPicking(); break;
+    case 'again': {   /* 방금 본 곳은 빼고 다시 고른다 (AI를 썼다면 AI에게 다시 묻는다) */
+      const shown = (S.ai.status === 'done' ? S.ai.picks : tastePicks()).map(x => x.o.id);
+      S.skip = S.skip.concat(shown.filter(id => !S.skip.includes(id)));
+      const wasAI = S.ai.status === 'done'; S.ai = {status:'idle'};
+      if (wasAI && aiReady()) askAI(); else startPicking();
+      break; }
+    case 'tchange': S.skip = []; S.ai = {status:'idle'}; S.picking = false; S.taste.step = 0; S.screen = 'taste'; render(); break;
+    case 'reset': S.skip = []; S.ai = {status:'idle'}; startPicking(); break;
     case 'ai': askAI(); break;
     case 'aioff': S.ai = {status:'idle'}; render(true); break;
     case 'home': S.filter = 'all'; tab('today'); break;
