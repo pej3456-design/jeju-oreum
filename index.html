@@ -618,7 +618,7 @@ const T = {
   q_lang:'어떤 말로 안내해 드릴까요?', q_who:'누구와 함께 왔나요?', q_move:'무엇을 타고 다니나요?',
   who:['혼자','연인·부부','아이 동반','어르신 동반','친구·동료'], move:['렌터카·자가용','버스·택시','도보'],
   move_note:'차로 다니면 주차 자리를, 버스·택시로 다니면 가는 법을 먼저 보여 드려요.',
-  go:'삼춘, 출발!', skip:'일단 건너뛸게요', skipped:'괜찮수다. 한국어와 차량으로 맞춰 둘게요. 나중에 ⚙에서 바꿔요.',
+  go:'삼춘, 출발!', skip:'일단 건너뛸게요', skipped:'괜찮수다. 한국어와 차량으로 맞춰 둘게요. 나중에 오늘 화면 맨 아래 ⚙ 설정에서 바꿔요.',
   saved:'설정을 바꿔 놨수다.',
   today:'좋은 아침이우다', tab_today:'☀️ 오늘', tab_plan:'🗓 내 일정',
   rain_b:'오늘 비 와도 괜찮수다. 실내로 세 곳 골라 놨수다.', sun_b:'오늘은 날씨가 좋수다. 오름 가기 딱 좋은 날이우다.',
@@ -662,7 +662,7 @@ const T = {
   q_lang:'Which language do you prefer?', q_who:'Who are you traveling with?', q_move:'How are you getting around?',
   who:['Solo','Couple','With kids','With seniors','Friends'], move:['Car','Bus / Taxi','On foot'],
   move_note:"By car, I'll show parking first. By bus or taxi, I'll show how to get there.",
-  go:"Let's go!", skip:'Skip for now', skipped:"No problem. I'll set Korean and car for now. You can change it in ⚙ anytime.",
+  go:"Let's go!", skip:'Skip for now', skipped:"No problem. I'll set Korean and car for now. You can change it later in ⚙ Settings at the bottom of Today.",
   saved:'Settings updated.',
   today:'Good morning', tab_today:'☀️ Today', tab_plan:'🗓 My plan',
   rain_b:"Rain today? No worries. I picked three indoor spots.", sun_b:"The weather is nice today. Perfect day for an oreum.",
@@ -772,8 +772,8 @@ const SCREENS = {
   const hints = [S.rain ? t('hint_rain') : '', child ? t('hint_child') : ''].filter(Boolean).join(' · ');
   const noData = ALL().length === 0;
   const body = `
-   <div class="hdr"><div class="brand"><span class="lg">${IMG}</span>${t('appname')}</div>
-     <button class="ic lang" data-act="togglelang">🌐 ${S.lang==='ko'?'EN':'한국어'}</button><button class="ic" data-act="settings" aria-label="settings">⚙</button></div>
+   <div class="hdr"><div class="brand" role="button" tabindex="0" data-act="home" style="cursor:pointer"><span class="lg">${IMG}</span>${t('appname')}</div>
+     <button class="ic lang" data-act="togglelang">🌐 ${S.lang==='ko'?'EN':'한국어'}</button><button class="ic lang" data-act="home">🏠 ${S.lang==='ko'?'메인':'Home'}</button></div>
    <h1 class="greet">${t('today')}</h1>
    ${S.rain
      ? `<div class="talk"><div class="ava">${IMG}</div><div class="bub t" role="status">${t('rain_b')}<button class="btn b-pt b-sm" data-act="to" data-v="planb">${t('see_b')}</button></div></div>`
@@ -782,7 +782,7 @@ const SCREENS = {
    <div class="chips" role="group">${[['all','chip_all'],['in','chip_in'],['short','chip_short'],['sun','chip_sun'],['grass','chip_grass']].map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" aria-pressed="${S.filter===k}" data-act="filter" data-v="${k}">${t(l)}</button>`).join('')}</div>
    ${noData ? errCard() : (list.length ? list.map(oCard).join('') : `<div class="card ph">${t('empty_list')}<br><button class="btn b-sub b-sm" style="margin-top:8px" data-act="filter" data-v="all">${t('chip_all')}</button></div>`)}
    <div class="card ph">${t('status_note')}</div>
-   <p class="foot-note">${t('data_note')}<br>${t('in_data')}</p>`;
+   <button class="lnk" style="margin:6px auto 0" data-act="settings">⚙ ${S.lang==='ko'?'설정 바꾸기 (언어·동행·이동수단)':'Settings (language, group, transport)'}</button><p class="foot-note">${t('data_note')}<br>${t('in_data')}</p>`;
   return {body, foot: tabbar('today')};
  },
 
@@ -890,7 +890,7 @@ function hdr(title, main, back){
   return `<div class="hdr">
     ${back ? `<button class="ic" data-act="back" aria-label="back">←</button>` : ''}
     <h1>${esc(title)}</h1>
-    ${main ? `<button class="ic lang" data-act="togglelang">🌐 ${S.lang==='ko'?'EN':'한국어'}</button><button class="ic" data-act="settings" aria-label="settings">⚙</button>` : ''}
+    ${main ? `<button class="ic lang" data-act="togglelang">🌐 ${S.lang==='ko'?'EN':'한국어'}</button><button class="ic lang" data-act="home">🏠 ${S.lang==='ko'?'메인':'Home'}</button>` : ''}
   </div>`;
 }
 function tabbar(cur){
@@ -964,6 +964,7 @@ document.addEventListener('click', e => {
     case 'filter': S.filter = v; render(true); break;
     case 'to': go(v); break;
     case 'tab': tab(v); break;
+    case 'home': S.filter = 'all'; tab('today'); break;
     case 'back': back(); break;
     case 'open': S.detailId = Number(v); go('detail'); break;
     case 'swap': S.swapIdx = Number(v); go('swap'); break;
