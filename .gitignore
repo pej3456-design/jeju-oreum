@@ -22,3 +22,8 @@ config.local.js
 ~$*
 Thumbs.db
 .DS_Store
+
+# AI 테스트 서버가 주고받는 임시 파일
+tools/ai-test/inbox/
+tools/ai-test/outbox/
+tools/ai-test/STOP-*

@@ -163,6 +163,9 @@
   .pickbox{margin-bottom:6px}.pickbox .card{margin-bottom:4px}
   .aibox{background:var(--green-l);border-color:var(--green)} .aibox .btn{margin-top:8px} .aibox .sub{margin:4px 0}
   .course{background:#fff;border-radius:12px;padding:10px 12px;font-size:.9375rem;line-height:1.6;margin:6px 0}
+  .wait{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--green-d);margin:8px 0 2px}
+  .spin{width:18px;height:18px;border:3px solid var(--green-l);border-top-color:var(--green);border-radius:50%;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
   .srcl{font-size:.8125rem;font-weight:800;color:var(--green-d);margin:4px 2px 6px}
   .sc{display:inline-block;margin-left:4px;background:var(--green);color:#fff;border-radius:999px;padding:0 8px;font-size:.8125rem}
   .why{font-size:.875rem;color:var(--green-d);font-weight:700;margin:0 4px 12px}
@@ -677,7 +680,7 @@ const T = {
   t_next:'다음', t_prev:'이전', t_get:'추천 받기', t_pick:'하나를 골라 주세요', t_step:'질문',
   r_t:'삼춘이 고른 곳이우다', r_b:'말해 준 대로 세 곳 골라 봤수다. 가기 전에 한 번씩 눌러서 확인해 보세요.', r_again:'다시 고르기', r_home:'오늘 화면으로',
   r_why:'이유', r_none:'딱 맞는 곳이 없어서 가장 가까운 곳을 보여 드려요.', r_rain:'비 오는 날엔 미끄러울 수 있어요', r_rain_ok:'비 오는 날에도 갈 만해요',
-  ai_t:'🤖 AI 추천', ai_off:'AI는 아직 연결 전이에요. 지금은 규칙 추천을 보여 드려요.', ai_btn:'AI에게 코스 추천 받기', ai_wait:'삼춘이 생각 중이우다…', ai_fail:'AI가 답하지 못해서 규칙 추천을 대신 보여 드려요.', ai_retry:'AI 다시 시도', ai_done:'AI가 골라 준 곳이에요', ai_rule:'규칙 추천으로 보기', src_rule:'규칙 추천', src_ai:'AI 추천', course_t:'코스 설명',
+  ai_t:'🤖 AI 추천', ai_off:'AI는 아직 연결 전이에요. 지금은 규칙 추천을 보여 드려요.', ai_btn:'AI에게 코스 추천 받기', ai_wait:'추천을 고르는 중…', ai_fail:'AI가 답하지 못해서 규칙 추천을 대신 보여 드려요.', ai_retry:'AI 다시 시도', ai_done:'AI가 골라 준 곳이에요', ai_rule:'규칙 추천으로 보기', src_rule:'규칙 추천', src_ai:'AI 추천', course_t:'코스 설명',
   hint_rain:'🌧 실내 먼저', hint_child:'👧 아이와 가기 좋은 곳 먼저', pick_badge:'삼춘픽',
   err_t:'장소를 불러오지 못했어요', err_b:'파일을 읽지 못했어요. 인터넷이나 파일 위치를 확인하고 다시 눌러 주세요.', retry:'다시 불러오기',
   still_err:'아직 못 불러왔수다. 잠시 뒤 다시 눌러 주세요.', loaded:'불러왔수다!', foot_orig:'☀️ 맑은 날엔 이 코스', foot_new:'🌧 오늘은 이 코스',
@@ -730,7 +733,7 @@ const T = {
   t_next:'Next', t_prev:'Back', t_get:'Get picks', t_pick:'Please choose one', t_step:'Question',
   r_t:"Samchun's picks", r_b:"Here are three places based on your answers. Tap each one to check before you go.", r_again:'Choose again', r_home:'Back to Today',
   r_why:'Why', r_none:'No perfect match, so here are the closest ones.', r_rain:'Can be slippery in the rain', r_rain_ok:'Fine on a rainy day too',
-  ai_t:'🤖 AI picks', ai_off:'AI is not connected yet. Showing rule-based picks.', ai_btn:'Ask AI for a course', ai_wait:'Samchun is thinking…', ai_fail:'AI could not answer, so here are the rule-based picks.', ai_retry:'Try AI again', ai_done:'Picked by AI', ai_rule:'Show rule-based picks', src_rule:'Rule-based', src_ai:'AI picks', course_t:'Course',
+  ai_t:'🤖 AI picks', ai_off:'AI is not connected yet. Showing rule-based picks.', ai_btn:'Ask AI for a course', ai_wait:'Picking recommendations…', ai_fail:'AI could not answer, so here are the rule-based picks.', ai_retry:'Try AI again', ai_done:'Picked by AI', ai_rule:'Show rule-based picks', src_rule:'Rule-based', src_ai:'AI picks', course_t:'Course',
   hint_rain:'🌧 Indoor first', hint_child:'👧 Kid-friendly first', pick_badge:"Samchun's pick",
   err_t:"Couldn't load the places", err_b:'The data file could not be read. Check your connection or the file location and try again.', retry:'Try again',
   still_err:"Still can't load. Please try again in a moment.", loaded:'Loaded!', foot_orig:'☀️ Course for sunny days', foot_new:'🌧 Course for today',
@@ -1076,7 +1079,7 @@ function aiBox(){
   const st = S.ai.status;
   let inner;
   if (!aiReady()) inner = `<p class="sub">${t('ai_off')}</p><button class="btn b-off b-sm" disabled>${t('ai_btn')}</button>`;
-  else if (st === 'loading') inner = `<p class="sub" role="status">${t('ai_wait')}</p>`;
+  else if (st === 'loading') inner = `<p class="wait" role="status" aria-live="polite"><i class="spin"></i>${t('ai_wait')}</p>`;
   else if (st === 'done') inner = `<p class="sub">${t('ai_done')}</p><div class="course"><b>${t('course_t')}</b><br>${esc(S.ai.course)}</div><button class="lnk" data-act="aioff">${t('ai_rule')}</button>`;
   else if (st === 'fail') inner = `<p class="sub" role="alert">${t('ai_fail')}</p><button class="btn b-sub b-sm" data-act="ai">${t('ai_retry')}</button>`;
   else inner = `<button class="btn b-main b-sm" data-act="ai">${t('ai_btn')}</button>`;
