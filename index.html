@@ -845,7 +845,7 @@ const SCREENS = {
    <div class="chips" role="group">${[['all','chip_all'],['in','chip_in'],['short','chip_short'],['sun','chip_sun'],['grass','chip_grass']].map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" aria-pressed="${S.filter===k}" data-act="filter" data-v="${k}">${t(l)}</button>`).join('')}</div>
    ${noData ? errCard() : (list.length ? list.map(oCard).join('') : `<div class="card ph">${t('empty_list')}<br><button class="btn b-sub b-sm" style="margin-top:8px" data-act="filter" data-v="all">${t('chip_all')}</button></div>`)}
    <div class="card ph">${t('status_note')}</div>
-   <button class="lnk" style="margin:6px auto 0" data-act="settings">⚙ ${S.lang==='ko'?'설정 바꾸기 (언어·동행·이동수단)':'Settings (language, group, transport)'}</button><p class="foot-note">${t('data_note')}<br>${t('in_data')}</p>`;
+   <button class="lnk" style="margin:6px auto 0" data-act="settings">⚙ ${S.lang==='ko'?'설정 바꾸기 (언어·동행·이동수단)':'Settings (language, group, transport)'}</button><a class="lnk" style="margin:0 auto" href="landing.html">ℹ️ ${S.lang==='ko'?'제주 삼춘픽 소개 보기':'About Jeju Samchun Pick'}</a><p class="foot-note">${t('data_note')}<br>${t('in_data')}</p>`;
   return {body, foot: tabbar('today')};
  },
 
