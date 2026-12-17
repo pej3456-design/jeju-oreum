@@ -679,7 +679,7 @@ const T = {
   tq_time:['한두 시간이면 돼요','반나절쯤 있어요','하루 종일 있어요'],
   tq_view:['🌊 바다 전망','🌾 억새','🌅 일출','🌇 노을','🌲 숲길','아무거나 좋아요'],
   t_next:'다음', t_prev:'이전', t_get:'추천 받기', t_pick:'하나를 골라 주세요', t_step:'질문',
-  r_t:'삼춘이 고른 곳이우다', r_b:'말해 준 대로 세 곳 골라 봤수다. 가기 전에 한 번씩 눌러서 확인해 보세요.', r_again:'다시 고르기', r_home:'오늘 화면으로',
+  r_t:'삼춘이 고른 곳이우다', r_b:'말해 준 대로 세 곳 골라 봤수다. 가기 전에 한 번씩 눌러서 확인해 보세요.', r_again:'다시 고르기', r_home:'오늘 화면으로', r_copy:'결과 복사하기', copied:'복사했어요. 카톡에 붙여 넣어 보세요', copy_fail:'복사하지 못했어요. 글을 길게 눌러 직접 복사해 주세요', sh_title:'{w} 여행을 위한 오늘의 오름 3곳', sh_time:'오르는 시간 약 {n}분', sh_chk:'(확인 필요)',
   r_why:'이유', r_none:'딱 맞는 곳이 없어서 가장 가까운 곳을 보여 드려요.', r_rain:'비 오는 날엔 미끄러울 수 있어요', r_rain_ok:'비 오는 날에도 갈 만해요',
   ai_t:'🤖 AI 추천', ai_off:'AI는 아직 연결 전이에요. 지금은 규칙 추천을 보여 드려요.', ai_btn:'AI에게 코스 추천 받기', ai_wait:'추천을 고르는 중…', ai_fail:'AI가 답하지 못해서 규칙 추천을 대신 보여 드려요.', ai_retry:'AI 다시 시도', ai_done:'AI가 골라 준 곳이에요', ai_rule:'규칙 추천으로 보기', src_rule:'규칙 추천', src_ai:'AI 추천', course_t:'코스 설명',
   hint_rain:'🌧 실내 먼저', hint_child:'👧 아이와 가기 좋은 곳 먼저', pick_badge:'삼춘픽',
@@ -732,7 +732,7 @@ const T = {
   tq_time:['One or two hours','Half a day','All day'],
   tq_view:['🌊 Sea view','🌾 Silvergrass','🌅 Sunrise','🌇 Sunset','🌲 Forest trail','Anything'],
   t_next:'Next', t_prev:'Back', t_get:'Get picks', t_pick:'Please choose one', t_step:'Question',
-  r_t:"Samchun's picks", r_b:"Here are three places based on your answers. Tap each one to check before you go.", r_again:'Choose again', r_home:'Back to Today',
+  r_t:"Samchun's picks", r_b:"Here are three places based on your answers. Tap each one to check before you go.", r_again:'Choose again', r_home:'Back to Today', r_copy:'Copy result', copied:'Copied. Paste it into a chat', copy_fail:'Could not copy. Please select the text and copy it yourself', sh_title:'Today\'s 3 oreums for your {w} trip', sh_time:'Walk about {n} min', sh_chk:'(to be checked)',
   r_why:'Why', r_none:'No perfect match, so here are the closest ones.', r_rain:'Can be slippery in the rain', r_rain_ok:'Fine on a rainy day too',
   ai_t:'🤖 AI picks', ai_off:'AI is not connected yet. Showing rule-based picks.', ai_btn:'Ask AI for a course', ai_wait:'Picking recommendations…', ai_fail:'AI could not answer, so here are the rule-based picks.', ai_retry:'Try AI again', ai_done:'Picked by AI', ai_rule:'Show rule-based picks', src_rule:'Rule-based', src_ai:'AI picks', course_t:'Course',
   hint_rain:'🌧 Indoor first', hint_child:'👧 Kid-friendly first', pick_badge:"Samchun's pick",
@@ -920,6 +920,7 @@ const SCREENS = {
    <div class="talk"><div class="ava">${IMG}</div><div class="bub" role="status">${t('r_b')}</div></div>
    ${aiBox()}<p class="srcl">${S.ai.status === 'done' ? t('src_ai') : t('src_rule')}</p>
    ${(S.ai.status === 'done' ? S.ai.picks : r).map(x => `<div class="pickbox">${oCard(x.o)}<p class="why">${x.title ? `<b class="ttl">${esc(x.title)}</b><br>` : ''}💬 ${esc(x.why[0])}${x.tip ? `<br>💡 ${esc(x.tip)}` : ''}${x.score !== undefined ? ` <span class="sc">${x.score}점</span>` : ''}</p></div>`).join('')}
+   <button class="btn b-sub" style="margin-bottom:10px" data-act="copy">📋 ${t('r_copy')}</button>`+"`"+`
    <button class="btn b-sub" style="margin-bottom:10px" data-act="taste">${t('r_again')}</button>`;
   const foot = `<div class="action"><button class="btn b-main" data-act="home">${t('r_home')}</button></div>`;
   return {body, foot};
@@ -1122,6 +1123,24 @@ function render(keepScroll){
   document.querySelectorAll('[data-act="weather"]').forEach(b => b.classList.toggle('on', (b.dataset.v==='rain') === S.rain));
 }
 let toastTimer;
+/* 결과 복사하기: 친구에게 보내기 좋은 짧은 글 (제목 / 오름마다 이름·한 줄 이유·오르는 시간 / 서비스 이름·주소) */
+const SHARE_URL = 'https://pej3456-design.github.io/jeju-oreum/index.html';
+function shareText(){
+  const list = S.ai.status === 'done' ? S.ai.picks : tastePicks();
+  const who = T[S.lang].who[Number(S.who)] || '';
+  const one = s => { s = String(s || '').replace(/\s+/g, ' ').trim(); const m = s.split(' · ')[0].split(/(?<=[.!?])\s/)[0]; return m; };
+  const rows = list.map((x, i) => {
+    const o = x.o, chk = (o.verify || []).some(v => v.field === 'walk_min');
+    return `${i + 1}. ${o.name}\n   ${one(x.why[0])}\n   ${t('sh_time').replace('{n}', o.walk_min)}${chk ? ' ' + t('sh_chk') : ''}`;
+  });
+  return [t('sh_title').replace('{w}', who), '', rows.join('\n\n'), '', `${S.lang === 'en' ? 'Jeju Samchun Pick' : '제주 삼춘픽'} ${SHARE_URL}`].join('\n');
+}
+function copyResult(){
+  const txt = shareText();
+  const done = () => toast(t('copied')), fail = () => toast(t('copy_fail'));
+  const old = () => { try { const a = document.createElement('textarea'); a.value = txt; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); ok ? done() : fail(); } catch (e) { fail(); } };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, old); else old();
+}
 function toast(msg, link, act){ S.toast = {msg, link, act}; render(true); clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ S.toast = null; render(true); }, 6000); }
 
 function go(screen){ S.stack.push(S.screen); S.screen = screen; render(); }
@@ -1162,6 +1181,7 @@ document.addEventListener('click', e => {
       if (!S.plan.includes(id)) S.plan.push(id);
       back(); toast(t('added'), t('see_plan'), 'toplan'); break;
     }
+    case 'copy': copyResult(); break;
     case 'toplan': S.toast = null; tab('plan'); break;
     case 'mv': { const [i, d] = v.split(':').map(Number); const j = i + d; if (j >= 0 && j < S.plan.length) { [S.plan[i], S.plan[j]] = [S.plan[j], S.plan[i]]; } render(true); break; }
     case 'rm': S.plan.splice(Number(v), 1); render(true); break;
